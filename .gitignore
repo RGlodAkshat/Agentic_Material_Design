@@ -1,0 +1,25 @@
+# Abaqus solver products and CAE recovery files can be regenerated from case JSON.
+runs/
+*.odb
+*.cae
+*.jnl
+*.rec
+*.lck
+*.sim
+*.stt
+*.pac
+*.prt
+*.res
+*.sel
+*.mdl
+*.abq
+*.com
+*.dat
+*.msg
+*.sta
+
+# Python and generated publication assets.
+__pycache__/
+results/report_assets/
+results/*.pdf
+
