@@ -1,0 +1,33 @@
+{
+  "study_name": "tpms_virtual_impact_screening",
+  "status": "SIMULATION_ONLY_ASSUMED_MATERIAL__NOT_EXPERIMENTALLY_VALIDATED",
+  "specimen": {
+    "size_mm": 50.0,
+    "cells_per_axis": 3,
+    "samples_per_cell": 2
+  },
+  "material": {
+    "name": "PLA_ASSUMED_UNVALIDATED",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "yield_stress_mpa": 52.0,
+    "post_yield_stress_mpa": 55.0,
+    "post_yield_plastic_strain": 0.02
+  },
+  "impact": {
+    "mode": "drop_weight",
+    "impactor_mass_kg": 1.0,
+    "drop_height_mm": 100.0,
+    "initial_gap_mm": 3.0,
+    "simulation_time_s": 0.03
+  },
+  "compression": {
+    "mode": "quasi_static_explicit",
+    "terminal_engineering_strain": 0.50,
+    "fitting_strain_start": 0.02,
+    "fitting_strain_end": 0.05
+  },
+  "topologies": ["gyroid", "diamond", "primitive"],
+  "relative_densities": [0.15, 0.30, 0.45]
+}

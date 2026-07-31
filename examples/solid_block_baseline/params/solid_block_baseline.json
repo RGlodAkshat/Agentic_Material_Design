@@ -1,0 +1,30 @@
+{
+  "case_name": "solid_block_baseline",
+  "specimen": {
+    "width_mm": 30.0,
+    "depth_mm": 30.0,
+    "height_mm": 40.0,
+    "mesh_size_mm": 5.0
+  },
+  "impactor": {
+    "width_mm": 30.0,
+    "depth_mm": 30.0,
+    "height_mm": 10.0,
+    "initial_gap_mm": 5.0,
+    "mass_kg": 1.0,
+    "drop_height_mm": 100.0
+  },
+  "material": {
+    "name": "PETG_placeholder_linear_elastic",
+    "density_kg_m3": 1270.0,
+    "youngs_modulus_mpa": 2100.0,
+    "poissons_ratio": 0.38
+  },
+  "contact": {
+    "friction_coefficient": 0.2
+  },
+  "simulation": {
+    "time_s": 0.012,
+    "history_intervals": 240
+  }
+}

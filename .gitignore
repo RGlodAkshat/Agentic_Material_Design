@@ -1,5 +1,8 @@
-# Abaqus solver products and CAE recovery files can be regenerated from case JSON.
+# Abaqus solver products: regenerate locally from JSON case definitions.
 runs/
+cases/
+cases_compression/
+geometry/
 *.odb
 *.cae
 *.jnl
@@ -17,9 +20,18 @@ runs/
 *.dat
 *.msg
 *.sta
+abaqus_acis.log
 
-# Python and generated publication assets.
+# Python, notebooks, and generated report assets.
 __pycache__/
+.ipynb_checkpoints/
 results/report_assets/
 results/*.pdf
+
+# Local editor and environment files.
+.vscode/
+.idea/
+.venv/
+venv/
+*.pyc
 
