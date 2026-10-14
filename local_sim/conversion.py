@@ -1,11 +1,11 @@
 """Repair a proven th_to_csv Windows impulse-conversion defect, without fitting.
 
 Pinned upstream C source reads ten bytes into ``char buffer[11]`` without setting
-buffer[10] to NUL. If that byte is ASCII EOT (0x04), it appears immediately after
+buffer[10] to NUL. Observed bytes EOT (0x04) and RS (0x1e) appear immediately after
 the ten-character CSV variable label and prevents every strcmp impulse selector
 from matching. Such force-labelled columns still contain cumulative impulses.
 
-Repair is limited to the exact EOT signature and matching /TH/TITLE identities.
+Repair is limited to these exact observed suffixes and matching /TH/TITLE identities.
 The upstream finite-difference formula is applied once. Raw bytes, source hashes,
 corrected identities, and a warning remain available beside the normalized CSV.
 """
@@ -29,6 +29,7 @@ SOURCE_URL = f"https://github.com/OpenCourant/Tools/blob/{SOURCE_COMMIT}/output_
 SUPPORTED_IMPULSE_FIELDS = {"FNZ": {101, 102}, "FTX": {101, 102}, "FTY": {101, 102}, "REACZ": {0}}
 DIRECT_FIELDS = {"DZ": {0}, "VZ": {0}, "AZ": {0},
                  "CE_ELAST": {101}, "CE_FRIC": {101}, "CE_DAMP": {101}}
+OBSERVED_SUFFIXES = {"\x04", "\x1e"}
 
 
 def _digest(data):
@@ -65,7 +66,7 @@ def normalize_native_history(csv_path, titles_path=None):
     """Normalize this known defect and return explicit correction provenance.
 
     ``titles_path`` must be the exact binary-history filename plus ``_TITLES``.
-    With no EOT defect, native numerical values and CSV bytes remain untouched.
+    With no observed defect, native numerical values and CSV bytes remain untouched.
     Unknown suffixes or unsupported affected fields are rejected before writing.
     Repeated calls verify hashes and never differentiate already-corrected forces.
     """
@@ -102,33 +103,36 @@ def normalize_native_history(csv_path, titles_path=None):
     begin = len(headings) - len(identities)
     corrected = []
     affected = []
+    observed = set()
     for offset, (kind, variable) in enumerate(identities):
         column = begin + offset
         heading = headings[column]
         # Native fprintf adds a separator before the padded variable and a final
-        # space. EOT must follow exactly those ten bytes, not occur elsewhere.
-        suffix = re.search(re.escape(variable) + r"(?P<eot>\x04)? $", heading)
-        if suffix is None or "\x04" in heading[:suffix.start()]:
+        # space. Known bytes must follow those ten bytes, not occur elsewhere.
+        suffix = re.search(re.escape(variable) + r"(?P<defect>[\x04\x1e])? $", heading)
+        if suffix is None or any(char in OBSERVED_SUFFIXES for char in heading[:suffix.start()]):
             raise ValueError("Native group title differs from matching _TITLES or has an unknown suffix")
-        if any(ord(char) < 32 and char != "\x04" for char in heading):
+        if any(ord(char) < 32 and char not in OBSERVED_SUFFIXES for char in heading):
             raise ValueError("Native group title contains an unknown control character")
-        if suffix.group("eot") is None:
+        marker = suffix.group("defect")
+        if marker is None:
             continue
         label = variable.rstrip()
         affected.append(column)
+        observed.add(ord(marker))
         if label in SUPPORTED_IMPULSE_FIELDS:
             if kind not in SUPPORTED_IMPULSE_FIELDS[label]:
-                raise ValueError(f"Unsupported EOT-affected impulse identity: type={kind}, variable={label}")
+                raise ValueError(f"Unsupported control-suffix impulse identity: type={kind}, variable={label}")
             derivative = _upstream_derivative(values[:, column], values[:, 0])
             for row, force in zip(rows[1:], derivative):
                 row[column] = format(float(force), ".9g")
             corrected.append({"column_index": column, "native_header": heading, "variable": label,
                               "output_type": kind, "from": "cumulative impulse", "to": "force"})
         elif label not in DIRECT_FIELDS or kind not in DIRECT_FIELDS[label]:
-            raise ValueError(f"Unknown EOT-affected identity requires explicit review: type={kind}, variable={label}")
-        headings[column] = heading.replace("\x04", "")
-    if any("\x04" in heading for heading in headings):
-        raise ValueError("EOT exists outside an identified native group field")
+            raise ValueError(f"Unknown control-suffix identity requires explicit review: type={kind}, variable={label}")
+        headings[column] = heading.replace(marker, "")
+    if any(char in OBSERVED_SUFFIXES for heading in headings for char in heading):
+        raise ValueError("Observed defective control byte exists outside an identified native group field")
     message = None
     backup = None
     if affected:
@@ -140,17 +144,18 @@ def normalize_native_history(csv_path, titles_path=None):
         normalized = output.getvalue().encode("utf-8")
         backup.write_bytes(raw)
         path.write_bytes(normalized)
-        message = ("Known th_to_csv EOT defect: force columns retained cumulative impulses; "
+        message = ("Known th_to_csv control-suffix defect: force columns retained cumulative impulses; "
                    "matching title identities were differentiated once using the upstream formula. "
                    "Raw CSV and correction provenance are preserved.")
         warnings.warn(message, RuntimeWarning, stacklevel=2)
     else:
         normalized = raw
     provenance = {
-        "status": "corrected_known_eot_defect" if affected else "unmodified_native_converter",
+        "status": "corrected_known_control_suffix_defect" if affected else "unmodified_native_converter",
+        "observed_suffix_bytes": sorted(observed),
         "source_commit": SOURCE_COMMIT, "source_url": SOURCE_URL,
-        "diagnosis": ("Non-NUL buffer[10] emitted ASCII EOT and prevented upstream strcmp impulse selectors"
-                      if affected else "No EOT signature; native CSV bytes and numeric values are unchanged"),
+        "diagnosis": ("Non-NUL buffer[10] emitted an observed ASCII EOT/RS suffix and prevented upstream strcmp impulse selectors"
+                      if affected else "No observed defective suffix; native CSV bytes and numeric values are unchanged"),
         "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
         "warning": message, "corrected_impulse_columns": corrected,
         "normalized_label_columns": affected,

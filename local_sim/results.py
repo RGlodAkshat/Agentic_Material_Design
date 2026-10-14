@@ -2,7 +2,7 @@
 
 History columns are aligned, finite arrays with increasing ``time_s``. Forces
 are positive in compression; platen displacement/velocity are positive downwards.
-Displacement is measured from the physical specimen contact surface (negative in
+Displacement is measured from the fixture's defined contact plane (negative in
 the initial clearance). Energy is in joules, distance in mm, force in newtons.
 
 Required: time_s, contact_force_n, platen_displacement_mm. Optional: velocity and

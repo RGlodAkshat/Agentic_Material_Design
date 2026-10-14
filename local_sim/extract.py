@@ -25,8 +25,8 @@ def _csv_columns(path):
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream)
         labels = next(reader)
-        if any("\x04" in label for label in labels):
-            raise ValueError("Uncorrected converter EOT labels: wall values may still be impulses; normalize through Solver first")
+        if any(any(char in label for char in ("\x04", "\x1e")) for label in labels):
+            raise ValueError("Uncorrected converter control suffix: wall values may still be impulses; normalize through Solver first")
         headers = [h.strip() for h in labels]
         if len(set(headers)) != len(headers):
             raise ValueError("History CSV has ambiguous duplicate column titles")

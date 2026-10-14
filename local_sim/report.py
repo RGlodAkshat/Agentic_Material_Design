@@ -197,7 +197,12 @@ def write_report(output_path, history, analysis, mesh_vertices_mm=None,
     residual = analysis["traces"].get("energy_balance_residual_j")
     balance_plot = _plot(time_ms, [("Stored − initial − external work", residual, red)] if residual is not None else [],
                          "Time (ms)", "Energy balance residual (J)")
-    metric_rows = "".join(f'<tr><td>{_escape(key.replace("_", " "))}</td><td>{_number(value)}</td></tr>' for key, value in analysis["metrics"].items())
+    displayed_metrics = analysis["metrics"]
+    if analysis["test_type"] == "impact":
+        compression_prefixes = ("compressive_modulus_", "work_to_50_", "terminal_engineering_strain",
+                                "peak_engineering_stress_", "initial_stiffness_", "work_to_current_strain_")
+        displayed_metrics = {key: value for key, value in displayed_metrics.items() if not key.startswith(compression_prefixes)}
+    metric_rows = "".join(f'<tr><td>{_escape(key.replace("_", " "))}</td><td>{_number(value)}</td></tr>' for key, value in displayed_metrics.items())
     energy_rows = "".join(f'<tr><td>{_escape(ENERGY_LABELS.get(key, key))}</td><td>{_number(item["initial"] if item else None)}</td><td>{_number(item["final"] if item else None)}</td><td>{_number(item["maximum"] if item else None)}</td></tr>' for key, item in analysis["energies"].items())
     def quality_value(check):
         value = check["value"]

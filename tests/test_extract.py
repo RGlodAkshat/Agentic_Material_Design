@@ -21,6 +21,11 @@ class ExtractTests(unittest.TestCase):
                 csv.writer(stream).writerows(records)
             with self.assertRaisesRegex(ValueError, "impulses"):
                 extract_outputs(csvpath, [vtkpath], mesh, meta)
+            records[0] = [label.replace("\x04", "\x1e") for label in records[0]]
+            with csvpath.open("w", newline="") as stream:
+                csv.writer(stream).writerows(records)
+            with self.assertRaisesRegex(ValueError, "impulses"):
+                extract_outputs(csvpath, [vtkpath], mesh, meta)
 
     def fixtures(self, directory):
         mesh = {"vertices_mm": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]],

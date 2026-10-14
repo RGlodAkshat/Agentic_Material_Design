@@ -70,8 +70,16 @@ class SolverGuardTests(unittest.TestCase):
     def solver(self, directory):
         return Solver(directory, lima_instance="test-vm")
 
+    def inputs(self, directory):
+        path = Path(directory)
+        for suffix in ("0000", "0001"):
+            (path / f"impact_{suffix}.rad").write_text(f"test input {suffix}\n")
+        return {name: hashlib.sha256((path / name).read_bytes()).hexdigest()
+                for name in ("impact_0000.rad", "impact_0001.rad")}
+
     def test_initial_penetrations_block_engine(self):
         with tempfile.TemporaryDirectory() as directory:
+            self.inputs(directory)
             (Path(directory) / "impact_0000.out").write_text("THERE ARE 87 INITIAL PENETRATIONS")
             solver = self.solver(directory)
             with patch.object(solver, "run_tool", return_value={}) as run:
@@ -81,6 +89,7 @@ class SolverGuardTests(unittest.TestCase):
 
     def test_killed_engine_cannot_become_result_even_with_normal_banner(self):
         with tempfile.TemporaryDirectory() as directory:
+            self.inputs(directory)
             path = Path(directory)
             (path / "impact_0000.out").write_text("0 ERROR(S)")
             (path / "impact_0001.out").write_text("RUN KILLED: ENERGY ERROR LIMIT REACHED\nNORMAL TERMINATION\nUSER BREAK")
@@ -92,6 +101,7 @@ class SolverGuardTests(unittest.TestCase):
 
     def test_wrong_titles_file_does_not_convert_impulses_to_forces(self):
         with tempfile.TemporaryDirectory() as directory:
+            self.inputs(directory)
             path = Path(directory)
             (path / "impact_0000.out").write_text("0 ERROR(S)")
             (path / "impact_0001.out").write_text("NORMAL TERMINATION")
@@ -102,6 +112,71 @@ class SolverGuardTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "matching"):
                     solver.solve(directory, "impact")
             self.assertEqual(run.call_count, 2)
+
+    def test_mutated_prepared_input_blocks_starter(self):
+        for tool, filename in (("starter", "impact_0000.rad"), ("engine", "impact_0001.rad")):
+            with self.subTest(tool=tool), tempfile.TemporaryDirectory() as directory:
+                hashes = self.inputs(directory)
+                path = Path(directory)
+                (path / "metadata.json").write_text(json.dumps({"starter_sha256": hashes["impact_0000.rad"],
+                                                               "engine_sha256": hashes["impact_0001.rad"]}))
+                (path / filename).write_text("manually changed input\n")
+                solver = self.solver(directory)
+                with patch.object(solver, "run_tool") as run, self.assertRaisesRegex(RuntimeError, f"Prepared {tool}"):
+                    solver.solve(directory, "impact")
+                run.assert_not_called()
+
+    def test_missing_input_or_preparation_hash_blocks_starter(self):
+        with tempfile.TemporaryDirectory() as directory:
+            solver = self.solver(directory)
+            with patch.object(solver, "run_tool") as run, self.assertRaises(FileNotFoundError):
+                solver.solve(directory, "impact")
+            run.assert_not_called()
+            self.inputs(directory)
+            (Path(directory) / "metadata.json").write_text("{}")
+            with patch.object(solver, "run_tool") as run, self.assertRaisesRegex(RuntimeError, "missing its hash"):
+                solver.solve(directory, "impact")
+            run.assert_not_called()
+
+    def test_input_changed_by_starter_blocks_engine(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.inputs(directory)
+            path = Path(directory)
+            (path / "impact_0000.out").write_text("0 ERROR(S)")
+            solver = self.solver(directory)
+
+            def mutate(*args, **kwargs):
+                (path / "impact_0001.rad").write_text("changed during execution\n")
+                return {}
+
+            with patch.object(solver, "run_tool", side_effect=mutate) as run, self.assertRaisesRegex(RuntimeError, "during execution"):
+                solver.solve(directory, "impact")
+            self.assertEqual(run.call_count, 1)
+
+    def test_unknown_warning_blocks_engine(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.inputs(directory)
+            (Path(directory) / "impact_0000.out").write_text("WARNING ID : 9999")
+            solver = self.solver(directory)
+            with patch.object(solver, "run_tool", return_value={}) as run, self.assertRaisesRegex(RuntimeError, "Unreviewed Starter"):
+                solver.solve(directory, "impact")
+            self.assertEqual(run.call_count, 1)
+
+    def test_benchmark_without_metadata_records_executed_input_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            hashes = self.inputs(directory)
+            path = Path(directory)
+            (path / "impact_0000.out").write_text("0 ERROR(S)")
+            (path / "impact_0001.out").write_text("NORMAL TERMINATION")
+            history = path / "impact_0001.thy"
+            history.write_bytes(b"test history")
+            Path(str(history) + "_TITLES").write_text("matching metadata")
+            Path(str(history) + ".csv").write_text("converted history")
+            (path / "impactA001").write_bytes(b"actual animation")
+            solver = self.solver(directory)
+            with patch.object(solver, "run_tool", return_value={}), patch("local_sim.conversion.normalize_native_history", return_value={}):
+                _, _, execution = solver.solve(directory, "impact")
+            self.assertEqual(execution["executed_input_sha256"], hashes)
 
 
 class CLIGuardTests(unittest.TestCase):

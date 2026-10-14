@@ -131,7 +131,7 @@ consistent N–mm–tonne–s units; N·mm is converted to joules. Rigid-wall hi
 require source-aware impulse/force conversion rather than renaming columns.
 
 The pinned native Windows converter has a diagnosed string-termination defect:
-an ASCII EOT byte after a ten-character variable label prevents its impulse
+an ASCII EOT or RS byte after a ten-character variable label prevents its impulse
 selectors from matching, leaving cumulative impulse under a force label.
 `conversion.py` repairs only this exact signature with the matching `_TITLES`
 identities. It applies the upstream float32 central-difference formula once,
@@ -161,8 +161,9 @@ and force/acceleration consistency. Compression adds inertia and monotonic
 loading checks. Each report gives exact tolerances and values. Missing
 convergence evidence keeps results incomplete even if the energy screen passes.
 
-Response convergence compares the same specimen at multiple resolutions and
-time steps, including force, compression, impulse, and energy curves:
+Response comparisons use the same specimen at multiple resolutions and
+time steps, measuring force, compression, impulse, and the force curve, with
+independent energy checks on each run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m local_sim run --test impact --resolution 8 --output runs/local_v1/impact_s8 --solver-root .tools/OpenCourant --threads 4

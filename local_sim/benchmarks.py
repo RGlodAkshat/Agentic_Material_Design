@@ -110,8 +110,8 @@ def read_benchmark_csv(path):
     with Path(path).open(newline="") as source:
         reader = csv.reader(source)
         native_headings = next(reader)
-        if any("\x04" in heading for heading in native_headings):
-            raise ValueError("Unnormalized EOT defect: normalize native history before treating impulses as forces")
+        if any(char in heading for heading in native_headings for char in ("\x04", "\x1e")):
+            raise ValueError("Unnormalized EOT/RS defect: normalize native history before treating impulses as forces")
         headings = [h.strip() for h in native_headings]
         while headings and not headings[-1]:
             headings.pop()

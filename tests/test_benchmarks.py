@@ -40,22 +40,23 @@ class ElasticBenchmarkTests(unittest.TestCase):
         self.assertFalse(result["checks"]["energy_balance_relative_error"]["passed"])
         self.assertFalse(result["checks"]["internal_energy_relative_error"]["passed"])
 
-    def test_windows_converter_eot_cannot_be_silently_called_force(self):
+    def test_windows_converter_control_suffix_cannot_be_silently_called_force(self):
         import csv
         import tempfile
         from pathlib import Path
         from local_sim.benchmarks import read_benchmark_csv
         history = self.history()
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "windows.thy.csv"
-            with path.open("w", newline="") as stream:
-                writer = csv.writer(stream)
-                writer.writerow([key + " \x04" if key.endswith(("DZ", "FNZ")) else key for key in history])
-                writer.writerows(zip(*history.values()))
-            raw_bytes = path.read_bytes()
-            with self.assertRaisesRegex(ValueError, "Unnormalized EOT"):
-                read_benchmark_csv(path)
-            self.assertEqual(path.read_bytes(), raw_bytes)
+        for marker in ("\x04", "\x1e"):
+            with self.subTest(marker=repr(marker)), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "windows.thy.csv"
+                with path.open("w", newline="") as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow([key + " " + marker if key.endswith(("DZ", "FNZ")) else key for key in history])
+                    writer.writerows(zip(*history.values()))
+                raw_bytes = path.read_bytes()
+                with self.assertRaisesRegex(ValueError, "Unnormalized EOT/RS"):
+                    read_benchmark_csv(path)
+                self.assertEqual(path.read_bytes(), raw_bytes)
 
     def test_missing_or_ambiguous_force_is_rejected(self):
         history = self.history()

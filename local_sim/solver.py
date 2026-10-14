@@ -72,6 +72,21 @@ class Solver:
 
     def solve(self, directory, name):
         directory = Path(directory).resolve()
+        input_paths = {"starter": directory / f"{name}_0000.rad", "engine": directory / f"{name}_0001.rad"}
+        executed_inputs = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in input_paths.values()}
+        metadata_path = directory / "metadata.json"
+        if metadata_path.exists():
+            metadata = json.loads(metadata_path.read_text())
+            for tool, path in input_paths.items():
+                expected = metadata.get(f"{tool}_sha256")
+                if expected != executed_inputs[path.name]:
+                    raise RuntimeError(f"Prepared {tool} input is missing its hash or changed after preparation: {path}")
+
+        def check_inputs_unchanged():
+            for path in input_paths.values():
+                if hashlib.sha256(path.read_bytes()).hexdigest() != executed_inputs[path.name]:
+                    raise RuntimeError(f"Solver input changed during execution: {path}")
+
         evidence = [self.run_tool("starter", ["-i", f"{name}_0000.rad", "-np", "1"], directory),
                    ]
         starter_text = (directory / f"{name}_0000.out").read_text(errors="replace")
@@ -80,7 +95,9 @@ class Solver:
         warnings = sorted(set(int(value) for value in re.findall(r"WARNING ID\s*:\s*(\d+)", starter_text)))
         if set(warnings) - {312}:
             raise RuntimeError(f"Unreviewed Starter warnings: {warnings}; inspect the input before running")
+        check_inputs_unchanged()
         evidence.append(self.run_tool("engine", ["-i", f"{name}_0001.rad"], directory))
+        check_inputs_unchanged()
         output = directory / f"{name}_0001.out"
         text = output.read_text(errors="replace") if output.exists() else ""
         if "NORMAL TERMINATION" not in text.upper() or any(word in text.upper() for word in ("RUN KILLED", "USER BREAK", "ERROR TERMINATION")):
@@ -109,5 +126,6 @@ class Solver:
             raise RuntimeError("No actual solver animation frames were produced")
         return csv_path, vtk_paths, {"solver": "OpenCourant", "release": self.installation["release"], "installation": self.installation, "target": self.target,
                                      "threads": self.threads, "runs": evidence, "solver_completed": True,
+                                     "executed_input_sha256": executed_inputs,
                                      "history_conversion": conversion, "starter_warning_ids": warnings,
                                      "starter_warning_scope": "312 flags potentially incompatible nodal kinematic conditions. This fixture places all specimen nodes in two parallel rigid-plane groups; their separation stays positive in the prescribed test. The warning is retained, and all other warning IDs require review." if 312 in warnings else "No Starter warning IDs recorded"}

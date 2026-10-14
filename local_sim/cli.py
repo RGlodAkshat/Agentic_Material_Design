@@ -117,12 +117,23 @@ def process(directory, csv_path=None, vtk_paths=None, execution=None):
     if execution is None:
         execution = json.loads((directory / "execution.json").read_text())
     metadata.update(execution)
+    files = {"case_sha256": directory / "case.json", "mesh_sha256": directory / "mesh.json",
+             "starter_sha256": directory / f"{metadata['test_type']}_0000.rad",
+             "engine_sha256": directory / f"{metadata['test_type']}_0001.rad"}
+    for key, path in files.items():
+        if key in metadata and hashlib.sha256(path.read_bytes()).hexdigest() != metadata[key]:
+            raise RuntimeError(f"Prepared input changed after preparation: {path}")
+    for name, expected in metadata.get("executed_input_sha256", {}).items():
+        if hashlib.sha256((directory / name).read_bytes()).hexdigest() != expected:
+            raise RuntimeError(f"Executed input changed after solving: {name}")
     if csv_path is None:
         paths = list(directory.glob("*.thy.csv")) + list(directory.glob("*T01.csv"))
         if len(paths) != 1:
             raise RuntimeError("Expected exactly one converted solver history CSV")
         csv_path = paths[0]
     vtk_paths = vtk_paths if vtk_paths is not None else sorted(directory.glob("frame_*.vtk"))
+    from .conversion import normalize_native_history
+    metadata["history_conversion"] = normalize_native_history(csv_path)
     history, frames, metadata = extract_outputs(csv_path, vtk_paths, mesh, metadata)
     # The history is periodic: its last record can precede the engine end by
     # one output interval. A normally terminated engine must reach that interval.
