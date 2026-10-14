@@ -22,7 +22,7 @@ the setup creates a project-local Python environment and downloads the pinned,
 checksum-verified native Windows solver.
 
 ```powershell
-git clone --branch codex/local-simulation-v1 https://github.com/RGlodAkshat/Agentic_Material_Design.git
+git clone --branch main https://github.com/RGlodAkshat/Agentic_Material_Design.git
 cd Agentic_Material_Design
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1

@@ -27,7 +27,7 @@ normal website use is local.
 ```powershell
 New-Item -ItemType Directory -Force C:\Projects | Out-Null
 cd C:\Projects
-git clone --branch codex/local-simulation-v1 https://github.com/RGlodAkshat/Agentic_Material_Design.git
+git clone --branch main https://github.com/RGlodAkshat/Agentic_Material_Design.git
 cd Agentic_Material_Design
 ```
 
@@ -35,13 +35,12 @@ If you already cloned the repository, enter that checkout and use:
 
 ```powershell
 git fetch origin
-git switch codex/local-simulation-v1
+git switch main
 git pull --ff-only
 ```
 
-Keep your own edits committed or stashed before switching branches. The
-`codex/local-simulation-v1` branch contains the website and parameterized local
-pipeline; use it rather than the older `main` snapshot for this handoff.
+Keep your own edits committed or stashed before switching branches. The `main` branch contains the complete website, parameterized simulation
+pipeline and Windows setup helpers.
 
 ## 3. Set up once
 
@@ -133,7 +132,7 @@ material presets or validate every new TPMS configuration.
 | Download fails or checksum differs | Check connectivity; remove only the failed `.tools/OpenCourant_win64.zip` and retry setup. |
 | Solver exits or Windows reports a missing runtime DLL | Preserve the complete downloaded package, including `extlib/`. Review the case's `engine.stderr.log` and `engine.log`; the solver wrapper adds the bundled runtime directories to PATH. |
 | 3D viewer is unavailable | Enable browser hardware acceleration; numerical curves and downloads remain accessible. |
-| You see old Abaqus-only code | Check `git branch --show-current`; switch to `codex/local-simulation-v1` and pull. |
+| You see old Abaqus-only code | Check `git branch --show-current`; switch to `main` and pull. |
 
 See [website controls](local_website.md) and the
 [simulation definitions and limits](local_simulation_v1.md) for interpretation.
