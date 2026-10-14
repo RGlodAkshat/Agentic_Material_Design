@@ -40,6 +40,24 @@ class ElasticBenchmarkTests(unittest.TestCase):
         self.assertFalse(result["checks"]["energy_balance_relative_error"]["passed"])
         self.assertFalse(result["checks"]["internal_energy_relative_error"]["passed"])
 
+    def test_windows_converter_eot_is_a_label_delimiter_only(self):
+        import csv
+        import tempfile
+        from pathlib import Path
+        from local_sim.benchmarks import read_benchmark_csv
+        history = self.history()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "windows.thy.csv"
+            with path.open("w", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow([key + " \x04" if key.endswith(("DZ", "FNZ")) else key for key in history])
+                writer.writerows(zip(*history.values()))
+            actual = read_benchmark_csv(path)
+        self.assertIn("Platen DZ", actual)
+        self.assertIn("Top wall FNZ", actual)
+        np.testing.assert_array_equal(actual["Top wall FNZ"], history["Top wall FNZ"])
+        self.assertTrue(analyze_elastic_benchmark(actual)["passed"])
+
     def test_missing_or_ambiguous_force_is_rejected(self):
         history = self.history()
         history["Other Top FNZ"] = history["Top wall FNZ"]
@@ -91,6 +109,30 @@ class ImpactBenchmarkTests(unittest.TestCase):
         result = analyze_impact_benchmark(history)
         self.assertFalse(result["checks"]["requested_end_time"]["passed"])
         self.assertFalse(result["checks"]["separated_rebound"]["passed"])
+
+
+class ShellBenchmarkTests(unittest.TestCase):
+    def test_cantilever_closed_form_and_reaction_summation(self):
+        from local_sim.benchmarks import SHELL_SPECIFICATION, analyze_shell_benchmark
+        p = SHELL_SPECIFICATION
+        t = np.linspace(0, p["loading_duration_s"] + p["hold_duration_s"], 1501)
+        s = np.minimum(t / p["loading_duration_s"], 1)
+        d = p["tip_displacement_mm"] * (10*s**3 - 15*s**4 + 6*s**5)
+        # Independent Euler-Bernoulli stiffness for this 20 x 1 x .25 mm strip.
+        k = 0.00146484375
+        energy = k * d**2 / 2
+        h = {"time": t, "INTERNAL ENERGY": energy, "KINETIC ENERGY": np.zeros_like(t),
+             "ROTATION ENERGY": np.zeros_like(t), "CONTACT ENERGY": np.zeros_like(t),
+             "HOURGLASS ENERGY": np.zeros_like(t), "EXTERNAL WORK": energy.copy()}
+        for i in range(3):
+            h[f"Tip {i} DZ"] = -d
+            h[f"Tip {i} REACZ"] = k * d / 3
+        result = analyze_shell_benchmark(h)
+        self.assertTrue(result["passed"])
+        self.assertAlmostEqual(result["metrics"]["measured_final_force_n"], 0.000146484375)
+        self.assertAlmostEqual(result["metrics"]["measured_internal_energy_j"], 7.32421875e-9)
+        h["Tip 2 REACZ"] *= 2
+        self.assertFalse(analyze_shell_benchmark(h)["passed"])
 
 
 if __name__ == "__main__":

@@ -163,6 +163,11 @@ def main(argv=None):
             _solver_arguments(command)
     report = sub.add_parser("report", help="Rebuild presentation from a completed run without rerunning the solver")
     report.add_argument("directory")
+    verify = sub.add_parser("verify", help="Record fixed-thickness mesh and time-step comparisons, then rebuild the finer-mesh report")
+    verify.add_argument("--coarse", required=True, help="Completed coarser-mesh run")
+    verify.add_argument("--fine", required=True, help="Completed finer mesh at the same time-step scale")
+    verify.add_argument("--smaller-step", required=True, help="Same coarse mesh with a smaller time-step scale")
+    verify.add_argument("--end-time", type=float, help="Common observation window; both impacts must have completed rebound")
     benchmark = sub.add_parser("benchmark", help="Run an independent analytical elastic-cube solver check")
     benchmark.add_argument("--output", required=True)
     benchmark.add_argument("--kind", choices=("compression", "impact"), default="compression")
@@ -175,9 +180,26 @@ def main(argv=None):
         if args.command == "run":
             csv_path, vtks, execution = solver_from_args(args).solve(directory, args.test)
             _save_json(directory / "execution.json", execution)
-            process(directory, csv_path, vtks, execution)
+            analysis = process(directory, csv_path, vtks, execution)
+            if any(check["status"] == "failed" for check in analysis["checks"]):
+                raise SystemExit(1)
     elif args.command == "report":
         process(args.directory)
+    elif args.command == "verify":
+        from .verification import compare_impact_runs
+        comparisons = [compare_impact_runs(args.coarse, args.fine, kind="mesh", comparison_end_s=args.end_time),
+                       compare_impact_runs(args.coarse, args.smaller_step, kind="time_step", comparison_end_s=args.end_time)]
+        evidence = {"passed": all(item["passed"] is True for item in comparisons),
+                    "scope": "One mesh refinement and one time-step refinement on the coarse mesh; captured impact only. This is a finite sensitivity screen, not asymptotic convergence or experimental validation.",
+                    "comparisons": comparisons}
+        directory = Path(args.fine).resolve()
+        _save_json(directory / "verification.json", evidence)
+        metadata = json.loads((directory / "metadata.json").read_text())
+        metadata["convergence"] = evidence
+        _save_json(directory / "metadata.json", metadata)
+        analysis = process(directory)
+        if not evidence["passed"] or any(check["status"] != "passed" for check in analysis["checks"]):
+            raise SystemExit(1)
     elif args.command == "benchmark":
         from .benchmarks import run_elastic_benchmark, run_impact_benchmark
         runner = run_elastic_benchmark if args.kind == "compression" else run_impact_benchmark

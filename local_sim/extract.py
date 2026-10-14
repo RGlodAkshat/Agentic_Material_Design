@@ -24,7 +24,9 @@ import numpy as np
 def _csv_columns(path):
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream)
-        headers = [h.strip() for h in next(reader)]
+        # The pinned Windows converter appends the EOT record terminator to
+        # some /TH/TITLE labels. Remove that delimiter, retaining field names.
+        headers = [h.strip(" \t\r\n\x04") for h in next(reader)]
         if len(set(headers)) != len(headers):
             raise ValueError("History CSV has ambiguous duplicate column titles")
         rows = [[float(x) for x in row] for row in reader if row and any(x.strip() for x in row)]
@@ -223,13 +225,18 @@ def _extract_frames(paths, mesh):
     if all(r[2] is not None for r in records):
         frames["cell_von_mises_mpa"] = [r[2].tolist() for r in records]
         frames["nodal_stress_mpa"] = [r[3].tolist() for r in records]
-        frames["nodal_stress_label"] = "Reference-area averaged nodal projection of maximum exported shell von Mises stress (MPa)"
+        has_surface_stress = any("upper" in name.casefold() or "lower" in name.casefold() for name in stress_names)
+        frames["nodal_stress_label"] = ("Reference-area averaged nodal projection of maximum exported shell von Mises stress (MPa)" if has_surface_stress
+                                         else "Reference-area averaged exported scalar von Mises stress (MPa); upper/lower stress unavailable")
     return frames, {"animation": "Deformed native VTK POINTS reordered by specimen NODE_ID; actual frames only",
                     "animation_frame_count": len(records), "animation_time_range_s": [float(times[0]), float(times[-1])],
                     "animation_displacement_crosscheck_max_mm": max_displacement_difference,
                     "fixture_animation": "Actual zero-element-ID rigid-wall drawing quads; finite drawing extents represent the solver's infinite nodal-contact planes; no invented solid impactor geometry",
                     "stress_source_fields": sorted(stress_names),
-                    "stress_projection": "Maximum of available exported shell von Mises scalars (mid/upper/lower), projected using original triangle area; not a direct nodal stress output"}
+                    "stress_scope": ("Only scalar Von_Mises export available; upper/lower stress not exported; this does not assess bending failure"
+                                     if stress_names and not any("upper" in name.casefold() or "lower" in name.casefold() for name in stress_names)
+                                     else "Only actual exported stress fields are displayed; no material failure validation"),
+                    "stress_projection": "Maximum of available exported shell von Mises scalars, projected using original triangle area; not a direct nodal stress output. Through-thickness locations are recognized only when explicitly labelled upper/lower by the export."}
 
 
 def extract_outputs(csv_path, vtk_paths, mesh, metadata):

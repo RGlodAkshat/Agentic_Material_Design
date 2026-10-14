@@ -35,6 +35,8 @@ jobs:
         run: python -m local_sim benchmark --kind compression --output runs/ci/compression --solver-root .tools/OpenCourant --threads 1
       - name: Analytical impact benchmark
         run: python -m local_sim benchmark --kind impact --output runs/ci/impact --solver-root .tools/OpenCourant --threads 1
+      - name: Gyroid impact integration check
+        run: python -m local_sim run --test impact --resolution 8 --duration 0.002 --time-step-scale 0.6 --output runs/ci/gyroid --solver-root .tools/OpenCourant --threads 1
       - name: Preserve benchmark evidence and logs
         if: always()
         uses: actions/upload-artifact@v4

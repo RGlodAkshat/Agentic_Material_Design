@@ -109,7 +109,7 @@ def read_benchmark_csv(path):
     """Read actual converter output; trim padded titles and trailing CSV cells."""
     with Path(path).open(newline="") as source:
         reader = csv.reader(source)
-        headings = [h.strip() for h in next(reader)]
+        headings = [h.strip(" \t\r\n\x04") for h in next(reader)]
         while headings and not headings[-1]:
             headings.pop()
         rows = []
@@ -299,3 +299,120 @@ def run_elastic_benchmark(solver, output_dir):
 def run_impact_benchmark(solver, output_dir):
     """Execute the free-impact benchmark and retain all raw solver evidence."""
     return _run_benchmark(solver, output_dir, impact=True)
+
+
+SHELL_NAME = "shell_cantilever"
+SHELL_SPECIFICATION = {
+    "youngs_modulus_mpa": 3000.0, "poissons_ratio": 0.36, "density_kg_m3": 1240.0,
+    "length_mm": 20.0, "width_mm": 1.0, "thickness_mm": 0.25,
+    "tip_displacement_mm": 0.1, "loading_duration_s": 0.06, "hold_duration_s": 0.015,
+    "longitudinal_cells": 8, "width_cells": 2, "time_step_scale": 0.3,
+}
+
+
+def write_shell_benchmark(directory):
+    """Write a slender clamped strip using the Gyroid's DKT18 formulation."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    p = SHELL_SPECIFICATION
+    duration = p["loading_duration_s"] + p["hold_duration_s"]
+    x = np.linspace(0, p["length_mm"], p["longitudinal_cells"] + 1)
+    y = np.linspace(0, p["width_mm"], p["width_cells"] + 1)
+    points = [[xx, yy, 0] for xx in x for yy in y]
+    stride = len(y)
+    faces = []
+    for i in range(len(x) - 1):
+        for j in range(len(y) - 1):
+            a = i * stride + j + 1
+            faces.extend([[a, a + stride, a + stride + 1], [a, a + stride + 1, a + 1]])
+    tip = list(range(len(points) - stride + 1, len(points) + 1))
+    text = "#RADIOSS STARTER\n/BEGIN\n" + SHELL_NAME + "\n" + _i(2026, 0)
+    text += f"{'Mg':>20}{'mm':>20}{'s':>20}\n" * 2
+    text += "/TITLE\nDKT18 slender cantilever versus Euler-Bernoulli beam limit\n"
+    text += "/MAT/LAW1/1\nLinear elastic reference\n" + _f(p["density_kg_m3"] * 1e-12, 0)
+    text += _f(p["youngs_modulus_mpa"], p["poissons_ratio"])
+    text += "/PROP/SHELL/1\nSame DKT18 shell controls as Gyroid\n"
+    text += _i(12, 4, 30, 0)[:-1] + " " * 30 + _i(0)
+    text += _f(0, 0, 0, 0, 0.0001)
+    text += _i(5)[:-1] + " " * 10 + _f(p["thickness_mm"], 5 / 6, 1)[:-1] + _i(1)
+    text += "/PART/1\nCantilever\n" + _i(1, 1)
+    text += "/NODE\n" + "".join(_i(n)[:-1] + _f(*point) for n, point in enumerate(points, 1))
+    text += "/SH3N/1\n" + "".join(_i(n, *face) for n, face in enumerate(faces, 1))
+    text += "/GRNOD/NODE/1\nClamped root\n" + _i(*range(1, stride + 1))
+    text += "/GRNOD/NODE/2\nTip\n" + _i(*tip)
+    text += "/BCS/1\nClamped root all degrees of freedom\n   111 111" + _i(0, 1)
+    text += "/IMPVEL/1\nSmooth downward tip displacement\n" + _i(1)[:-1] + f"{'Z':>10}" + _i(0, 0, 2, 0, 0)
+    text += _f(1, 1, 0, 0) + "/FUNCT/1\nPrescribed tip velocity\n"
+    times = np.linspace(0, p["loading_duration_s"], 201)
+    s = times / p["loading_duration_s"]
+    speeds = -30 * s**2 * (1 - s)**2
+    speeds *= p["tip_displacement_mm"] / -np.trapezoid(speeds, times)
+    text += "".join(_f(t, v) for t, v in zip(times, speeds)) + _f(duration, 0)
+    text += "/TH/PART/1\nStrip\nIE        KE        HE        MASS      \n" + _i(1)
+    text += "/TH/NODE/2\nTip reactions\nDZ        REACZ     \n"
+    text += "".join(_i(n, 0)[:-1] + f"tip_{n}\n" for n in tip) + "/END\n"
+    (directory / f"{SHELL_NAME}_0000.rad").write_text(text)
+    engine = f"/RUN/{SHELL_NAME}/1\n" + _f(duration)
+    engine += "/VERS/2026\n/PRINT/-10000\n/DT\n" + _f(p["time_step_scale"], 0)
+    engine += "/TFILE/4\n" + _f(duration / 1500) + "/TH/VERS/2021\n/TH/TITLE\n"
+    engine += "/ANIM/DT\n" + _f(0, duration / 10)
+    engine += "/ANIM/VECT/DISP\n/ANIM/SHELL/VONM\n"
+    (directory / f"{SHELL_NAME}_0001.rad").write_text(engine)
+    return dict(p)
+
+
+def analyze_shell_benchmark(history, specification=None):
+    """Check DKT18 bending against the slender-beam approximation (5% limit)."""
+    p = dict(SHELL_SPECIFICATION if specification is None else specification)
+    t = history["time"]
+    displacement_fields = [values for name, values in history.items() if name.rstrip().endswith("DZ")]
+    reaction_fields = [values for name, values in history.items() if name.rstrip().endswith("REACZ")]
+    if len(displacement_fields) != p["width_cells"] + 1 or len(reaction_fields) != len(displacement_fields):
+        raise ValueError("Shell benchmark lacks complete tip displacement or reaction histories")
+    d = -np.mean(displacement_fields, axis=0)
+    f = np.sum(reaction_fields, axis=0)
+    if np.mean(f[t >= p["loading_duration_s"]]) < 0:
+        f = -f
+    hold = t >= p["loading_duration_s"] + p["hold_duration_s"] / 2
+    if hold.sum() < 3 or not np.all(np.diff(t) > 0):
+        raise ValueError("Shell benchmark lacks a resolved final hold interval")
+    inertia = p["width_mm"] * p["thickness_mm"]**3 / 12
+    k = 3 * p["youngs_modulus_mpa"] * inertia / p["length_mm"]**3
+    expected_force = k * p["tip_displacement_mm"]
+    expected_work = expected_force * p["tip_displacement_mm"] / 2000
+    force = float(np.mean(f[hold]))
+    work = float(np.mean(history["INTERNAL ENERGY"][hold]) / 1000)
+    stored = sum(history[key] for key in ("INTERNAL ENERGY", "KINETIC ENERGY", "ROTATION ENERGY",
+                                         "CONTACT ENERGY", "HOURGLASS ENERGY")) / 1000
+    external = history["EXTERNAL WORK"] / 1000
+    balance = float(np.max(np.abs(stored - stored[0] - external + external[0])) / expected_work)
+    metrics = {"analytical_tip_stiffness_n_mm": k, "analytical_final_force_n": expected_force,
+               "measured_final_force_n": force, "measured_final_stiffness_n_mm": force / float(d[-1]),
+               "analytical_work_j": expected_work, "measured_internal_energy_j": work,
+               "force_relative_error": abs(force / expected_force - 1),
+               "internal_energy_relative_error": abs(work / expected_work - 1),
+               "energy_balance_relative_error": balance, "final_tip_displacement_mm": float(d[-1])}
+    checks = {name: {"value": metrics[name], "limit": limit, "passed": metrics[name] <= limit}
+              for name, limit in (("force_relative_error", 0.05), ("internal_energy_relative_error", 0.05),
+                                  ("energy_balance_relative_error", 0.01))}
+    end = p["loading_duration_s"] + p["hold_duration_s"]
+    checks["requested_end_time"] = {"passed": bool(abs(t[-1] - end) <= 2 * np.max(np.diff(t)))}
+    checks["prescribed_tip_displacement"] = {"passed": bool(abs(d[-1] / p["tip_displacement_mm"] - 1) <= 0.001)}
+    return {"benchmark": "dkt18_slender_cantilever", "passed": all(check["passed"] for check in checks.values()),
+            "specification": p, "metrics": metrics, "checks": checks,
+            "scope": "Elastic DKT18 shell bending, rotational degrees of freedom, clamped boundary and reaction-force conversion",
+            "limitations": "Euler-Bernoulli beam limit approximates this narrow shell strip; no plasticity, contact or Gyroid convergence proof",
+            "experimental_validation": False}
+
+
+def run_shell_benchmark(solver, output_dir):
+    """Execute the DKT18 cantilever comparison and preserve actual solver output."""
+    directory = Path(output_dir).resolve()
+    if directory.exists() and any(directory.iterdir()):
+        raise FileExistsError(f"Benchmark output directory is not empty: {directory}")
+    p = write_shell_benchmark(directory)
+    csv_path, frames, execution = solver.solve(directory, SHELL_NAME)
+    result = analyze_shell_benchmark(read_benchmark_csv(csv_path), p)
+    result.update({"solver": execution, "raw_history": csv_path.name, "animation_frame_count": len(frames)})
+    (directory / "benchmark.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result

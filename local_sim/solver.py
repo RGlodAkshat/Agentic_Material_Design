@@ -35,6 +35,8 @@ class Solver:
             names = [f"{tool}_win64{'_impi' if tool in ('starter', 'engine') else ''}.exe", f"{tool}_win64.exe"]
         else:
             names = [f"{tool}_{self.target}{'_gf' if tool in ('starter', 'engine') else ''}"]
+            if tool not in ("starter", "engine"):
+                names.append(f"{tool}_{self.target}_gf")
         for name in names:
             path = self.root / "exec" / name
             if path.exists():

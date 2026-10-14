@@ -102,7 +102,7 @@ def write_deck(directory, mesh, config, test_type, *, duration_s=None):
     engine += "/VERS/2026\n/PRINT/-10000\n/DT\n" + _f(step_scale, 0)
     engine += "/TFILE/4\n" + _f(duration / config["history_intervals"])
     engine += "/TH/VERS/2021\n/TH/TITLE\n/ANIM/DT\n" + _f(0, duration / config["animation_intervals"])
-    engine += "/ANIM/VECT/DISP\n/ANIM/VECT/VEL\n/ANIM/VECT/CONT\n/ANIM/SHELL/VONM\n/ANIM/SHELL/VONM/UPPER\n/ANIM/SHELL/VONM/LOWER\n/ANIM/SHELL/EPSP\n/ANIM/SHELL/EPSP/UPPER\n/ANIM/SHELL/EPSP/LOWER\n/ANIM/SHELL/THIC\n"
+    engine += "/ANIM/VECT/DISP\n/ANIM/VECT/VEL\n/ANIM/VECT/CONT\n/ANIM/SHELL/VONM\n/ANIM/SHELL/EPSP\n/ANIM/SHELL/EPSP/UPPER\n/ANIM/SHELL/EPSP/LOWER\n/ANIM/SHELL/THIC\n"
     (directory / f"{name}_0001.rad").write_text(engine)
     return {"name": name, "test_type": test_type, "duration_s": duration,
             "history_interval_s": duration / config["history_intervals"],
