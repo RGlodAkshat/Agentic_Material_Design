@@ -1,9 +1,9 @@
-"""Independent elastic-cube check of the actual solver and rigid-plane fixture.
+"""Independent elastic compression, impact, and shell-bending solver benchmarks.
 
-The cube uses one fully integrated brick and a linear elastic material. It checks
-units, unconstrained lateral Poisson expansion, prescribed motion, true contact
-forces after impulse conversion, elastic work, and global energy accounting.
-It does not validate Gyroid shell bending, plasticity, crushing, or print data.
+A fully integrated elastic cube checks physical units, rigid-plane contact,
+Poisson expansion, loading work and rebound. A slender DKT18 cantilever checks
+elastic shell bending against its beam limit. Neither establishes Gyroid mesh
+convergence, plasticity, crushing, fracture, or agreement with printed specimens.
 """
 from __future__ import annotations
 
@@ -109,7 +109,10 @@ def read_benchmark_csv(path):
     """Read actual converter output; trim padded titles and trailing CSV cells."""
     with Path(path).open(newline="") as source:
         reader = csv.reader(source)
-        headings = [h.strip(" \t\r\n\x04") for h in next(reader)]
+        native_headings = next(reader)
+        if any("\x04" in heading for heading in native_headings):
+            raise ValueError("Unnormalized EOT defect: normalize native history before treating impulses as forces")
+        headings = [h.strip() for h in native_headings]
         while headings and not headings[-1]:
             headings.pop()
         rows = []

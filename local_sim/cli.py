@@ -90,6 +90,7 @@ def prepare(args):
     _save_json(directory / "case.json", config)
     metadata["case_sha256"] = hashlib.sha256((directory / "case.json").read_bytes()).hexdigest()
     metadata["starter_sha256"] = hashlib.sha256((directory / f"{args.test}_0000.rad").read_bytes()).hexdigest()
+    metadata["engine_sha256"] = hashlib.sha256((directory / f"{args.test}_0001.rad").read_bytes()).hexdigest()
     metadata["mesh_sha256"] = hashlib.sha256((directory / "mesh.json").read_bytes()).hexdigest()
     metadata["software_versions"] = _versions()
     _save_json(directory / "metadata.json", metadata)
@@ -170,7 +171,7 @@ def main(argv=None):
     verify.add_argument("--end-time", type=float, help="Common observation window; both impacts must have completed rebound")
     benchmark = sub.add_parser("benchmark", help="Run an independent analytical elastic-cube solver check")
     benchmark.add_argument("--output", required=True)
-    benchmark.add_argument("--kind", choices=("compression", "impact"), default="compression")
+    benchmark.add_argument("--kind", choices=("compression", "impact", "shell"), default="compression")
     _solver_arguments(benchmark)
     args = parser.parse_args(argv)
     if args.command == "setup":
@@ -201,8 +202,8 @@ def main(argv=None):
         if not evidence["passed"] or any(check["status"] != "passed" for check in analysis["checks"]):
             raise SystemExit(1)
     elif args.command == "benchmark":
-        from .benchmarks import run_elastic_benchmark, run_impact_benchmark
-        runner = run_elastic_benchmark if args.kind == "compression" else run_impact_benchmark
+        from .benchmarks import run_elastic_benchmark, run_impact_benchmark, run_shell_benchmark
+        runner = {"compression": run_elastic_benchmark, "impact": run_impact_benchmark, "shell": run_shell_benchmark}[args.kind]
         result = runner(solver_from_args(args), args.output)
         print(json.dumps(result, indent=2))
         if not result["passed"]:

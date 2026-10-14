@@ -77,6 +77,9 @@ class Solver:
         starter_text = (directory / f"{name}_0000.out").read_text(errors="replace")
         if re.search(r"THERE ARE\s+[1-9]\d* INITIAL PENETRATIONS", starter_text) or "unsupported field exists" in starter_text:
             raise RuntimeError("Starter geometry/contact/input check failed; inspect initial penetrations or unsupported fields before running")
+        warnings = sorted(set(int(value) for value in re.findall(r"WARNING ID\s*:\s*(\d+)", starter_text)))
+        if set(warnings) - {312}:
+            raise RuntimeError(f"Unreviewed Starter warnings: {warnings}; inspect the input before running")
         evidence.append(self.run_tool("engine", ["-i", f"{name}_0001.rad"], directory))
         output = directory / f"{name}_0001.out"
         text = output.read_text(errors="replace") if output.exists() else ""
@@ -94,6 +97,8 @@ class Solver:
             if len(csvs) != 1:
                 raise RuntimeError("History converter did not create a unique CSV")
             csv_path = csvs[0]
+        from .conversion import normalize_native_history
+        conversion = normalize_native_history(csv_path, Path(str(history[0]) + "_TITLES"))
         animations = sorted(p for p in directory.iterdir() if re.search(r"A\d{3,}$", p.name))
         vtk_paths = []
         for index, path in enumerate(animations):
@@ -103,4 +108,6 @@ class Solver:
         if not vtk_paths:
             raise RuntimeError("No actual solver animation frames were produced")
         return csv_path, vtk_paths, {"solver": "OpenCourant", "release": self.installation["release"], "installation": self.installation, "target": self.target,
-                                     "threads": self.threads, "runs": evidence, "solver_completed": True}
+                                     "threads": self.threads, "runs": evidence, "solver_completed": True,
+                                     "history_conversion": conversion, "starter_warning_ids": warnings,
+                                     "starter_warning_scope": "312 flags potentially incompatible nodal kinematic conditions. This fixture places all specimen nodes in two parallel rigid-plane groups; their separation stays positive in the prescribed test. The warning is retained, and all other warning IDs require review." if 312 in warnings else "No Starter warning IDs recorded"}

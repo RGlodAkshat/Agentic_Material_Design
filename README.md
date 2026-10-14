@@ -10,7 +10,7 @@ for this workflow. Agentic optimisation is outside v1.
 
 > **Research status:** PLA is uncalibrated. Read each report's numerical quality
 > gates before interpreting its curves. Independent elastic benchmarks check
-> solver units, force and energy; they do not establish experimental accuracy.
+> solver units, force, energy and shell bending; they do not establish experimental accuracy.
 > The older Abaqus study used a coarse mesh and is retained as historical data.
 
 ## Local simulation v1
@@ -29,13 +29,14 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m local_sim setup
 .\.venv\Scripts\python.exe -m local_sim benchmark --kind compression --output runs/local_v1/cube_compression --solver-root .tools/OpenCourant --threads 4
 .\.venv\Scripts\python.exe -m local_sim benchmark --kind impact --output runs/local_v1/cube_impact --solver-root .tools/OpenCourant --threads 4
+.\.venv\Scripts\python.exe -m local_sim benchmark --kind shell --output runs/local_v1/shell_bending --solver-root .tools/OpenCourant --threads 4
 .\.venv\Scripts\python.exe -m local_sim run --test impact --resolution 6 --output runs/local_v1/impact_s6 --solver-root .tools/OpenCourant --threads 4
 Start-Process runs/local_v1/impact_s6/report.html
 ```
 
 Use a new output directory for every run. The solver runs on the CPU; this
 workflow does not use the RTX GPU. The Mac runs the Linux ARM64 solver through
-an existing Lima VM. Native Windows execution should be checked with both
+an existing Lima VM. Native Windows execution should be checked with all three
 benchmarks on the Victus before relying on its results.
 
 See [the v1 guide](docs/local_simulation_v1.md) for setup, compression, mesh and
@@ -43,6 +44,11 @@ time-step checks, energy interpretation, and the model's contact limitations.
 The curated [impact report](results/local_v1/impact/report.html) and
 [verification record](results/local_v1/verification.json) retain the delivered
 simulation evidence.
+
+The `verify` command compares completed runs at fixed wall thickness: one mesh
+refinement and a smaller time step on the coarse mesh. Its 10% mesh and 5% time
+step screens include the full force curve over a completed collision. Passing
+this finite sensitivity check does not establish asymptotic convergence.
 
 ## Historical study
 

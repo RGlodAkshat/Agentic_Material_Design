@@ -40,7 +40,7 @@ class ElasticBenchmarkTests(unittest.TestCase):
         self.assertFalse(result["checks"]["energy_balance_relative_error"]["passed"])
         self.assertFalse(result["checks"]["internal_energy_relative_error"]["passed"])
 
-    def test_windows_converter_eot_is_a_label_delimiter_only(self):
+    def test_windows_converter_eot_cannot_be_silently_called_force(self):
         import csv
         import tempfile
         from pathlib import Path
@@ -52,11 +52,10 @@ class ElasticBenchmarkTests(unittest.TestCase):
                 writer = csv.writer(stream)
                 writer.writerow([key + " \x04" if key.endswith(("DZ", "FNZ")) else key for key in history])
                 writer.writerows(zip(*history.values()))
-            actual = read_benchmark_csv(path)
-        self.assertIn("Platen DZ", actual)
-        self.assertIn("Top wall FNZ", actual)
-        np.testing.assert_array_equal(actual["Top wall FNZ"], history["Top wall FNZ"])
-        self.assertTrue(analyze_elastic_benchmark(actual)["passed"])
+            raw_bytes = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, "Unnormalized EOT"):
+                read_benchmark_csv(path)
+            self.assertEqual(path.read_bytes(), raw_bytes)
 
     def test_missing_or_ambiguous_force_is_rejected(self):
         history = self.history()

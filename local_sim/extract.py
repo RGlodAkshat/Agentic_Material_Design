@@ -24,9 +24,10 @@ import numpy as np
 def _csv_columns(path):
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream)
-        # The pinned Windows converter appends the EOT record terminator to
-        # some /TH/TITLE labels. Remove that delimiter, retaining field names.
-        headers = [h.strip(" \t\r\n\x04") for h in next(reader)]
+        labels = next(reader)
+        if any("\x04" in label for label in labels):
+            raise ValueError("Uncorrected converter EOT labels: wall values may still be impulses; normalize through Solver first")
+        headers = [h.strip() for h in labels]
         if len(set(headers)) != len(headers):
             raise ValueError("History CSV has ambiguous duplicate column titles")
         rows = [[float(x) for x in row] for row in reader if row and any(x.strip() for x in row)]

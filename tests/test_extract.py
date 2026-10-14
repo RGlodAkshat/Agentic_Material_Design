@@ -11,19 +11,16 @@ from local_sim.extract import extract_outputs, read_native_vtk
 
 
 class ExtractTests(unittest.TestCase):
-    def test_windows_converter_eot_labels_preserve_values_and_units(self):
+    def test_uncorrected_windows_eot_cannot_be_labelled_as_force(self):
         with tempfile.TemporaryDirectory() as directory:
             csvpath, vtkpath, mesh, meta = self.fixtures(directory)
-            reference, _, _ = extract_outputs(csvpath, [vtkpath], mesh, meta)
             with csvpath.open(newline="") as stream:
                 records = list(csv.reader(stream))
             records[0] = [label + "\x04 " for label in records[0]]
             with csvpath.open("w", newline="") as stream:
                 csv.writer(stream).writerows(records)
-            actual, _, _ = extract_outputs(csvpath, [vtkpath], mesh, meta)
-            self.assertEqual(set(reference), set(actual))
-            for key in reference:
-                np.testing.assert_array_equal(actual[key], reference[key])
+            with self.assertRaisesRegex(ValueError, "impulses"):
+                extract_outputs(csvpath, [vtkpath], mesh, meta)
 
     def fixtures(self, directory):
         mesh = {"vertices_mm": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]],

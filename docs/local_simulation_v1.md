@@ -55,7 +55,7 @@ can be supplied through `--solver-root` or `OPENCOURANT_PATH`.
 The HP Victus has Windows 11, a 14th-generation i7 with 16 cores/24 threads,
 24 GB DDR5 RAM, and an RTX 5060 Laptop GPU. Start with four CPU threads and
 measure runtime before increasing parallelism. This workflow does not use the
-GPU. Native Windows execution must pass both local benchmarks on that machine;
+GPU. Native Windows execution must pass all three local benchmarks on that machine;
 a passing Mac run does not establish Windows runtime behaviour.
 
 ## Independent benchmarks
@@ -63,12 +63,17 @@ a passing Mac run does not establish Windows runtime behaviour.
 ```powershell
 .\.venv\Scripts\python.exe -m local_sim benchmark --kind compression --output runs/local_v1/cube_compression --solver-root .tools/OpenCourant --threads 4
 .\.venv\Scripts\python.exe -m local_sim benchmark --kind impact --output runs/local_v1/cube_impact --solver-root .tools/OpenCourant --threads 4
+.\.venv\Scripts\python.exe -m local_sim benchmark --kind shell --output runs/local_v1/shell_bending --solver-root .tools/OpenCourant --threads 4
 ```
 
 The elastic cube compression benchmark checks analytical stiffness `EA/L`,
 force, and work. Its free-impact counterpart checks the lightweight cube's
 mass/spring limit for peak force, compression, contact timing, impulse,
-rebound, and energy accounting. Each writes `benchmark.json` with tolerances
+rebound, and energy accounting. A DKT18 cantilever benchmark checks the same
+shell formulation used by the Gyroid against its slender-beam bending limit.
+The measured cantilever stiffness differed by 2.54% and its internal energy by
+2.53% from that limit; all specified checks passed on Linux ARM64. Each
+benchmark writes `benchmark.json` with tolerances
 and fails its exit status when a required check fails. These benchmarks do not
 validate Gyroid buckling, plasticity, self-contact, fracture, or printed PLA.
 
@@ -87,6 +92,10 @@ deformation scale. It supports rotation, play/pause, frame selection, force
 versus time and displacement, energy curves, quality checks, and CSV/JSON
 downloads. Open it in a current Edge, Chrome, Firefox, or Safari browser; no
 web service is required.
+
+Stress playback uses the exported scalar von Mises field. Upper/lower shell
+stress fields are not available in the current export, so it cannot establish
+a bending failure assessment.
 
 Rebuild a completed report without solving again:
 
@@ -121,6 +130,17 @@ Histories use seconds, newtons, millimetres, MPa, and joules. The solver uses
 consistent N–mm–tonne–s units; N·mm is converted to joules. Rigid-wall histories
 require source-aware impulse/force conversion rather than renaming columns.
 
+The pinned native Windows converter has a diagnosed string-termination defect:
+an ASCII EOT byte after a ten-character variable label prevents its impulse
+selectors from matching, leaving cumulative impulse under a force label.
+`conversion.py` repairs only this exact signature with the matching `_TITLES`
+identities. It applies the upstream float32 central-difference formula once,
+without fitted scaling, and preserves `.csv.raw` plus `.conversion.json` hashes
+and correction provenance. Unknown affected fields are rejected; unaffected
+native CSV values remain unchanged. Differentiating the printed values can add
+rounding noise. The diagnosed [upstream source](https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c)
+is pinned in the correction record.
+
 Results include force, platen motion, impulse, compression, mechanical work,
 global internal/kinetic/rotational energy, external work, artificial/hourglass
 energy, and separately available specimen plastic work and contact/friction/
@@ -146,8 +166,18 @@ time steps, including force, compression, impulse, and energy curves:
 
 ```powershell
 .\.venv\Scripts\python.exe -m local_sim run --test impact --resolution 8 --output runs/local_v1/impact_s8 --solver-root .tools/OpenCourant --threads 4
-.\.venv\Scripts\python.exe -m local_sim run --test impact --resolution 8 --time-step-scale 0.15 --output runs/local_v1/impact_s8_dt015 --solver-root .tools/OpenCourant --threads 4
+.\.venv\Scripts\python.exe -m local_sim run --test impact --resolution 6 --time-step-scale 0.15 --output runs/local_v1/impact_s6_dt015 --solver-root .tools/OpenCourant --threads 4
+.\.venv\Scripts\python.exe -m local_sim verify --coarse runs/local_v1/impact_s6 --fine runs/local_v1/impact_s8 --smaller-step runs/local_v1/impact_s6_dt015 --end-time 0.002
 ```
+
+`verify` requires identical physical parameters and fixed thickness. The time
+step comparison must retain the identical coarse mesh; the mesh comparison
+must retain the same time-step scale. Both impacts must finish contact and
+rebound within the shared observation window. Peak force, compression, impulse,
+and full force-curve relative L2 error must meet 10% mesh and 5% time-step
+limits. These declared v1 limits are finite sensitivity screens, not general or
+asymptotic convergence. The command records `verification.json` in the finer
+run, rebuilds its report, and fails its exit status if required checks fail.
 
 Rigid nodal platen contact ignores shell thickness. TYPE25 shell self-contact
 retains thickness and excludes nearby same-sheet pairs; edge-to-edge contact is
@@ -193,7 +223,9 @@ release, platform, threads, and timings.
 | `deck.py` | Material, shells, fixtures, contact and outputs |
 | `solver.py` | Native/VM execution and failure checks |
 | `extract.py` | Source-aware units and real animation fields |
+| `conversion.py` | Restricted native converter repair and raw-data provenance |
 | `results.py` | Mechanics and numerical quality gates |
+| `verification.py` | Fixed-thickness mesh and time-step sensitivity comparisons |
 | `report.py` | Interactive offline presentation |
 | `benchmarks.py` | Independent analytical references |
 | `cli.py` | Setup, preparation, execution and rebuilding |
