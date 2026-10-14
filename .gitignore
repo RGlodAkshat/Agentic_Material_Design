@@ -35,3 +35,6 @@ results/*.pdf
 venv/
 *.pyc
 
+# Open-source solver binaries and local package archives.
+.tools/
+

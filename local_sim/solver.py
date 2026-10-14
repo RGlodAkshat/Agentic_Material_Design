@@ -1,0 +1,104 @@
+"""Run pinned OpenCourant tools natively or inside an existing Lima VM.
+
+Solver installation remains external to the repository. All raw files and logs
+are preserved in a unique output directory. No failed job becomes a result.
+"""
+from __future__ import annotations
+
+import os
+import hashlib
+import json
+import platform
+import re
+import subprocess
+import time
+from pathlib import Path
+
+
+class Solver:
+    def __init__(self, root, *, threads=2, lima_instance=None, limactl="limactl"):
+        # Preserve the mounted spelling: macOS /tmp resolves to /private/tmp,
+        # but the Linux VM mount can intentionally be at /tmp.
+        self.root = Path(os.path.abspath(root))
+        self.threads = int(threads)
+        self.lima_instance, self.limactl = lima_instance, str(limactl)
+        if self.threads < 1:
+            raise ValueError("threads must be positive")
+        self.target = "linuxa64" if lima_instance else "win64" if os.name == "nt" else "linuxa64" if platform.machine() == "aarch64" else "linux64"
+        if not lima_instance and platform.system() == "Darwin":
+            raise RuntimeError("Mac runs require --lima-instance with the Linux ARM64 package; use the native Windows package on Victus")
+        manifest = self.root / "local_install.json"
+        self.installation = json.loads(manifest.read_text()) if manifest.exists() else {"release": "unrecorded external installation"}
+
+    def _executable(self, tool):
+        if self.target == "win64":
+            names = [f"{tool}_win64{'_impi' if tool in ('starter', 'engine') else ''}.exe", f"{tool}_win64.exe"]
+        else:
+            names = [f"{tool}_{self.target}{'_gf' if tool in ('starter', 'engine') else ''}"]
+        for name in names:
+            path = self.root / "exec" / name
+            if path.exists():
+                return path
+        raise FileNotFoundError(f"Missing {tool} executable in {self.root / 'exec'}: {names}")
+
+    def run_tool(self, tool, arguments, directory, *, stdout_path=None):
+        executable = self._executable(tool)
+        runtime = self.root / "extlib"
+        env_values = {"RAD_CFG_PATH": str(self.root / "hm_cfg_files"), "OMP_NUM_THREADS": str(self.threads), "KMP_STACKSIZE": "64m"}
+        if self.target == "win64":
+            directories = [runtime / "hm_reader" / "win64", runtime / "h3d" / "lib" / "win64", runtime / "intelOneAPI_runtime" / "win64"]
+            env_values["PATH"] = os.pathsep.join(map(str, directories)) + os.pathsep + os.environ.get("PATH", "")
+        else:
+            env_values["LD_LIBRARY_PATH"] = ":".join(map(str, [runtime / "hm_reader" / self.target, runtime / "h3d" / "lib" / self.target]))
+        args = [str(executable), *map(str, arguments)]
+        if self.lima_instance:
+            command = [self.limactl, "shell", "--workdir", str(Path(directory).resolve()), self.lima_instance,
+                       "env", *[f"{k}={v}" for k, v in env_values.items()], *args]
+            env = None
+        else:
+            command, env = args, {**os.environ, **env_values}
+        log = Path(stdout_path) if stdout_path else Path(directory) / f"{tool}.log"
+        start = time.perf_counter()
+        with log.open("wb") as output, (Path(directory) / f"{tool}.stderr.log").open("wb") as error:
+            result = subprocess.run(command, cwd=directory, env=env, stdout=output, stderr=error)
+        if result.returncode:
+            raise RuntimeError(f"{tool} exited {result.returncode}; inspect {log} and {tool}.stderr.log")
+        with executable.open("rb") as binary:
+            digest = hashlib.file_digest(binary, "sha256").hexdigest()
+        return {"tool": tool, "executable": executable.name, "executable_sha256": digest,
+                "elapsed_s": time.perf_counter() - start, "exit_code": result.returncode}
+
+    def solve(self, directory, name):
+        directory = Path(directory).resolve()
+        evidence = [self.run_tool("starter", ["-i", f"{name}_0000.rad", "-np", "1"], directory),
+                   ]
+        starter_text = (directory / f"{name}_0000.out").read_text(errors="replace")
+        if re.search(r"THERE ARE\s+[1-9]\d* INITIAL PENETRATIONS", starter_text) or "unsupported field exists" in starter_text:
+            raise RuntimeError("Starter geometry/contact/input check failed; inspect initial penetrations or unsupported fields before running")
+        evidence.append(self.run_tool("engine", ["-i", f"{name}_0001.rad"], directory))
+        output = directory / f"{name}_0001.out"
+        text = output.read_text(errors="replace") if output.exists() else ""
+        if "NORMAL TERMINATION" not in text.upper() or any(word in text.upper() for word in ("RUN KILLED", "USER BREAK", "ERROR TERMINATION")):
+            raise RuntimeError(f"Engine did not record NORMAL TERMINATION: {output}")
+        history = sorted(directory.glob("*.thy")) + sorted(directory.glob("*T01"))
+        if len(history) != 1:
+            raise RuntimeError(f"Expected one binary history, found {history}")
+        if not Path(str(history[0]) + "_TITLES").exists():
+            raise RuntimeError("Missing matching /TH/TITLE metadata; raw contact impulses cannot be labelled as forces")
+        self.run_tool("th_to_csv", [history[0].name], directory)
+        csv_path = Path(str(history[0]) + ".csv")
+        if not csv_path.exists():
+            csvs = sorted(directory.glob("*.csv"))
+            if len(csvs) != 1:
+                raise RuntimeError("History converter did not create a unique CSV")
+            csv_path = csvs[0]
+        animations = sorted(p for p in directory.iterdir() if re.search(r"A\d{3,}$", p.name))
+        vtk_paths = []
+        for index, path in enumerate(animations):
+            target = directory / f"frame_{index:03d}.vtk"
+            self.run_tool("anim_to_vtk", [path.name], directory, stdout_path=target)
+            vtk_paths.append(target)
+        if not vtk_paths:
+            raise RuntimeError("No actual solver animation frames were produced")
+        return csv_path, vtk_paths, {"solver": "OpenCourant", "release": self.installation["release"], "installation": self.installation, "target": self.target,
+                                     "threads": self.threads, "runs": evidence, "solver_completed": True}
