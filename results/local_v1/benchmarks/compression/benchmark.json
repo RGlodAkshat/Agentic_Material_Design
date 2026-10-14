@@ -1,0 +1,85 @@
+{
+  "benchmark": "frictionless_linear_elastic_cube",
+  "passed": true,
+  "specification": {
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "density_kg_m3": 1240.0,
+    "cube_length_mm": 10.0,
+    "compression_mm": 0.1,
+    "loading_duration_s": 0.02,
+    "hold_duration_s": 0.005,
+    "platen_mass_kg": 1.0
+  },
+  "metrics": {
+    "analytical_stiffness_n_mm": 30000.0,
+    "measured_stiffness_n_mm": 29999.843020210996,
+    "analytical_final_force_n": 3000.0,
+    "measured_final_force_n": 3000.001650000001,
+    "analytical_work_j": 0.15000000000000002,
+    "measured_contact_work_j": 0.15001067768726511,
+    "measured_internal_energy_j": 0.15000009999999997,
+    "final_displacement_mm": 0.1,
+    "stiffness_relative_error": 5.23265963348063e-06,
+    "force_relative_error": 5.500000004321492e-07,
+    "contact_work_relative_error": 7.118458176735842e-05,
+    "internal_energy_relative_error": 6.666666663157628e-07,
+    "energy_balance_relative_error": 0.0006937372133334709
+  },
+  "checks": {
+    "stiffness_relative_error": {
+      "value": 5.23265963348063e-06,
+      "limit": 0.03,
+      "passed": true
+    },
+    "force_relative_error": {
+      "value": 5.500000004321492e-07,
+      "limit": 0.03,
+      "passed": true
+    },
+    "contact_work_relative_error": {
+      "value": 7.118458176735842e-05,
+      "limit": 0.03,
+      "passed": true
+    },
+    "internal_energy_relative_error": {
+      "value": 6.666666663157628e-07,
+      "limit": 0.03,
+      "passed": true
+    },
+    "energy_balance_relative_error": {
+      "value": 0.0006937372133334709,
+      "limit": 0.01,
+      "passed": true
+    },
+    "prescribed_displacement": {
+      "value": 0.1,
+      "expected": 0.1,
+      "passed": true
+    }
+  },
+  "scope": "Units, elastic axial mechanics, rigid-wall force conversion, motion and energy accounting",
+  "limitations": "Does not validate Gyroid shells, plasticity, self-contact, fracture or printed PLA",
+  "experimental_validation": false,
+  "solver": {
+    "solver": "OpenCourant",
+    "release": "latest-20261011",
+    "target": "linuxa64",
+    "threads": 1,
+    "runs": [
+      {
+        "tool": "starter",
+        "elapsed_s": 1.311774333997164,
+        "exit_code": 0
+      },
+      {
+        "tool": "engine",
+        "elapsed_s": 2.3570764579926617,
+        "exit_code": 0
+      }
+    ],
+    "solver_completed": true
+  },
+  "raw_history": "elastic_cube_0001.thy.csv",
+  "animation_frame_count": 11
+}

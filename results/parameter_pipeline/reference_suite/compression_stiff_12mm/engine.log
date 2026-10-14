@@ -1,0 +1,97 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**               Linux 64 bits, ARM, GFortran compiler                **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: elastic_cube  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     2
+ 14/10/2026
+ NC=       0 T= 0.0000E+00 DT= 1.3033E-06 ERR=  0.0% DM/M= 0.0000E+00
+     ANIMATION FILE: elastic_cubeA001 WRITTEN
+ NC=    1000 T= 1.3033E-03 DT= 1.3033E-06 ERR=  0.5% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.12 s  REMAINING TIME=          1.30 s
+     ANIMATION FILE: elastic_cubeA002 WRITTEN
+ NC=    2000 T= 2.6066E-03 DT= 1.3033E-06 ERR=  0.3% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.22 s  REMAINING TIME=          1.04 s
+     ANIMATION FILE: elastic_cubeA003 WRITTEN
+ NC=    3000 T= 3.9098E-03 DT= 1.3033E-06 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.31 s  REMAINING TIME=          0.89 s
+     ANIMATION FILE: elastic_cubeA004 WRITTEN
+ NC=    4000 T= 5.2131E-03 DT= 1.3033E-06 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.41 s  REMAINING TIME=          0.77 s
+     ANIMATION FILE: elastic_cubeA005 WRITTEN
+ NC=    5000 T= 6.5164E-03 DT= 1.3033E-06 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.50 s  REMAINING TIME=          0.65 s
+     ANIMATION FILE: elastic_cubeA006 WRITTEN
+ NC=    6000 T= 7.8197E-03 DT= 1.3033E-06 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.60 s  REMAINING TIME=          0.55 s
+     ANIMATION FILE: elastic_cubeA007 WRITTEN
+ NC=    7000 T= 9.1230E-03 DT= 1.3033E-06 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.73 s  REMAINING TIME=          0.47 s
+ NC=    8000 T= 1.0426E-02 DT= 1.3033E-06 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.83 s  REMAINING TIME=          0.37 s
+     ANIMATION FILE: elastic_cubeA008 WRITTEN
+ NC=    9000 T= 1.1730E-02 DT= 1.3033E-06 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.93 s  REMAINING TIME=          0.26 s
+     ANIMATION FILE: elastic_cubeA009 WRITTEN
+ NC=   10000 T= 1.3033E-02 DT= 1.3033E-06 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          1.02 s  REMAINING TIME=          0.15 s
+     ANIMATION FILE: elastic_cubeA010 WRITTEN
+ NC=   11000 T= 1.4336E-02 DT= 1.3033E-06 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          1.12 s  REMAINING TIME=          0.05 s
+     RESTART FILES: elastic_cube_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: elastic_cubeA011 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .4235E+00 .1748E+00 .1121E+00 .2618E+00 .2063E+00 .5520E-01 .1600E+01
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .5260E-02     0.33 % 
+ ELEMENT FORCES..............: .4235E+00    26.47 % 
+ KINEMATIC COND..............: .1748E+00    10.93 % 
+ INTEGRATION.................: .1121E+00     7.01 % 
+ ASSEMBLING..................: .5520E-01     3.45 % 
+ OTHERS (including I/O)......: .8292E+00    51.82 % 
+ TOTAL.......................: .1600E+01   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       52 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       52 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       52 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       52 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          0 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB
+ RESTART FILE SIZE .........................:          0 MB
+  
+ ELAPSED TIME     =          1.17 s
+                          0:00:01
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :   11511

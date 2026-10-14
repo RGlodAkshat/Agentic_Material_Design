@@ -1,0 +1,45 @@
+name: Local simulation verification
+
+on:
+  push:
+    paths: ['local_sim/**', 'tests/**', 'requirements-local.txt', '.github/workflows/local-simulation.yml']
+  pull_request:
+    paths: ['local_sim/**', 'tests/**', 'requirements-local.txt', '.github/workflows/local-simulation.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mechanics:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-local.txt
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-local.txt
+      - name: Unit and failure-path checks
+        run: python -m unittest discover -s tests -v
+      - name: Install checksum-verified solver
+        run: python -m local_sim setup
+      - name: Analytical compression benchmark
+        run: python -m local_sim benchmark --kind compression --output runs/ci/compression --solver-root .tools/OpenCourant --threads 1
+      - name: Analytical impact benchmark
+        run: python -m local_sim benchmark --kind impact --output runs/ci/impact --solver-root .tools/OpenCourant --threads 1
+      - name: Gyroid impact integration check
+        run: python -m local_sim run --test impact --resolution 8 --duration 0.002 --time-step-scale 0.6 --output runs/ci/gyroid --solver-root .tools/OpenCourant --threads 1
+      - name: Preserve benchmark evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mechanics-${{ matrix.os }}
+          path: runs/ci/

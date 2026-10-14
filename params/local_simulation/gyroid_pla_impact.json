@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "name": "gyroid_pla_impact",
+  "test_type": "impact",
+  "loading_axis": "z",
+  "specimen": {
+    "topology": "gyroid",
+    "dimensions_mm": [
+      50,
+      50,
+      50
+    ],
+    "cells_per_axis": [
+      3,
+      3,
+      3
+    ],
+    "samples_per_cell": 8,
+    "shell_wall_thickness_mm": 1.5535520045
+  },
+  "material": {
+    "id": "pla_assumed"
+  },
+  "impact": {
+    "impactor_mass_kg": 1,
+    "drop_height_mm": 100,
+    "initial_gap_mm": 0.5,
+    "duration_s": 0.003
+  },
+  "compression": {
+    "terminal_strain": 0.05,
+    "duration_s": 0.04,
+    "hold_duration_s": 0.01,
+    "platen_mass_kg": 1
+  },
+  "contact": {
+    "platen_friction": 0.2,
+    "self_friction": 0.2,
+    "self_contact": true
+  },
+  "numerics": {
+    "shell_damping": 0.0001,
+    "contact_damping": 0.05
+  },
+  "time_step_scale": 0.3,
+  "history_intervals": 6000,
+  "animation_intervals": 60
+}

@@ -1,0 +1,811 @@
+{
+  "status": "passed_finite_numerical_screen",
+  "experimental_validation": false,
+  "scope": "One Gyroid shell, assumed PLA, one 0.981 J elastic impact. No fracture, severe crushing, or physical printed-specimen validation.",
+  "impact": {
+    "peak_contact_force_n": 5375.956,
+    "peak_force_time_s": 0.0007266675,
+    "maximum_compression_mm": 0.3730791,
+    "contact_impulse_ns": 2.7594759316873425,
+    "net_contact_work_j": 0.060774576475863554,
+    "positive_loading_work_j": 0.9818948331106898,
+    "final_platen_displacement_mm": -1.0710648,
+    "peak_internal_energy_j": 0.9483764,
+    "restitution_coefficient_at_end": 0.9688830125207573,
+    "initial_impactor_kinetic_energy_j": 0.980999854898,
+    "final_impactor_kinetic_energy_j": 0.9208982041919999,
+    "impactor_kinetic_energy_loss_j": 0.060101650706000154,
+    "positive_loading_work_per_mass_j_kg": 21.50272167895308,
+    "compressive_modulus_mpa_2_to_5_percent": null,
+    "work_to_50_percent_j": null,
+    "work_to_50_percent_per_mass_j_kg": null,
+    "work_to_50_percent_per_volume_j_mm3": null,
+    "terminal_engineering_strain": null,
+    "peak_engineering_stress_mpa": null,
+    "initial_stiffness_n_mm_2_to_5_percent": null,
+    "work_to_current_strain_limit_j": null,
+    "work_to_current_strain_limit_per_mass_j_kg": null,
+    "work_to_current_strain_limit_per_volume_j_mm3": null
+  },
+  "checks": [
+    {
+      "name": "solver_completed",
+      "value": null,
+      "status": "passed",
+      "detail": "Successful solver termination is required"
+    },
+    {
+      "name": "geometry_quality",
+      "value": {
+        "node_count": 8688,
+        "triangle_count": 16416,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 1368,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.4442669977115639,
+        "minimum_triangle_area_mm2": 0.10237039661724913,
+        "minimum_triangle_quality": 0.38895337785029377,
+        "median_triangle_quality": 0.9173625396832654,
+        "surface_area_mm2": 23704.132181173234,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 7.882583474838611e-15,
+        "passed": true
+      },
+      "status": "passed",
+      "detail": "Requires recorded independent verification"
+    },
+    {
+      "name": "convergence",
+      "value": {
+        "passed": true,
+        "scope": "One mesh refinement and one time-step refinement on the coarse mesh; captured impact only. This is a finite sensitivity screen, not asymptotic convergence or experimental validation.",
+        "comparisons": [
+          {
+            "kind": "mesh",
+            "status": "passed",
+            "passed": true,
+            "limit": 0.1,
+            "comparison_end_s": 0.001999674,
+            "reference_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_dt06",
+            "candidate_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s8_dt06",
+            "metrics": {
+              "peak_force_n": {
+                "reference": 5492.956,
+                "candidate": 5375.956,
+                "relative_difference": 0.021300006772309844
+              },
+              "maximum_compression_mm": {
+                "reference": 0.3691156,
+                "candidate": 0.3730791,
+                "relative_difference": 0.010623752442846595
+              },
+              "contact_impulse_ns": {
+                "reference": 2.7582420851315623,
+                "candidate": 2.7594759316873425,
+                "relative_difference": 0.00044713075465228636
+              }
+            },
+            "checks": [
+              {
+                "name": "same_physical_model",
+                "passed": true,
+                "differing_fields": [],
+                "reference_thickness_mm": 1.5535520045,
+                "candidate_thickness_mm": 1.5535520045
+              },
+              {
+                "name": "same_solver",
+                "passed": true
+              },
+              {
+                "name": "independent_physics_checks",
+                "passed": true,
+                "detail": "Completed solver, geometry, energy, artificial-energy and force-acceleration checks must pass; convergence is not used recursively"
+              },
+              {
+                "name": "only_mesh_changed",
+                "passed": true,
+                "reference_resolution": 6,
+                "candidate_resolution": 8
+              },
+              {
+                "name": "reference_complete_collision",
+                "passed": true,
+                "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+              },
+              {
+                "name": "candidate_complete_collision",
+                "passed": true,
+                "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+              },
+              {
+                "name": "peak_force_n",
+                "passed": true,
+                "reference": 5492.956,
+                "candidate": 5375.956,
+                "relative_difference": 0.021300006772309844,
+                "limit": 0.1
+              },
+              {
+                "name": "maximum_compression_mm",
+                "passed": true,
+                "reference": 0.3691156,
+                "candidate": 0.3730791,
+                "relative_difference": 0.010623752442846595,
+                "limit": 0.1
+              },
+              {
+                "name": "contact_impulse_ns",
+                "passed": true,
+                "reference": 2.7582420851315623,
+                "candidate": 2.7594759316873425,
+                "relative_difference": 0.00044713075465228636,
+                "limit": 0.1
+              },
+              {
+                "name": "force_curve_relative_l2_error",
+                "passed": true,
+                "value": 0.02283337493670496,
+                "limit": 0.1,
+                "detail": "Time-integrated curve error at common physical times; no peak shifting or smoothing"
+              }
+            ],
+            "limitations": "Two-level numerical sensitivity screen for this captured collision; not experimental validation or general convergence"
+          },
+          {
+            "kind": "time_step",
+            "status": "passed",
+            "passed": true,
+            "limit": 0.05,
+            "comparison_end_s": 0.00199971,
+            "reference_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_dt06",
+            "candidate_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_verified",
+            "metrics": {
+              "peak_force_n": {
+                "reference": 5492.956,
+                "candidate": 5481.904,
+                "relative_difference": 0.002012031408953518
+              },
+              "maximum_compression_mm": {
+                "reference": 0.3691156,
+                "candidate": 0.3690869,
+                "relative_difference": 7.775341925400232e-05
+              },
+              "contact_impulse_ns": {
+                "reference": 2.7582420851315623,
+                "candidate": 2.758028345991007,
+                "relative_difference": 7.749107364709498e-05
+              }
+            },
+            "checks": [
+              {
+                "name": "same_physical_model",
+                "passed": true,
+                "differing_fields": [],
+                "reference_thickness_mm": 1.5535520045,
+                "candidate_thickness_mm": 1.5535520044980968
+              },
+              {
+                "name": "same_solver",
+                "passed": true
+              },
+              {
+                "name": "independent_physics_checks",
+                "passed": true,
+                "detail": "Completed solver, geometry, energy, artificial-energy and force-acceleration checks must pass; convergence is not used recursively"
+              },
+              {
+                "name": "only_time_step_changed",
+                "passed": true,
+                "reference_scale": 0.6,
+                "candidate_scale": 0.3
+              },
+              {
+                "name": "reference_complete_collision",
+                "passed": true,
+                "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+              },
+              {
+                "name": "candidate_complete_collision",
+                "passed": true,
+                "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+              },
+              {
+                "name": "peak_force_n",
+                "passed": true,
+                "reference": 5492.956,
+                "candidate": 5481.904,
+                "relative_difference": 0.002012031408953518,
+                "limit": 0.05
+              },
+              {
+                "name": "maximum_compression_mm",
+                "passed": true,
+                "reference": 0.3691156,
+                "candidate": 0.3690869,
+                "relative_difference": 7.775341925400232e-05,
+                "limit": 0.05
+              },
+              {
+                "name": "contact_impulse_ns",
+                "passed": true,
+                "reference": 2.7582420851315623,
+                "candidate": 2.758028345991007,
+                "relative_difference": 7.749107364709498e-05,
+                "limit": 0.05
+              },
+              {
+                "name": "force_curve_relative_l2_error",
+                "passed": true,
+                "value": 0.011327026197527453,
+                "limit": 0.05,
+                "detail": "Time-integrated curve error at common physical times; no peak shifting or smoothing"
+              }
+            ],
+            "limitations": "Two-level numerical sensitivity screen for this captured collision; not experimental validation or general convergence"
+          }
+        ]
+      },
+      "status": "passed",
+      "detail": "Requires recorded independent verification"
+    },
+    {
+      "name": "energy_balance_relative_error",
+      "value": 0.0007118281345565104,
+      "status": "passed",
+      "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+    },
+    {
+      "name": "artificial_to_peak_internal_energy",
+      "value": 1.245513911986844e-05,
+      "status": "passed",
+      "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+    },
+    {
+      "name": "force_acceleration_nrmse",
+      "value": 0.0008214194850735225,
+      "status": "passed",
+      "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+    }
+  ],
+  "sensitivity": {
+    "passed": true,
+    "scope": "One mesh refinement and one time-step refinement on the coarse mesh; captured impact only. This is a finite sensitivity screen, not asymptotic convergence or experimental validation.",
+    "comparisons": [
+      {
+        "kind": "mesh",
+        "status": "passed",
+        "passed": true,
+        "limit": 0.1,
+        "comparison_end_s": 0.001999674,
+        "reference_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_dt06",
+        "candidate_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s8_dt06",
+        "metrics": {
+          "peak_force_n": {
+            "reference": 5492.956,
+            "candidate": 5375.956,
+            "relative_difference": 0.021300006772309844
+          },
+          "maximum_compression_mm": {
+            "reference": 0.3691156,
+            "candidate": 0.3730791,
+            "relative_difference": 0.010623752442846595
+          },
+          "contact_impulse_ns": {
+            "reference": 2.7582420851315623,
+            "candidate": 2.7594759316873425,
+            "relative_difference": 0.00044713075465228636
+          }
+        },
+        "checks": [
+          {
+            "name": "same_physical_model",
+            "passed": true,
+            "differing_fields": [],
+            "reference_thickness_mm": 1.5535520045,
+            "candidate_thickness_mm": 1.5535520045
+          },
+          {
+            "name": "same_solver",
+            "passed": true
+          },
+          {
+            "name": "independent_physics_checks",
+            "passed": true,
+            "detail": "Completed solver, geometry, energy, artificial-energy and force-acceleration checks must pass; convergence is not used recursively"
+          },
+          {
+            "name": "only_mesh_changed",
+            "passed": true,
+            "reference_resolution": 6,
+            "candidate_resolution": 8
+          },
+          {
+            "name": "reference_complete_collision",
+            "passed": true,
+            "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+          },
+          {
+            "name": "candidate_complete_collision",
+            "passed": true,
+            "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+          },
+          {
+            "name": "peak_force_n",
+            "passed": true,
+            "reference": 5492.956,
+            "candidate": 5375.956,
+            "relative_difference": 0.021300006772309844,
+            "limit": 0.1
+          },
+          {
+            "name": "maximum_compression_mm",
+            "passed": true,
+            "reference": 0.3691156,
+            "candidate": 0.3730791,
+            "relative_difference": 0.010623752442846595,
+            "limit": 0.1
+          },
+          {
+            "name": "contact_impulse_ns",
+            "passed": true,
+            "reference": 2.7582420851315623,
+            "candidate": 2.7594759316873425,
+            "relative_difference": 0.00044713075465228636,
+            "limit": 0.1
+          },
+          {
+            "name": "force_curve_relative_l2_error",
+            "passed": true,
+            "value": 0.02283337493670496,
+            "limit": 0.1,
+            "detail": "Time-integrated curve error at common physical times; no peak shifting or smoothing"
+          }
+        ],
+        "limitations": "Two-level numerical sensitivity screen for this captured collision; not experimental validation or general convergence"
+      },
+      {
+        "kind": "time_step",
+        "status": "passed",
+        "passed": true,
+        "limit": 0.05,
+        "comparison_end_s": 0.00199971,
+        "reference_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_dt06",
+        "candidate_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_verified",
+        "metrics": {
+          "peak_force_n": {
+            "reference": 5492.956,
+            "candidate": 5481.904,
+            "relative_difference": 0.002012031408953518
+          },
+          "maximum_compression_mm": {
+            "reference": 0.3691156,
+            "candidate": 0.3690869,
+            "relative_difference": 7.775341925400232e-05
+          },
+          "contact_impulse_ns": {
+            "reference": 2.7582420851315623,
+            "candidate": 2.758028345991007,
+            "relative_difference": 7.749107364709498e-05
+          }
+        },
+        "checks": [
+          {
+            "name": "same_physical_model",
+            "passed": true,
+            "differing_fields": [],
+            "reference_thickness_mm": 1.5535520045,
+            "candidate_thickness_mm": 1.5535520044980968
+          },
+          {
+            "name": "same_solver",
+            "passed": true
+          },
+          {
+            "name": "independent_physics_checks",
+            "passed": true,
+            "detail": "Completed solver, geometry, energy, artificial-energy and force-acceleration checks must pass; convergence is not used recursively"
+          },
+          {
+            "name": "only_time_step_changed",
+            "passed": true,
+            "reference_scale": 0.6,
+            "candidate_scale": 0.3
+          },
+          {
+            "name": "reference_complete_collision",
+            "passed": true,
+            "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+          },
+          {
+            "name": "candidate_complete_collision",
+            "passed": true,
+            "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+          },
+          {
+            "name": "peak_force_n",
+            "passed": true,
+            "reference": 5492.956,
+            "candidate": 5481.904,
+            "relative_difference": 0.002012031408953518,
+            "limit": 0.05
+          },
+          {
+            "name": "maximum_compression_mm",
+            "passed": true,
+            "reference": 0.3691156,
+            "candidate": 0.3690869,
+            "relative_difference": 7.775341925400232e-05,
+            "limit": 0.05
+          },
+          {
+            "name": "contact_impulse_ns",
+            "passed": true,
+            "reference": 2.7582420851315623,
+            "candidate": 2.758028345991007,
+            "relative_difference": 7.749107364709498e-05,
+            "limit": 0.05
+          },
+          {
+            "name": "force_curve_relative_l2_error",
+            "passed": true,
+            "value": 0.011327026197527453,
+            "limit": 0.05,
+            "detail": "Time-integrated curve error at common physical times; no peak shifting or smoothing"
+          }
+        ],
+        "limitations": "Two-level numerical sensitivity screen for this captured collision; not experimental validation or general convergence"
+      }
+    ]
+  },
+  "benchmarks": {
+    "compression": {
+      "benchmark": "frictionless_linear_elastic_cube",
+      "passed": true,
+      "specification": {
+        "youngs_modulus_mpa": 3000.0,
+        "poissons_ratio": 0.36,
+        "density_kg_m3": 1240.0,
+        "cube_length_mm": 10.0,
+        "compression_mm": 0.1,
+        "loading_duration_s": 0.02,
+        "hold_duration_s": 0.005,
+        "platen_mass_kg": 1.0
+      },
+      "metrics": {
+        "analytical_stiffness_n_mm": 30000.0,
+        "measured_stiffness_n_mm": 29999.843020210996,
+        "analytical_final_force_n": 3000.0,
+        "measured_final_force_n": 3000.001650000001,
+        "analytical_work_j": 0.15000000000000002,
+        "measured_contact_work_j": 0.15001067768726511,
+        "measured_internal_energy_j": 0.15000009999999997,
+        "final_displacement_mm": 0.1,
+        "stiffness_relative_error": 5.23265963348063e-06,
+        "force_relative_error": 5.500000004321492e-07,
+        "contact_work_relative_error": 7.118458176735842e-05,
+        "internal_energy_relative_error": 6.666666663157628e-07,
+        "energy_balance_relative_error": 0.0006937372133334709
+      },
+      "checks": {
+        "stiffness_relative_error": {
+          "value": 5.23265963348063e-06,
+          "limit": 0.03,
+          "passed": true
+        },
+        "force_relative_error": {
+          "value": 5.500000004321492e-07,
+          "limit": 0.03,
+          "passed": true
+        },
+        "contact_work_relative_error": {
+          "value": 7.118458176735842e-05,
+          "limit": 0.03,
+          "passed": true
+        },
+        "internal_energy_relative_error": {
+          "value": 6.666666663157628e-07,
+          "limit": 0.03,
+          "passed": true
+        },
+        "energy_balance_relative_error": {
+          "value": 0.0006937372133334709,
+          "limit": 0.01,
+          "passed": true
+        },
+        "prescribed_displacement": {
+          "value": 0.1,
+          "expected": 0.1,
+          "passed": true
+        }
+      },
+      "scope": "Units, elastic axial mechanics, rigid-wall force conversion, motion and energy accounting",
+      "limitations": "Does not validate Gyroid shells, plasticity, self-contact, fracture or printed PLA",
+      "experimental_validation": false,
+      "solver": {
+        "solver": "OpenCourant",
+        "release": "latest-20261011",
+        "target": "linuxa64",
+        "threads": 1,
+        "runs": [
+          {
+            "tool": "starter",
+            "elapsed_s": 1.311774333997164,
+            "exit_code": 0
+          },
+          {
+            "tool": "engine",
+            "elapsed_s": 2.3570764579926617,
+            "exit_code": 0
+          }
+        ],
+        "solver_completed": true
+      },
+      "raw_history": "elastic_cube_0001.thy.csv",
+      "animation_frame_count": 11
+    },
+    "impact": {
+      "benchmark": "free_impactor_on_linear_elastic_cube",
+      "passed": true,
+      "specification": {
+        "youngs_modulus_mpa": 3000.0,
+        "poissons_ratio": 0.36,
+        "density_kg_m3": 1240.0,
+        "cube_length_mm": 10.0,
+        "platen_mass_kg": 1.0,
+        "time_step_scale": 0.1,
+        "initial_velocity_mm_s": 100.0,
+        "initial_gap_mm": 0.005,
+        "duration_s": 0.0015
+      },
+      "metrics": {
+        "analytical_peak_force_n": 547.722557505166,
+        "measured_peak_force_n": 551.7192,
+        "analytical_maximum_compression_mm": 0.018257418583505537,
+        "measured_maximum_compression_mm": 0.018291349999999998,
+        "analytical_contact_duration_s": 0.0005735737209545475,
+        "analytical_duration_above_1_percent_peak_s": 0.0005699221763770457,
+        "measured_duration_above_1_percent_peak_s": 0.00057181273,
+        "analytical_contact_impulse_ns": 0.2,
+        "measured_contact_impulse_ns": 0.20046233645725242,
+        "measured_restitution_coefficient": 1.003381,
+        "analytical_initial_energy_j": 0.005000000000000001,
+        "measured_initial_global_kinetic_energy_j": 0.005,
+        "measured_peak_internal_energy_j": 0.005020545,
+        "measured_final_impactor_kinetic_energy_j": 0.005033867155805,
+        "maximum_energy_balance_relative_error": 0.0043112927999998385,
+        "maximum_external_work_fraction": 0.0035812579999999986,
+        "cube_to_impactor_mass_ratio": 0.00124
+      },
+      "checks": {
+        "peak_force": {
+          "measured": 551.7192,
+          "expected": 547.722557505166,
+          "relative_error": 0.007296837495680997,
+          "limit": 0.03,
+          "passed": true
+        },
+        "maximum_compression": {
+          "measured": 0.018291349999999998,
+          "expected": 0.018257418583505537,
+          "relative_error": 0.0018585002222120117,
+          "limit": 0.03,
+          "passed": true
+        },
+        "contact_duration": {
+          "measured": 0.00057181273,
+          "expected": 0.0005699221763770457,
+          "relative_error": 0.003317213650067874,
+          "limit": 0.03,
+          "passed": true
+        },
+        "impulse": {
+          "measured": 0.20046233645725242,
+          "expected": 0.2,
+          "relative_error": 0.0023116822862621067,
+          "limit": 0.03,
+          "passed": true
+        },
+        "restitution": {
+          "measured": 1.003381,
+          "expected": 1.0,
+          "relative_error": 0.0033810000000000784,
+          "limit": 0.03,
+          "passed": true
+        },
+        "initial_global_kinetic_energy": {
+          "measured": 0.005,
+          "expected": 0.005000000000000001,
+          "relative_error": 2.220446049250313e-16,
+          "limit": 0.03,
+          "passed": true
+        },
+        "peak_internal_energy": {
+          "measured": 0.005020545,
+          "expected": 0.005000000000000001,
+          "relative_error": 0.004108999999999918,
+          "limit": 0.03,
+          "passed": true
+        },
+        "energy_balance": {
+          "value": 0.0043112927999998385,
+          "limit": 0.01,
+          "passed": true
+        },
+        "external_work_negligible": {
+          "value": 0.0035812579999999986,
+          "limit": 0.01,
+          "passed": true
+        },
+        "requested_end_time": {
+          "value": 0.001498715,
+          "expected": 0.0015,
+          "passed": true
+        },
+        "separated_rebound": {
+          "passed": true
+        }
+      },
+      "scope": "Free massive rigid-wall motion, contact force/impulse, rebound, timing and energy accounting",
+      "limitations": "Lumped spring comparison neglects the cube's small distributed mass; no Gyroid shell or plasticity validation",
+      "experimental_validation": false,
+      "solver": {
+        "solver": "OpenCourant",
+        "release": "latest-20261011",
+        "installation": {
+          "release": "latest-20261011",
+          "architecture": "linuxa64",
+          "sha256": "ded9814e2460767353d591c89695ba1f76251291041943ab0ad73070a6c865f7",
+          "url": "https://github.com/OpenCourant/OpenCourant/releases/download/latest-20261011/OpenCourant_linuxa64.zip"
+        },
+        "target": "linuxa64",
+        "threads": 2,
+        "runs": [
+          {
+            "tool": "starter",
+            "executable": "starter_linuxa64_gf",
+            "executable_sha256": "f9e95cb9bf8a994bc2038e35bc1258f16fe8440fa114a5a5b5856acf19d04458",
+            "elapsed_s": 4.775536667002598,
+            "exit_code": 0
+          },
+          {
+            "tool": "engine",
+            "executable": "engine_linuxa64_gf",
+            "executable_sha256": "25de8c8eb62bcd09dc5f96b38e3dff015849b373050286b7c59fef1b6bc6ccaa",
+            "elapsed_s": 13.48825387499528,
+            "exit_code": 0
+          }
+        ],
+        "solver_completed": true,
+        "executed_input_sha256": {
+          "elastic_impact_0000.rad": "cd2b0af7776c7fba6685312571b6ec17b0b0aa87c31cc5301089be318f5d2bdc",
+          "elastic_impact_0001.rad": "bdfb8542be18bc16584f2812c530cef9ba1cc47ea324904be082bc9895ecbcbd"
+        },
+        "history_conversion": {
+          "status": "unmodified_native_converter",
+          "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+          "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+          "diagnosis": "No EOT signature; native CSV bytes and numeric values are unchanged",
+          "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+          "warning": null,
+          "corrected_impulse_columns": [],
+          "normalized_label_columns": [],
+          "raw_csv": null,
+          "raw_csv_sha256": "e42782381e552c806bf05815d426df880b2787ace90fe43c1972e67fe700edd2",
+          "normalized_csv_sha256": "e42782381e552c806bf05815d426df880b2787ace90fe43c1972e67fe700edd2",
+          "titles_file": "elastic_impact_0001.thy_TITLES",
+          "titles_sha256": "4a9c86c7142b2060611b543e376d604c97cc90bdedbc6149041bf470147b4618",
+          "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+        },
+        "starter_warning_ids": [
+          312
+        ],
+        "starter_warning_scope": "312 flags potentially incompatible nodal kinematic conditions. This fixture places all specimen nodes in two parallel rigid-plane groups; their separation stays positive in the prescribed test. The warning is retained, and all other warning IDs require review."
+      },
+      "raw_history": "elastic_impact_0001.thy.csv",
+      "animation_frame_count": 11
+    },
+    "shell": {
+      "benchmark": "dkt18_slender_cantilever",
+      "passed": true,
+      "specification": {
+        "youngs_modulus_mpa": 3000.0,
+        "poissons_ratio": 0.36,
+        "density_kg_m3": 1240.0,
+        "length_mm": 20.0,
+        "width_mm": 1.0,
+        "thickness_mm": 0.25,
+        "tip_displacement_mm": 0.1,
+        "loading_duration_s": 0.06,
+        "hold_duration_s": 0.015,
+        "longitudinal_cells": 8,
+        "width_cells": 2,
+        "time_step_scale": 0.3
+      },
+      "metrics": {
+        "analytical_tip_stiffness_n_mm": 0.00146484375,
+        "analytical_final_force_n": 0.00014648437500000002,
+        "measured_final_force_n": 0.00015020123466666664,
+        "measured_final_stiffness_n_mm": 0.0015020123466666661,
+        "analytical_work_j": 7.324218750000001e-09,
+        "measured_internal_energy_j": 7.509493946666666e-09,
+        "force_relative_error": 0.025373761991110744,
+        "internal_energy_relative_error": 0.02529624018488863,
+        "energy_balance_relative_error": 1.689190399969259e-07,
+        "final_tip_displacement_mm": 0.10000000000000002
+      },
+      "checks": {
+        "force_relative_error": {
+          "value": 0.025373761991110744,
+          "limit": 0.05,
+          "passed": true
+        },
+        "internal_energy_relative_error": {
+          "value": 0.02529624018488863,
+          "limit": 0.05,
+          "passed": true
+        },
+        "energy_balance_relative_error": {
+          "value": 1.689190399969259e-07,
+          "limit": 0.01,
+          "passed": true
+        },
+        "requested_end_time": {
+          "passed": true
+        },
+        "prescribed_tip_displacement": {
+          "passed": true
+        }
+      },
+      "scope": "Elastic DKT18 shell bending, rotational degrees of freedom, clamped boundary and reaction-force conversion",
+      "limitations": "Euler-Bernoulli beam limit approximates this narrow shell strip; no plasticity, contact or Gyroid convergence proof",
+      "experimental_validation": false,
+      "solver": {
+        "solver": "OpenCourant",
+        "release": "latest-20261011",
+        "installation": {
+          "release": "latest-20261011",
+          "architecture": "linuxa64",
+          "sha256": "ded9814e2460767353d591c89695ba1f76251291041943ab0ad73070a6c865f7",
+          "url": "https://github.com/OpenCourant/OpenCourant/releases/download/latest-20261011/OpenCourant_linuxa64.zip"
+        },
+        "target": "linuxa64",
+        "threads": 1,
+        "runs": [
+          {
+            "tool": "starter",
+            "executable": "starter_linuxa64_gf",
+            "executable_sha256": "f9e95cb9bf8a994bc2038e35bc1258f16fe8440fa114a5a5b5856acf19d04458",
+            "elapsed_s": 4.2647796669916715,
+            "exit_code": 0
+          },
+          {
+            "tool": "engine",
+            "executable": "engine_linuxa64_gf",
+            "executable_sha256": "25de8c8eb62bcd09dc5f96b38e3dff015849b373050286b7c59fef1b6bc6ccaa",
+            "elapsed_s": 203.01163850000012,
+            "exit_code": 0
+          }
+        ],
+        "solver_completed": true
+      },
+      "raw_history": "shell_cantilever_0001.thy.csv",
+      "animation_frame_count": 11
+    }
+  },
+  "raw_run_directories_preserved": "runs/local_v1/ (ignored generated solver products)",
+  "curated_history": "impact/history.csv",
+  "curated_report": "impact/report.html"
+}

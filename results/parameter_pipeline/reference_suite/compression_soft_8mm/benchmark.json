@@ -1,0 +1,126 @@
+{
+  "benchmark": "frictionless_linear_elastic_cube",
+  "passed": true,
+  "specification": {
+    "youngs_modulus_mpa": 1100.0,
+    "poissons_ratio": 0.3,
+    "density_kg_m3": 1050.0,
+    "cube_length_mm": 8.0,
+    "compression_mm": 0.04,
+    "loading_duration_s": 0.012,
+    "hold_duration_s": 0.003,
+    "platen_mass_kg": 1.0,
+    "time_step_scale": 0.2
+  },
+  "metrics": {
+    "analytical_stiffness_n_mm": 8800.0,
+    "measured_stiffness_n_mm": 8799.920636501543,
+    "analytical_final_force_n": 352.0,
+    "measured_final_force_n": 352.000251,
+    "analytical_work_j": 0.00704,
+    "measured_contact_work_j": 0.007041131975370122,
+    "measured_internal_energy_j": 0.007040006999999999,
+    "final_displacement_mm": 0.04,
+    "stiffness_relative_error": 9.018579370079216e-06,
+    "force_relative_error": 7.130681818345863e-07,
+    "contact_work_relative_error": 0.00016079195598317497,
+    "internal_energy_relative_error": 9.943181815685875e-07,
+    "energy_balance_relative_error": 0.00047827940340919507
+  },
+  "checks": {
+    "stiffness_relative_error": {
+      "value": 9.018579370079216e-06,
+      "limit": 0.03,
+      "passed": true
+    },
+    "force_relative_error": {
+      "value": 7.130681818345863e-07,
+      "limit": 0.03,
+      "passed": true
+    },
+    "contact_work_relative_error": {
+      "value": 0.00016079195598317497,
+      "limit": 0.03,
+      "passed": true
+    },
+    "internal_energy_relative_error": {
+      "value": 9.943181815685875e-07,
+      "limit": 0.03,
+      "passed": true
+    },
+    "energy_balance_relative_error": {
+      "value": 0.00047827940340919507,
+      "limit": 0.01,
+      "passed": true
+    },
+    "requested_end_time": {
+      "value": 0.01498561,
+      "expected": 0.015,
+      "passed": true
+    },
+    "prescribed_displacement": {
+      "value": 0.04,
+      "expected": 0.04,
+      "passed": true
+    }
+  },
+  "scope": "Units, elastic axial mechanics, rigid-wall force conversion, motion and energy accounting",
+  "limitations": "Does not validate Gyroid shells, plasticity, self-contact, fracture or printed PLA",
+  "experimental_validation": false,
+  "solver": {
+    "solver": "OpenCourant",
+    "release": "latest-20261011",
+    "installation": {
+      "release": "latest-20261011",
+      "architecture": "linuxa64",
+      "sha256": "ded9814e2460767353d591c89695ba1f76251291041943ab0ad73070a6c865f7",
+      "url": "https://github.com/OpenCourant/OpenCourant/releases/download/latest-20261011/OpenCourant_linuxa64.zip"
+    },
+    "target": "linuxa64",
+    "threads": 2,
+    "runs": [
+      {
+        "tool": "starter",
+        "executable": "starter_linuxa64_gf",
+        "executable_sha256": "f9e95cb9bf8a994bc2038e35bc1258f16fe8440fa114a5a5b5856acf19d04458",
+        "elapsed_s": 1.4688420419988688,
+        "exit_code": 0
+      },
+      {
+        "tool": "engine",
+        "executable": "engine_linuxa64_gf",
+        "executable_sha256": "25de8c8eb62bcd09dc5f96b38e3dff015849b373050286b7c59fef1b6bc6ccaa",
+        "elapsed_s": 1.2679910000006203,
+        "exit_code": 0
+      }
+    ],
+    "solver_completed": true,
+    "executed_input_sha256": {
+      "elastic_cube_0000.rad": "00be7c27a11a5c2c16f48b32988ac93cb6937d90319738080f6b7d95ca62954e",
+      "elastic_cube_0001.rad": "993bae9ff1e51aeaa9e0d0fa8d6e9abdcd4c952c9648358baddbd5819cf0a0e7"
+    },
+    "history_conversion": {
+      "status": "unmodified_native_converter",
+      "observed_suffix_bytes": [],
+      "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+      "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+      "diagnosis": "No observed defective suffix; native CSV bytes and numeric values are unchanged",
+      "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+      "warning": null,
+      "corrected_impulse_columns": [],
+      "normalized_label_columns": [],
+      "raw_csv": null,
+      "raw_csv_sha256": "a85853d0caca5b419ddfb1165370bc147fd5594cad17399ac225068ee5f072c7",
+      "normalized_csv_sha256": "a85853d0caca5b419ddfb1165370bc147fd5594cad17399ac225068ee5f072c7",
+      "titles_file": "elastic_cube_0001.thy_TITLES",
+      "titles_sha256": "4a9c86c7142b2060611b543e376d604c97cc90bdedbc6149041bf470147b4618",
+      "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+    },
+    "starter_warning_ids": [
+      312
+    ],
+    "starter_warning_scope": "312 flags potentially incompatible nodal kinematic conditions. This fixture places all specimen nodes in two parallel rigid-plane groups; their separation stays positive in the prescribed test. The warning is retained, and all other warning IDs require review."
+  },
+  "raw_history": "elastic_cube_0001.thy.csv",
+  "animation_frame_count": 11
+}

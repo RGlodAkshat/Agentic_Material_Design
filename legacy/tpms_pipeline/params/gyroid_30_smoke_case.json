@@ -1,0 +1,24 @@
+{
+  "case_name": "gyroid_30_drop_1kg_100mm_smoke",
+  "status": "SIMULATION_ONLY_ASSUMED_MATERIAL__NOT_EXPERIMENTALLY_VALIDATED",
+  "geometry_file": "geometry/gyroid_30_le_mesh.json",
+  "material": {
+    "name": "PLA_ASSUMED_UNVALIDATED",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "yield_stress_mpa": 52.0,
+    "post_yield_stress_mpa": 55.0,
+    "post_yield_plastic_strain": 0.02
+  },
+  "impact": {
+    "impactor_mass_kg": 1.0,
+    "drop_height_mm": 100.0,
+    "initial_gap_mm": 3.0,
+    "plate_overhang_mm": 2.0,
+    "plate_height_mm": 8.0,
+    "friction_coefficient": 0.2,
+    "simulation_time_s": 0.04,
+    "history_intervals": 300
+  }
+}

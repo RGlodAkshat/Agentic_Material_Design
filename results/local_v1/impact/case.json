@@ -1,0 +1,44 @@
+{
+  "name": "gyroid_pla_v1",
+  "specimen": {
+    "size_mm": 50.0,
+    "cells_per_axis": 3,
+    "relative_density": 0.3,
+    "samples_per_cell": 8,
+    "shell_wall_thickness_mm": 1.5535520045
+  },
+  "material": {
+    "name": "PLA_ASSUMED_UNCALIBRATED",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "plastic_curve": [
+      [
+        0.0,
+        52.0
+      ],
+      [
+        0.02,
+        55.0
+      ],
+      [
+        1.0,
+        55.0
+      ]
+    ]
+  },
+  "impact": {
+    "impactor_mass_kg": 1.0,
+    "drop_height_mm": 100.0,
+    "initial_gap_mm": 0.5,
+    "duration_s": 0.002
+  },
+  "compression": {
+    "terminal_strain": 0.5,
+    "duration_s": 0.04
+  },
+  "time_step_scale": 0.6,
+  "friction_coefficient": 0.2,
+  "history_intervals": 6000,
+  "animation_intervals": 60
+}

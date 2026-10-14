@@ -1,0 +1,86 @@
+#RADIOSS STARTER
+/BEGIN
+elastic_impact
+      2026         0
+                  Mg                  mm                   s
+                  Mg                  mm                   s
+/TITLE
+Elastic cube: analytical uniaxial force/work benchmark
+/MAT/LAW1/1
+Linear elastic analytical reference
+            1.15e-09
+                1800                0.32
+/PROP/SOLID/1
+HA8 fully integrated, small-strain elastic benchmark
+        14         1         0         3         0       222         0         0                   0
+               1e-20               1e-20                   0                   0                   0
+                   0                   0                   0                   0                   0
+         0         0         0
+/PART/1
+Elastic cube
+         1         1
+/NODE
+         1                   0                   0                   0
+         2                   6                   0                   0
+         3                   6                   6                   0
+         4                   0                   6                   0
+         5                   0                   0                   6
+         6                   6                   0                   6
+         7                   6                   6                   6
+         8                   0                   6                   6
+         9                   3                   3               6.003
+/BRICK/1
+         1         1         2         3         4         5         6         7         8
+/GRNOD/NODE/1
+Bottom contact nodes
+         1         2         3         4
+/GRNOD/NODE/2
+Top contact nodes
+         5         6         7         8
+/GRNOD/NODE/3
+Guided platen reference
+         9
+/GRNOD/NODE/4
+Lateral translation anchor
+         1
+/GRNOD/NODE/5
+Rotation anchor on Y=0 edge
+         2
+/BCS/1
+Platen axis guide
+   110 111         0         3
+/BCS/2
+Remove lateral rigid translation
+   110 000         0         4
+/BCS/3
+Remove rigid rotation about Z
+   010 000         0         5
+/RWALL/PLANE/1
+Frictionless support
+         0         0         1         0
+                   0                   0                   0                   0         0
+                   0                   0                   0
+                   0                   0                   1
+/RWALL/PLANE/2
+Frictionless moving platen
+         9         0         2         0
+                   0                   0                   0                   0         0
+             0.00075                   0                   0                 -80
+                   3                   3               5.003
+/TH/PART/1
+Cube
+IE        KE        HE        MASS      
+         1
+/TH/NODE/2
+Platen
+DZ        VZ        AZ        
+         9         0top_platen
+/TH/RWALL/3
+Top wall
+FNZ       
+         2
+/TH/RWALL/4
+Bottom wall
+FNZ       
+         1
+/END

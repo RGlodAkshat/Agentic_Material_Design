@@ -1,4 +1,4 @@
-# Abaqus solver products: regenerate locally from JSON case definitions.
+# Generated solver jobs and meshes; curated evidence under results/ is tracked.
 runs/
 cases/
 cases_compression/
@@ -22,16 +22,38 @@ geometry/
 *.sta
 abaqus_acis.log
 
-# Python, notebooks, and generated report assets.
-__pycache__/
-.ipynb_checkpoints/
-results/report_assets/
-results/*.pdf
-
-# Local editor and environment files.
-.vscode/
-.idea/
+# Local Python environments, caches and generated report assets.
 .venv/
 venv/
-*.pyc
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+results/report_assets/
 
+# Downloaded FE packages are installed locally with a pinned checksum.
+.tools/
+OpenCourant_*.zip
+
+# Local secrets and editor/OS files.
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Possible future frontend dependencies/builds.
+node_modules/
+dist/

@@ -1,0 +1,9 @@
+{
+  "status": "prepared_only",
+  "solver_completed": false,
+  "starter_errors": 0,
+  "starter_warning_ids": [
+    312
+  ],
+  "scope": "Displacement-controlled 50% compression inputs and a clean Starter check. A completed quasi-static crushing simulation and rate-convergence validation are pending."
+}

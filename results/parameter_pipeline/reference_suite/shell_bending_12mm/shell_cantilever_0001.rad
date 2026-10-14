@@ -1,0 +1,14 @@
+/RUN/shell_cantilever/1
+                0.04
+/VERS/2026
+/PRINT/-10000
+/DT
+                 0.3                   0
+/TFILE/4
+   2.66666666667e-05
+/TH/VERS/2021
+/TH/TITLE
+/ANIM/DT
+                   0               0.004
+/ANIM/VECT/DISP
+/ANIM/SHELL/VONM

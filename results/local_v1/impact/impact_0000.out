@@ -1,0 +1,1300 @@
+ impact_0000.out
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                        OpenCourant Starter                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**               Linux 64 bits, ARM, GFortran compiler                **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+  
+ COMPUTATION HARDWARE DESCRIPTION
+  
+ HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY
+ lima-ddp-v1   Unknown,   -1 MHz,   1949 MB RAM,      0 MB swap
+  
+ STACKSIZE  . . . . . . . . . . . . . . . . . . . . 8 MB
+ THREAD STACKSIZE . . . . . . . . . . . . . . . . . 0 MB
+ 
+************************************************************************
+* INPUT DECK
+************************************************************************
+
+  MAIN DECK  : 
+
+      /Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s8_dt06/impact_0000.rad
+
+
+
+************************************************************************
+* INPUT READING PROCESS
+************************************************************************
+
+ -NO SYNTAX ERROR DETECTED DURING INPUT READING PROCESS
+
+
+
+
+
+
+    UNIT SYSTEMS DEFINITION     
+    -----------------------     
+
+                                                          MASS                LENGTH              TIME
+    WORK UNIT SYSTEM . . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00
+    INPUT UNIT SYSTEM  . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00
+Gyroid PLA impact; assumed material; nodal rigid-plane fixture
+
+
+    CONTROL  PARAMETERS                                                                  
+    -------------------                                                                  
+
+    IPRI  : PRINTOUT FLAG . . . . . . . . . . . . . . . .         0
+    INVERS: MANUAL VERSION OF THIS INPUT DECK . . . . . .      2026
+    NSUBS:   NUMBER OF SUBSETS. . . . . . . . . . . . . .         1
+    NPART:   NUMBER OF PARTS. . . . . . . . . . . . . . .         1
+    NUMMAT: NUMBER OF MATERIALS . . . . . . . . . . . . .         1
+    NUMGEO: NUMBER OF PROPERTY SETS . . . . . . . . . . .         1
+    NUMNOD: NUMBER OF NODAL POINTS. . . . . . . . . . . .      8689
+    NUMSKW: NUMBER OF SKEW REFERENCE FRAMES . . . . . . .         0
+    NUMBCS: NUMBER OF BOUNDARY CONDITIONS . . . . . . . .         1
+    NUMFRAM: NUMBER OF REFERENCE FRAMES . . . . . . . . .         0
+    NUMELQ: NUMBER OF 2D QUAD ELEMENTS. . . . . . . . . .         0
+    NUMELT3 : NUMBER OF 2D TRIA ELEMENTS. . . . . . . . .         0
+    NUMELS: NUMBER OF 3D SOLID ELEMENTS . . . . . . . . .         0
+    NUMELC: NUMBER OF 3D SHELL ELEMENTS (4-NODES) . . . .         0
+    NUMELT: NUMBER OF 3D TRUSS ELEMENTS . . . . . . . . .         0
+    NUMELP: NUMBER OF 3D BEAM  ELEMENTS . . . . . . . . .         0
+    NUMELR: NUMBER OF 3D SPRING ELEMENTS. . . . . . . . .         0
+    NUMELTG: NUMBER OF 3D SHELL ELEMENTS (3-NODES). . . .     16416
+    NUMELX: NUMBER OF MULTIPURPOSE ELEMENTS . . . . . . .         0
+    NUMELIG3D: NUMBER OF ISO-GEOMETRIC ELEMENTS . . . . .         0
+    NUMSPH : NUMBER OF SMOOTH PARTICLES (SPH CELLS) . . .         0
+    NSPHBCS: NUMBER OF SPH SYMMETRY CONDITIONS. . . . . .         0
+    NSPHIO : NUMBER OF SPH INLET/OUTLET CONDITIONS. . . .         0
+
+    NFUNCT: NUMBER OF USER'S FUNCTIONS . . . . . . . . .          1
+    NGRAV:  NUMBER OF GRAVITY LOADS . . . . . . . . . . .         0
+    NFUNC2D:  NUMBER OF USER 2D FUNCTIONS . . . . . . . .         0
+    NINIGRV:NUMBER OF INITIAL GRAVITY LOADS . . . . . . .         0
+    NCONLD: NUMBER OF CONCENTRATED LOADS. . . . . . . . .         0
+    NINVEL: NUMBER OF INITIAL VELOCITIES. . . . . . . . .         0
+    NPRELD: NUMBER OF PRESSURE LOADS. . . . . . . . . . .         0
+    NINIMAP1D: NUMBER OF INITIAL 1D MAPPING.. . . . . . .         0
+    NINIMAP2D: NUMBER OF INITIAL 2D MAPPING.. . . . . . .         0
+    NUMBER OF ACCELEROMETERS. . . . . . . . . . . . . . .         0
+    NUMBER OF SENSORS . . . . . . . . . . . . . . . . . .         0
+    NUMBER OF GAUGES. . . . . . . . . . . . . . . . . . .         0
+    NINTER: NUMBER OF INTERFACES. . . . . . . . . . . . .         1
+    NRWALL: NUMBER OF RIGID WALLS . . . . . . . . . . . .         2
+    NRBODY: NUMBER OF RIGID BODIES. . . . . . . . . . . .         0
+    NFXBODY: NUMBER OF FLEXIBLE BODIES. . . . . . . . . .         0
+    NCONX : NUMBER OF RIGID LINKS TO MADYMO BODIES. . . .         0
+    NODMAS: NUMBER OF ADDED NODAL MASSES. . . . . . . . .         0
+    NIMPDISP: NUMBER OF IMPOSED DISPLACEMENTS . . . . . .         0
+    NIMPVEL: NUMBER OF IMPOSED VELOCITIES . . . . . . . .         0
+    NIMPACC: NUMBER OF IMPOSED ACCELERATIONS . . . . . .          0
+    NRIVET: NUMBER OF RIVETS OR SPOT WELDS. . . . . . . .         0
+    NSECT : NUMBER OF SECTIONS SAVED (TIME HISTORY PLOTS)         0
+    NJOINT: NUMBER OF JOINTS. . . . . . . . . . . . . . .         0
+    NACTIV: NUMBER OF ELEMENT DEACTIVATION GROUPS . . . .         0
+    NDAMP:  NUMBER OF RAYLEIGH DAMPING GROUPS . . . . . .         0
+    NGJOINT: NUMBER OF GEAR TYPE JOINTS . . . . . . . . .         0
+    NUMMPC: NUMBER OF MULTI-POINT CONSTRAINTS . . . . . .         0
+    NR2RLNK: NUMBER OF EXTERNAL COUPLING LINKS . . . . .          0
+    NSUBDOM: NUMBER OF SUBDOMAINS . . . . . .. . . . . .          0
+    NVOLU:  NUMBER OF MONITORED VOLUMES . . . . . . . . .         0
+    NEIG:   NUMBER OF EIGEN AND STATIC MODES PROBLEMS . .         0
+    NBEM:   NUMBER OF BEM SOLVED PROBLEMS . . . . . . . .         0
+    NRBE2:  NUMBER OF RBE2 RIGID ELEMENTS . . . . . . . .         0
+    NRBE3:  NUMBER OF RBE3 CONSTRAINT ELEMENTS  . . . . .         0
+    INITIAL STRESS FILE =
+                                          FLAG ISIGI. . .         0
+
+
+    N2D3D : ANALYSIS TYPE: 0=3D,1=AXISYM,2=PLANE STRAIN .         0
+
+
+    ANALYSIS OPTIONS
+    ----------------
+
+    INTEG8 : 8 GAUSS POINT CONDENSED INTEGRATION . . . . .         0
+    IPARITH: PARALLEL ARITHMETIC FLAG (2 OFF, 1 0N). . . .         1
+    IUSERW : GENERAL USER WINDOW FLAG. . . . . . . . . . .         0
+    ISOLID : DEFAULT BRICK FORMULATION FLAG. . . . . . . .         1
+    ITET4  : DEFAULT TETRA4 FORMULATION FLAG . . . . . . .         0
+    ITET10 : DEFAULT TETRA10 FORMULATION FLAG. . . . . . .      1000
+    ISMSTR : DEFAULT BRICK SMALL STRAIN FLAG . . . . . . .         0
+    ICPRE  : DEFAULT SOLID CONSTANT PRESSURE FLAG. . . . .         0
+    ISHELL : DEFAULT SHELL FORMULATION FLAG. . . . . . . .         1
+    ISST   : DEFAULT SHELL SMALL STRAIN FLAG . . . . . . .         0
+    ITHK   : DEFAULT SHELL THICKNESS VARIATION FLAG. . . .         0
+    IPLA   : DEFAULT PLANE STRESS PLASTICITY FLAG. . . . .         0
+    ISTR   : DEFAULT SHELL STRAIN COMPUTATION FLAG . . . .         1
+    ISHEA  : DEFAULT SHELL SHEAR COMPUTATION FLAG. . . . .         0
+    INSH   : SHELL INERTIA FLAG. . . . . . . . . . . . . .         0
+    ISH3N  : DEFAULT 3 NODE SHELL FORMULATION FLAG . . . .         2
+    NPTS   : SHELL PROPERTIES DEFAULT NUMBER OF           
+             INTEGRATION POINTS OR LAYERS. . . . . . . . .        -1
+    IFRAME : DEFAULT SOLID FRAME FORMULATION FLAG . . . .          1
+    IOFFSET: DEFAULT SHELL OFFSET FLAG. . . . . . . . . .          0
+    ICONTROL:DEFAULT SOLID DISTORTION CONTROL FLAG. . . .          0
+    ISHFRAM: LOCAL SHELL FRAME DEFINITION. . . . . . . . .         0
+
+
+    LAGRANGE MULTIPLIER OPTIONS
+    ---------------------------
+    LAGM_TOL:CONVERGENCE CRITERION. . . . . . . . . . . . 1.0000000000000E-11
+
+
+    NODAL MASS DISTRIBUTION FLAG . . . . . . . . .         0
+
+
+    SPEED PARAMETERS  
+    ----------------  
+
+    STARTER RUNNING ON. . . . . . . . . . . . . . . . . .         1 THREAD              
+    NUMBER OF SPMD DOMAINS. . . . . . . . . . . . . . . .         1
+    NUMBER OF THREADS PER DOMAIN. . . . . . . . . . . . .         1
+    ARCHITECTURE OPTIMIZATION . . . . . . . . . . . . . .        18, linux64             
+    SIZE OF ELEMENT BUFFER. . . . . . . . . . . . . . . .       128
+ 
+     INFO : OMP_NUM_THREADS SET, DEFAULT SETTING IGNORED
+  
+
+
+    LOAD CURVES
+    -----------
+    NUMBER OF LOAD CURVES. . . . . . . . =         1
+
+
+    LOAD CURVE ID . . . . . . . . . . . =         1
+
+    X                     Y               
+     0.000000000000        52.00000000000    
+    2.0000000000000E-02    55.00000000000    
+     1.000000000000        55.00000000000    
+
+
+    TABLES
+    ------
+    NUMBER OF TABLES . . . . . . . . . . =         0
+
+
+
+    MATERIAL LAWS
+    -------------
+    NUMBER OF MATERIALS. . . . . . . . . =         1
+
+
+
+     PLA_ASSUMED_UNCALIBRATED
+     MATERIAL NUMBER . . . . . . . . . . . . . .=         1
+     MATERIAL LAW. . . . . . . . . . . . . . . .=        36
+
+         TABULATED ELASTIC PLASTIC LAW 36    
+         --------------------------------    
+
+
+     INITIAL DENSITY . . . . . . . . . . . . . .= 1.2400000000000E-09
+
+     YOUNG MODULUS . . . . . . . . . . . . . . .=  3000.000000000    
+     POISSON RATIO . . . . . . . . . . . . . . .= 0.3600000000000    
+     MAXIMUM PLASTIC STRAIN  . . . . . . . . . .= 1.0000000200409E+20
+     TENSION FAILURE STRAIN 1  . . . . . . . . .= 1.0000000200409E+20
+     TENSION FAILURE STRAIN 2  . . . . . . . . .= 2.0000000400818E+20
+     MAXIMUM TENSION FAILURE STRAIN  . . . . . .= 3.0000000601226E+20
+     ISO-KINEMATIC HARDENING FACTOR. . . . . . .=  0.000000000000    
+     SMOOTH STRAIN RATE OPTION . . . . . . . . .=         0
+          0 -> NO SMOOTHING                      
+          1 -> SMOOTH + LINEAR INTERPOLATION     
+          2 -> SMOOTH + LOG_N  INTERPOLATION     
+     STRAIN RATE CUTTING FREQUENCY . . . . . . .=  0.000000000000    
+     PLASTIC STRAIN RATE DEPENDENCY FLAG . . . .=         0
+        FLAG_PL = 0 -> TOTAL SR DEPENDENCY       
+        FLAG_PL = 1 -> PLASTIC SR DEPENDENCY     
+     STRAIN RATE INTERPOLATION FLAG. . . . . . .=
+     YIELD STRESS FUNCTION NUMBER. . . . . . . .=         1
+     YIELD SCALE FACTOR. . . . . . . . . . . . .=  1.000000000000    
+     STRAIN RATE . . . . . . . . . . . . . . . .=  0.000000000000    
+     PRESSURE DEPENDENT YIELD FUNCTION . . . . .=         0
+     PRESSURE SCALE FACTOR . . . . . . . . . . .=  0.000000000000    
+     YOUNG MODULUS SCALE FACTOR FUNCTION . . . .=         0
+     YOUNG MODULUS EINF. . . . . . . . . . . . .=  0.000000000000    
+     PARAMETER CE. . . . . . . . . . . . . . . .=  0.000000000000    
+  
+
+
+         PROPERTY SETS
+         -------------
+
+
+DKT18 triangle; five through-thickness i
+     ISOTROPIC SHELL PROPERTY SET
+     PROPERTY SET NUMBER . . . . . . . . . .=         1
+     NUMBER OF INTEGRATION POINTS. . . . . .=         5
+     POST PROCESSING STRAIN FLAG . . . . . .=         1
+     SHELL THICKNESS . . . . . . . . . . . .=  1.553552004500    
+     SMALL STRAIN FLAG . . . . . . . . . . .=         4
+     SHELL FORMULATION FLAG. . . . . . . . .=        12
+     3NODE SHELL FORMULATION FLAG. . . . . .=        30
+     DRILLING D.O.F. FLAG  . . . . . . . . .=         0
+     PINCHING D.O.F. FLAG  . . . . . . . . .=         0
+     SHELL MEMBRANE DAMPING. . . . . . . . .=  0.000000000000    
+     SHELL NUMERICAL DAMPING . . . . . . . .= 1.0000000000000E-04
+     SHEAR AREA REDUCTION FACTOR . . . . . .= 0.8333333333330    
+     ELEMENT DELETION PARAMETER. . . . . . .= 0.9999990000000    
+      > 0.0 : FRACTION OF FAILED THICKNESS   
+      < 0.0 : FRACTION OF FAILED INTG. POINTS
+     SHEAR FORMULATION FLAG. . . . . . . . .=         0
+     THICKNESS VARIATION FLAG. . . . . . . .=         1
+     PLASTICITY FORMULATION FLAG . . . . . .=         1
+     SHELL OFFSET POSITION FLAG . . . . . . =         0
+
+
+
+
+       PARTS
+       -----
+
+
+
+PART:         1,Gyroid PLA
+----
+     PROPERTY    :         1 (TYPE 01),DKT18 triangle; five through-thickness integration points
+     MATERIAL    :         1 (LAW  36),PLA_ASSUMED_UNCALIBRATED
+     SUBSET      :         0
+     FRAMEWORK   :         LAGRANGE
+     VIRT. THICKN:         0.000000000000    
+
+
+       HIERARCHICAL SUBSET ORGANIZATION
+       --------------------------------
+
+
+  
+  
+ SUBSET:         0,GLOBAL MODEL                                                                                                     
+ ~~~~~~
+  |
+  |________Part(s):         1,Gyroid PLA                              
+
+     BOUNDARY CONDITIONS                                                                 
+     -------------------                                                                 
+       NODE  TRANS. ROTAT.         SKEW
+
+  
+ SPMD IS CHECKING FOR ELEMENT DELETION IN : 
+ impact_0001.rad                                                                                              
+ 
+ DOMAIN DECOMPOSITION USING MULTILEVEL KWAY
+ ------------------------------------------
+ DOMAIN DECOMPOSITION OPTIMIZED FOR PARALLEL ARITHMETIC ON
+ DOMAIN DECOMPOSITION : OPTIMIZED FOR ARM64 PROCESSOR
+
+    INTERFACES               
+  --------------             
+
+
+
+   INTERFACE NUMBER :         1 Gyroid self-contact with rounded thickness gaps
+
+
+    TYPE==25  MUTI-TYPE IMPACTING             
+
+    BOUND. COND. DELETED AFTER IMPACT . . . . . IN X DIR       0
+       SECONDARY NODE  (1:YES 0:NO)                Y DIR       0
+                                                   Z DIR       0
+    STIFFNESS FORMULATION . . . . . . . . . . .                5
+    STIFFNESS FACTOR. . . . . . . . . . . . . .   1.000000000000    
+    CONTACT TYPES (1:S1/S1;2:S1/S2;3:N/S  . . .                1
+    EDGE FLAG . . . . . . . . . . . . . . . . .             1000
+    ANGLE FOR EDGE COMPUTATION (Iedge/=0) . . .   0.000000000000    
+    MINIMUM STIFFNESS . . . . . . . . . . . . .   0.000000000000    
+    MAXIMUM STIFFNESS . . . . . . . . . . . . .  1.0000000000000E+30
+    FRICTION FACTOR . . . . . . . . . . . . . .  0.2000000000000    
+    GAP FLAG. . . . . . . . . . . . . . . . . .                2
+    GAP SCALE FACTOR. . . . . . . . . . . . . .   1.000000000000    
+    MAXIMUM SECONDARY GAP VALUE . . . . . . . .  1.0000000000000E+30
+    MAXIMUM MAIN GAP VALUE. . . . . . . . . . .  1.0000000000000E+30
+    %MESHSIZE TAKEN INTO ACCOUNT FOR            
+    CALCULATION OF MAXIMUM GAP(IGAP = 3). . . .   0.000000000000    
+    ZERO GAP FOR SECONDARY SHELL ON FREE EDGE .             1000
+    GAP SHAPE ALONG MAIN FREE EDGES             
+           (1:SQUARE,2:CYLINDRICAL) . . . . . .                2
+    DE-ACTIVATION FLAG IF CONFLICT W/ TYPE2 . .                3
+    START TIME. . . . . . . . . . . . . . . . .   0.000000000000    
+    STOP TIME . . . . . . . . . . . . . . . . .  1.0000000000000E+30
+    DE-ACTIVATION OF INITIAL PENETRATIONS . . .             1000
+    CRITICAL DAMPING FACTOR . . . . . . . . . .  5.0000000000000E-02
+    QUADRATIC DAMPING FLAG. . . . . . . . . . .                1
+    FLAGREMNODE : NOT CONSIDER NEIGHBORING      
+    NODES IN CASE OF ELEMENT SIZE < GAP VALUE .                2
+
+    DELETION FLAG ON FAILURE OF MAIN ELEMENT (1:YES-ALL/2:YES-ANY/1000:NO) :  1000
+
+    FRICTION FILTERING FLAG. . . . . . . . .          0
+    FILTERING FACTOR . . . . . . . . . . . .   1.000000000000    
+
+    FRICTION MODEL 0 (Coulomb Law) :
+      FRICTION COEFFICIENT . . . . . . . . .  0.2000000000000    
+
+
+
+ INTERFACE NUMBER. . . . . . . . . . . . . .         1
+ INTERFACE TYPE. . . . . . . . . . . . . . .    25
+
+  POSSIBLE IMPACT NUMBER, NSN:      153750        8688
+      RIGID WALL DEFINITIONS 
+      ---------------------- 
+
+
+     RIGID WALL NUMBER. . . . .         1
+          RIGID WALL TYPE . . . . .         1
+          TYPE SLIDE/TIED/FRICTION.         2
+          NUMBER OF NODES . . . . .      8688
+
+     INFINITE WALL CHARACTERISTICS
+          POINT M . . . . . . . . .  25.00000000000      25.00000000000      0.000000000000    
+          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000      1.000000000000    
+
+     COULOMB FRICTION CHARACTERISTICS
+          FRICTION COEFFICIENT . . .    0.2000    
+          FILTRATION FLAG. . . . . .         0
+          FILTRATION FACTOR. . . . .     1.000    
+
+     RIGID WALL NUMBER. . . . .         2
+          RIGID WALL TYPE . . . . .         1
+          TYPE SLIDE/TIED/FRICTION.         2
+          NUMBER OF NODES . . . . .      8688
+          WALL NODE NUMBER. . . . .      8689
+          WALL MASS . . . . . . . .    1.0000E-03
+          WALL X-VELOCITY . . . . .     0.000    
+          WALL Y-VELOCITY . . . . .     0.000    
+          WALL Z-VELOCITY . . . . .    -1401.    
+
+     INFINITE WALL CHARACTERISTICS
+          POINT M . . . . . . . . .  25.00000000000      25.00000000000      50.50000000000    
+          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000     -1.000000000000    
+
+     COULOMB FRICTION CHARACTERISTICS
+          FRICTION COEFFICIENT . . .    0.2000    
+          FILTRATION FLAG. . . . . .         0
+          FILTRATION FACTOR. . . . .     1.000    
+ 
+ --------------------------------------
+ NEW DOMAIN DECOMPOSITION FOR OPTIMIZATION
+ --------------------------------------
+ 
+ DOMAIN DECOMPOSITION USING MULTILEVEL KWAY
+ ------------------------------------------
+ DOMAIN DECOMPOSITION OPTIMIZED FOR PARALLEL ARITHMETIC ON
+ DOMAIN DECOMPOSITION : OPTIMIZED FOR ARM64 PROCESSOR
+
+    INTERFACES               
+  --------------             
+
+
+
+   INTERFACE NUMBER :         1 Gyroid self-contact with rounded thickness gaps
+
+
+    TYPE==25  MUTI-TYPE IMPACTING             
+
+    BOUND. COND. DELETED AFTER IMPACT . . . . . IN X DIR       0
+       SECONDARY NODE  (1:YES 0:NO)                Y DIR       0
+                                                   Z DIR       0
+    STIFFNESS FORMULATION . . . . . . . . . . .                5
+    STIFFNESS FACTOR. . . . . . . . . . . . . .   1.000000000000    
+    CONTACT TYPES (1:S1/S1;2:S1/S2;3:N/S  . . .                1
+    EDGE FLAG . . . . . . . . . . . . . . . . .             1000
+    ANGLE FOR EDGE COMPUTATION (Iedge/=0) . . .   0.000000000000    
+    MINIMUM STIFFNESS . . . . . . . . . . . . .   0.000000000000    
+    MAXIMUM STIFFNESS . . . . . . . . . . . . .  1.0000000000000E+30
+    FRICTION FACTOR . . . . . . . . . . . . . .  0.2000000000000    
+    GAP FLAG. . . . . . . . . . . . . . . . . .                2
+    GAP SCALE FACTOR. . . . . . . . . . . . . .   1.000000000000    
+    MAXIMUM SECONDARY GAP VALUE . . . . . . . .  1.0000000000000E+30
+    MAXIMUM MAIN GAP VALUE. . . . . . . . . . .  1.0000000000000E+30
+    %MESHSIZE TAKEN INTO ACCOUNT FOR            
+    CALCULATION OF MAXIMUM GAP(IGAP = 3). . . .   0.000000000000    
+    ZERO GAP FOR SECONDARY SHELL ON FREE EDGE .             1000
+    GAP SHAPE ALONG MAIN FREE EDGES             
+           (1:SQUARE,2:CYLINDRICAL) . . . . . .                2
+    DE-ACTIVATION FLAG IF CONFLICT W/ TYPE2 . .                3
+    START TIME. . . . . . . . . . . . . . . . .   0.000000000000    
+    STOP TIME . . . . . . . . . . . . . . . . .  1.0000000000000E+30
+    DE-ACTIVATION OF INITIAL PENETRATIONS . . .             1000
+    CRITICAL DAMPING FACTOR . . . . . . . . . .  5.0000000000000E-02
+    QUADRATIC DAMPING FLAG. . . . . . . . . . .                1
+    FLAGREMNODE : NOT CONSIDER NEIGHBORING      
+    NODES IN CASE OF ELEMENT SIZE < GAP VALUE .                2
+
+    DELETION FLAG ON FAILURE OF MAIN ELEMENT (1:YES-ALL/2:YES-ANY/1000:NO) :  1000
+
+    FRICTION FILTERING FLAG. . . . . . . . .          0
+    FILTERING FACTOR . . . . . . . . . . . .   1.000000000000    
+
+    FRICTION MODEL 0 (Coulomb Law) :
+      FRICTION COEFFICIENT . . . . . . . . .  0.2000000000000    
+
+
+
+ INTERFACE NUMBER. . . . . . . . . . . . . .         1
+ INTERFACE TYPE. . . . . . . . . . . . . . .    25
+
+  POSSIBLE IMPACT NUMBER, NSN:           0        8688
+      RIGID WALL DEFINITIONS 
+      ---------------------- 
+
+
+     RIGID WALL NUMBER. . . . .         1
+          RIGID WALL TYPE . . . . .         1
+          TYPE SLIDE/TIED/FRICTION.         2
+          NUMBER OF NODES . . . . .      8688
+
+     INFINITE WALL CHARACTERISTICS
+          POINT M . . . . . . . . .  25.00000000000      25.00000000000      0.000000000000    
+          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000      1.000000000000    
+
+     COULOMB FRICTION CHARACTERISTICS
+          FRICTION COEFFICIENT . . .    0.2000    
+          FILTRATION FLAG. . . . . .         0
+          FILTRATION FACTOR. . . . .     1.000    
+
+     RIGID WALL NUMBER. . . . .         2
+          RIGID WALL TYPE . . . . .         1
+          TYPE SLIDE/TIED/FRICTION.         2
+          NUMBER OF NODES . . . . .      8688
+          WALL NODE NUMBER. . . . .      8689
+          WALL MASS . . . . . . . .    1.0000E-03
+          WALL X-VELOCITY . . . . .     0.000    
+          WALL Y-VELOCITY . . . . .     0.000    
+          WALL Z-VELOCITY . . . . .    -1401.    
+
+     INFINITE WALL CHARACTERISTICS
+          POINT M . . . . . . . . .  25.00000000000      25.00000000000      50.50000000000    
+          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000     -1.000000000000    
+
+     COULOMB FRICTION CHARACTERISTICS
+          FRICTION COEFFICIENT . . .    0.2000    
+          FILTRATION FLAG. . . . . .         0
+          FILTRATION FACTOR. . . . .     1.000    
+
+
+
+ TRIANGULAR SHELL GROUP         1 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         2 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         3 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         4 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         5 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         6 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         7 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         8 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         9 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        10 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        11 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        12 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        13 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        14 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        15 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        16 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        17 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        18 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        19 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        20 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        21 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        22 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        23 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        24 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        25 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        26 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        27 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        28 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        29 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        30 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        31 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        32 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        33 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        34 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        35 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        36 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        37 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        38 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        39 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        40 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        41 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        42 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        43 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        44 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        45 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        46 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        47 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        48 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        49 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        50 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        51 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        52 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        53 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        54 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        55 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        56 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        57 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        58 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        59 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        60 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        61 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        62 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        63 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        64 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        65 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        66 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        67 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        68 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        69 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        70 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        71 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        72 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        73 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        74 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        75 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        76 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        77 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        78 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        79 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        80 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        81 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        82 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        83 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        84 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        85 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        86 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        87 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        88 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        89 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        90 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        91 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        92 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        93 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        94 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        95 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        96 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        97 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        98 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        99 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       100 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       101 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       102 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       103 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       104 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       105 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       106 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       107 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       108 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       109 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       110 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       111 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       112 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       113 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       114 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       115 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       116 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       117 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       118 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       119 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       120 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       121 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       122 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       123 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       124 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       125 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       126 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       127 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       128 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP       129 VECTORIZATION CODE =   14
+
+
+PART MASS & INERTIA
+-------------------
+
+
+PART :          1, Gyroid PLA
+            Mass             Ixx             Iyy             Izz             Ixy             Iyz             Izx
+  4.56637466E-05  1.90846921E-02  1.90824527E-02  1.90744903E-02 -8.59481448E-06 -4.57868330E-06 -2.55799705E-05
+               X               Y               Z     Kin. Energy              Vx              Vy              Vz
+  2.49106569E+01  2.48428107E+01  2.51740149E+01  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00
+
+
+PART ELEMENT/MATERIAL PARAMETER REVIEW:
+-----------------------
+
+Part id,name:         1 Gyroid PLA             Mat type:  36 Elm type: SHELL-3nodes           
+----
+   Ish3n  Ismstr   Idril     NPT    ITHK   IPLAS    IPOS
+      30       4       2       5       1       1       0
+--      hm        hf        hr        dm        dn
+    0.0000    0.0000    0.0000    0.0000    0.0001
+
+
+
+     TOTAL MASS AND MASS CENTER
+     --------------------------
+                     MASS                    X                    Y                    Z
+
+      1.0456637465606E-03   24.99609841985       24.99313560258       49.39402365770    
+
+
+     TOTAL INERTIA
+     -------------
+                      IXX                  IYY                  IZZ                  IXY                  IYZ                  IZX
+      4.7095711469872E-02  4.7092741627964E-02  1.9075917861170E-02 -9.2081010655276E-06 -1.7842631019205E-04 -1.2439133123521E-04
+
+
+
+      ADDED NODAL NON-STRUCTURAL MASSES 
+     -----------------------------------
+
+      TOTAL ADDED MASS =   0.000000000000    
+
+
+
+
+     TOTAL ADDED NON-STRUCTURAL INERTIA
+     ------------------
+
+      TOTAL ADDED INERTIA =   0.000000000000    
+
+
+ 
+
+         TRIANGULAR SHELL ELEMENTS TIME STEP
+         ------------------------
+
+      TIME STEP       ELEMENT NUMBER
+  6.1805839502395E-08           2701
+  6.1805863451999E-08           8173
+  6.1805883735465E-08          13645
+  7.2865067795262E-08           2059
+  7.2865087228633E-08           7531
+  7.2865102283348E-08          13003
+  8.1006331291270E-08          16327
+  8.1006432114577E-08          10855
+  8.1006450129371E-08           5383
+  8.1016792908357E-08          16111
+  8.1016802383741E-08          15895
+  8.1016893484308E-08          10639
+  8.1016902960643E-08          10423
+  8.1016910798127E-08           5167
+  8.1016920272435E-08           4951
+  8.9030049014278E-08          16352
+  8.9030180766575E-08          10880
+  8.9030209187740E-08           5408
+  8.9043875944754E-08          16136
+  8.9043884647756E-08          15920
+  8.9044007411505E-08          10664
+  8.9044016114514E-08          10448
+  8.9044034886905E-08           5192
+  8.9044043580111E-08           4976
+  1.0440162260233E-07           7541
+  1.0440162572841E-07           7551
+  1.0440164994831E-07          13013
+  1.0440165304766E-07          13023
+  1.0440173045282E-07           2069
+  1.0440173358189E-07           2079
+  1.1015013028276E-07           8023
+  1.1015018805423E-07           2551
+  1.1015020375876E-07           7807
+  1.1015021068777E-07          13495
+  1.1015026151396E-07           2335
+  1.1015028416461E-07          13279
+  1.1043191701452E-07           7352
+  1.1043197946121E-07          12824
+  1.1043199142296E-07           1880
+  1.1043200957250E-07           7112
+  1.1043207202624E-07          12584
+  1.1043208396545E-07           1640
+  1.2330969235136E-07           1270
+  1.2330969327013E-07           1066
+  1.2330972926837E-07            862
+  1.2332996992605E-07          12214
+  1.2332997085835E-07          12010
+  1.2333000686250E-07          11806
+  1.2333002782161E-07           6742
+  1.2333002874023E-07           6538
+  1.2333006477209E-07           6334
+  1.2376044338827E-07           7591
+  1.2376052936585E-07          13063
+  1.2376053057451E-07           2119
+  1.2448093533622E-07           6872
+  1.2448099992291E-07          12344
+  1.2448104567556E-07           1400
+  1.3563645015335E-07            735
+  1.3563649497576E-07            745
+  1.3563710919428E-07            755
+  1.3932870244608E-07           8185
+  1.3932873383024E-07          13657
+  1.3932874496226E-07           8197
+  1.3932877630660E-07          13669
+  1.3932881878883E-07           2713
+  1.3932886130693E-07           2725
+  1.4354340562459E-07           7741
+  1.4354344399007E-07           7957
+  1.4354354411986E-07          13213
+  1.4354357000591E-07           2269
+  1.4354358248534E-07          13429
+  1.4354360838177E-07           2485
+  1.4527807609969E-07             14
+  1.4527812107909E-07             28
+  1.4527821352663E-07             42
+  1.4696389881797E-07           1236
+  1.4696391997989E-07           1032
+  1.4696396620299E-07            828
+  1.4696623372237E-07          12180
+  1.4696625488563E-07          11976
+  1.4696630107399E-07          11772
+  1.4696635654364E-07           6708
+  1.4696637768745E-07           6504
+  1.4696642391915E-07           6300
+  1.5091375879317E-07          15499
+  1.5091376782415E-07          15259
+  1.5091418010564E-07           4555
+  1.5091418273438E-07          10027
+  1.5091418914891E-07           4315
+  1.5091419178291E-07           9787
+  1.5142417875637E-07          15739
+  1.5142427706794E-07          10267
+  1.5142428871825E-07           4795
+  1.6620715043042E-07          16135
+  1.6620715386581E-07          15919
+  1.6620720928752E-07          10663
+  1.6620721272922E-07          10447
+  1.6620722111178E-07           5191
+  1.6620722454389E-07           4975
+  1.6621696253409E-07          16351
+  1.6621712052354E-07          10879
+  1.6621714090195E-07           5407
+  1.6828397528951E-07          16165
+  1.6828398501418E-07          15949
+  1.6828400129989E-07          10693
+  1.6828400890866E-07           5221
+  1.6828401103657E-07          10477
+  1.6828401863127E-07           5005
+  1.6829279025805E-07          16381
+  1.6829294151493E-07          10909
+  1.6829295803947E-07           5437
+  1.7685549749821E-07           8998
+  1.7685554353665E-07           3526
+  1.7686006379200E-07          14470
+  1.7693713295802E-07           9202
+  1.7693715801155E-07           9406
+  1.7693717629760E-07           3730
+  1.7693720135284E-07           3934
+  1.7694161308907E-07          14674
+  1.7694163816932E-07          14878
+  1.8029253699484E-07          14808
+  1.8029255044150E-07          14604
+  1.8029258233018E-07          15012
+  1.8043588423867E-07           9336
+  1.8043589760542E-07           9132
+  1.8043592712678E-07           3864
+  1.8043592974363E-07           9540
+  1.8043594052059E-07           3660
+  1.8043597265878E-07           4068
+  1.8667552067271E-07            231
+  1.8667552328141E-07            483
+  1.8667556319342E-07            241
+  1.8667556577459E-07            493
+  1.8667785069918E-07            251
+  1.8667785330230E-07            503
+  1.8774694012965E-07          15708
+  1.8774704930572E-07          15468
+  1.8774708142370E-07          15228
+  1.8778869578241E-07          10236
+  1.8778872176256E-07           4764
+  1.8778880483108E-07           9996
+  1.8778883080788E-07           4524
+  1.8778883695398E-07           9756
+  1.8778886293303E-07           4284
+  1.9223592889582E-07           5512
+  1.9223599039428E-07          10984
+  1.9224216474754E-07           5484
+  1.9224220626478E-07           5498
+  1.9224222625535E-07          10956
+  1.9224226775910E-07          10970
+  1.9224392110813E-07           7775
+  1.9224394725663E-07           7991
+  1.9224404480766E-07          13247
+  1.9224407100152E-07          13463
+  1.9224450682517E-07           2303
+  1.9224453294567E-07           2519
+  1.9301876350859E-07          10986
+  1.9301883437297E-07           5514
+  1.9302101906055E-07          10958
+  1.9302106729356E-07          10972
+  1.9302108992572E-07           5486
+  1.9302113815877E-07           5500
+  1.9627103964088E-07           9577
+  1.9627106611287E-07           4105
+  1.9627738252197E-07          15049
+  1.9690090337664E-07           9817
+  1.9690093236529E-07           4345
+  1.9690096128737E-07          10057
+  1.9690099026509E-07           4585
+  1.9690751779223E-07          15289
+  1.9690757568897E-07          15529
+  1.9917053658734E-07          15935
+  1.9917053832601E-07          15925
+  1.9917059533465E-07          16151
+  1.9917059703723E-07          16141
+  2.0012675156087E-07          16367
+  2.0012675936937E-07          16357
+  2.0170687136653E-07          15785
+  2.0170691710432E-07          15777
+  2.0171774939351E-07          15769
+  2.0530762620630E-07           8992
+  2.0530765320113E-07           3520
+  2.0531219184723E-07          14464
+  2.0569028547628E-07           9400
+  2.0569032133250E-07           3928
+  2.0569032142796E-07           9196
+  2.0569035734668E-07           3724
+  2.0569800861831E-07          14872
+  2.0569804466321E-07          14668
+  2.0972421927419E-07             12
+  2.0972425483480E-07             26
+  2.0972429805305E-07             40
+  2.1317312767405E-07            294
+  2.1317318148816E-07            266
+  2.1317319130422E-07            280
+  2.1317319290635E-07            546
+  2.1317324672359E-07            518
+  2.1317325650814E-07            532
+  2.1418681817537E-07           8207
+  2.1418687585709E-07          13679
+  2.1418735131743E-07           2735
+  2.1644562603605E-07           3999
+  2.1644568449087E-07          14943
+  2.1644572046615E-07           9471
+  2.1644622403852E-07           3795
+  2.1644626687983E-07           3591
+  2.1644628270187E-07          14739
+  2.1644631849734E-07           9267
+  2.1644632553495E-07          14535
+  2.1644636125191E-07           9063
+  2.1824296414301E-07           1176
+  2.1824296832824E-07           1188
+  2.1824298143159E-07            972
+  2.1824298561202E-07            984
+  2.1824300233664E-07           1200
+  2.1824301959834E-07            996
+  2.1950956440953E-07           4023
+  2.1950957073955E-07           4011
+  2.1950962954525E-07          14967
+  2.1950963589656E-07          14955
+  2.1950965265026E-07           9495
+  2.1950965897744E-07           9483
+  2.1951016259749E-07           3819
+  2.1951016890735E-07           3807
+  2.1951017491218E-07          12120
+  2.1951017998502E-07          12132
+  2.1951018759287E-07          12144
+  2.1951019057978E-07          11916
+  2.1951019562313E-07          11928
+  2.1951020322979E-07          11940
+  2.1951020517167E-07           3615
+  2.1951021150724E-07           3603
+  2.1951022800046E-07          14763
+  2.1951023430531E-07          14751
+  2.1951025085065E-07           9291
+  2.1951025719423E-07           9279
+  2.1951027059224E-07          14559
+  2.1951027692205E-07          14547
+  2.1951029344323E-07           9087
+  2.1951029981093E-07           9075
+  2.1951032055728E-07           6648
+  2.1951032564277E-07           6660
+  2.1951033324761E-07           6672
+  2.1951033619394E-07           6444
+  2.1951034128804E-07           6456
+  2.1951034890704E-07           6468
+  2.2021756816641E-07          15945
+  2.2021763370972E-07          16161
+  2.2041475448876E-07            768
+  2.2041476200904E-07            780
+  2.2041479399315E-07            792
+  2.2163826483570E-07          11712
+  2.2163827299219E-07          11724
+  2.2163827722872E-07          11736
+  2.2163840581767E-07           6240
+  2.2163841398248E-07           6252
+  2.2163841821228E-07           6264
+  2.2175050720221E-07          16377
+  2.2362865428675E-07           5187
+  2.2362865989839E-07          10659
+  2.2362870230217E-07           5179
+  2.2362870797190E-07          10651
+  2.2362875545356E-07           2351
+  2.2362876597704E-07           5171
+  2.2362877161282E-07          10643
+  2.2362878285945E-07           4971
+  2.2362878849228E-07          10443
+  2.2362879738165E-07           7823
+  2.2362881804257E-07           2343
+  2.2362882496419E-07          13295
+  2.2362883091235E-07           4963
+  2.2362883654518E-07          10435
+  2.2362886000273E-07           7815
+  2.2362888757252E-07          13287
+  2.2362888924996E-07           5403
+  2.2362889453563E-07           4955
+  2.2362889490987E-07          10875
+  2.2362890020746E-07          10427
+  2.2362893730999E-07           5395
+  2.2362894296218E-07          10867
+  2.2362895191320E-07           2567
+  2.2362899388354E-07           8039
+  2.2362900100079E-07           5387
+  2.2362900661611E-07          10859
+  2.2362901453887E-07           2559
+  2.2362902143509E-07          13511
+  2.2362905642371E-07           8031
+  2.2362908409491E-07          13503
+  2.2363861538880E-07            112
+  2.2363863274683E-07            364
+  2.2363863701132E-07            122
+  2.2363865439241E-07            374
+  2.2363871418957E-07            616
+  2.2363873577408E-07            626
+  2.2405258594732E-07            102
+  2.2405260333002E-07            354
+  2.2405268467885E-07            606
+  2.2444732625573E-07          16001
+  2.2444733386166E-07          15993
+  2.2444737503200E-07          16217
+  2.2444738263794E-07          16209
+  2.2445350651385E-07          15985
+  2.2445355527497E-07          16201
+  2.2542036536453E-07           7993
+  2.2542039559738E-07           7777
+  2.2542041753110E-07          13465
+  2.2542044777741E-07          13249
+  2.2542200809911E-07           2521
+  2.2542203834068E-07           2305
+  2.2739519216112E-07          15858
+  2.2739520544187E-07          16290
+  2.2739521316531E-07          15834
+  2.2739521364731E-07          15846
+  2.2739521859290E-07          16074
+  2.2739522641613E-07          16266
+  2.2739522692236E-07          16278
+  2.2739523958500E-07          16050
+  2.2739524008174E-07          16062
+  2.2788780649538E-07          10386
+  2.2788782026295E-07          10818
+  2.2788782274497E-07          10362
+  2.2788782702899E-07          10374
+  2.2788783374295E-07          10602
+  2.2788783649954E-07          10794
+  2.2788784075359E-07          10806
+  2.2788784998405E-07          10578
+  2.2788785418019E-07          10590
+  2.2788788807191E-07           7753
+
+
+         NODAL TIME STEP (estimation)
+         ---------------
+
+      TIME STEP       NODE NUMBER
+   63621.84459384               1618
+   63621.86214810               4440
+   63621.87343217               7262
+   98374.82383071                 16
+   98374.84308529                 32
+   98374.87435370                 48
+   143937.0161766               8648
+   143937.0765286               5826
+   143937.0928965               3004
+   143954.1552559               8544
+   143954.1572412               8440
+   143954.2160694               5722
+   143954.2180598               5618
+   143954.2311289               2900
+   143954.2331231               2796
+   146805.6588959               1288
+   146805.6761785               6932
+   146805.6764660               4110
+   178634.4358445               4017
+   178634.4586708               6839
+   178634.5174522               3894
+   178634.5402753               6716
+   178634.5427523               1195
+   178634.6243538               1072
+   181526.6944634               8378
+   181526.7046299               8385
+   181532.7974753               8371
+   186618.9242979               4117
+   186618.9510364               4124
+   186618.9560014               6939
+   186618.9827227               6946
+   186619.0190760               1295
+   186619.0458177               1302
+   190583.8031413               3771
+   190583.8287937               6593
+   190583.9525118                949
+   195392.9044339               8450
+   195392.9269196               8554
+   195392.9434817               5628
+   195392.9500099               2806
+   195392.9659600               5732
+   195392.9724920               2910
+   195405.4817204               8658
+   195405.5596102               5836
+   195405.5760540               3014
+   205085.9574357               4232
+   205086.0254266               4336
+   205086.0341948               7054
+   205086.1021858               7158
+   205087.8133358               1410
+   205087.8813297               1514
+   205462.6117462                595
+   205462.6263604                602
+   205467.2899735                609
+   218513.4228083               4132
+   218513.5024630               6954
+   218515.4199722               1310
+   218686.7780875               4251
+   218686.8139162               7073
+   218686.8527896               4355
+   218686.8886075               7177
+   218687.1755836               1429
+   218687.2502846               1533
+   224488.2552796                654
+   224488.6585903                760
+   224488.7142758                866
+   224558.5382817               6298
+   224558.5921073               3476
+   224558.9413048               6404
+   224558.9951318               3582
+   224558.9970454               6510
+   224559.0508776               3688
+   231375.8653446               7973
+   231375.9695188               7867
+   231375.9837312               7761
+   231386.0201494               5151
+   231386.0452771               2329
+   231386.1234553               5045
+   231386.1376928               4939
+   231386.1485722               2223
+   231386.1628262               2117
+   243570.8959731               4845
+   243570.9434795               2023
+   243574.4549002               7667
+   243652.9212555               4951
+   243652.9283357               5057
+   243652.9734047               2129
+   243652.9804981               2235
+   243656.4296058               7773
+   243656.4367134               7879
+   249239.6392797               8220
+   249239.6553641               8097
+   249240.7729488               2576
+   249240.7890434               2453
+   249240.7998537               5398
+   249240.8159501               5275
+   250745.8398424               8343
+   250745.9228242               5521
+   250745.9265974               2699
+   255198.8495584                398
+   255198.8646357                405
+   255198.8678931                201
+   255198.8829869                208
+   255203.3488016                412
+   255203.3671351                215
+   282615.6501940               3074
+   282615.6607614               5896
+   282616.7688880               3064
+   282616.7710147               3054
+   282616.7794547               5886
+   282616.7815765               5876
+   283434.4860062                 15
+   283434.4917300                 31
+   283434.5387641                 47
+   283999.8552403                 22
+   283999.8825883                 38
+   284015.7712507                  6
+   287694.4712267               8383
+   287694.4877452               8376
+   287705.7083768               8369
+   291639.5197373               4131
+   291639.5843949               6953
+   291640.8605801               1309
+   292630.0979707               4865
+   292630.1341291               2043
+   292637.4836429               7687
+   293230.7689009               5077
+   293230.7940379               4971
+   293230.8198306               2255
+   293230.8449997               2149
+   293243.3680130               7899
+   293243.3932168               7793
+   293260.5761130               6331
+   293260.5786339               6437
+   293260.6138598               3509
+   293260.6145644                687
+   293260.6163765               3615
+   293260.6170851                793
+   293268.3915719               6543
+   293268.4291662               3721
+   293268.4300382                899
+   293591.6189782               5863
+   293591.6261134               3041
+   293591.6646749               5859
+   293591.6718056               3037
+   293703.9968645               5855
+   293704.0040079               3033
+   294207.0847091               2021
+   294207.0873757               4843
+   294211.4841754               7665
+   295911.9554584               4949
+   295911.9788880               2127
+   295912.0196819               5055
+   295912.0430983               2233
+   295917.4845565               7771
+   295917.5487649               7877
+   296927.5322597               8485
+   296927.5701274               8489
+   296927.5816193               8589
+   296927.6194870               8593
+   296932.0733937               8481
+   296932.1227477               8585
+   299635.6856629               8461
+   299635.7011465               8455
+   299635.7243225               8565
+   299635.7397860               8559
+   301183.6090873               8669
+   301183.6322071               8663
+   311094.5546775               1625
+   311094.5655508               4447
+   311094.6199795               1631
+   311094.6308599               4453
+   311094.6544032               7269
+
+
+         NODAL TIME STEP DISTRIBUTION 
+         ----------------------------
+
+
+            % OF NODES
+                   ^
+                   |                                                            
+          11.290 --|                                              #             
+                   |                                              #             
+                   |                                           #  #             
+                   |                                       #   #  #      #      
+                   |                                       #   #  #      #      
+                   |                                       #   #  #      #      
+                   |                                       #   #  #      #      
+                   |                                       #   #  #      #  #   
+                   |                                       #   #  #      #  #   
+                   |                                       #   #  #      #  #   
+                   |                                       #   #  #  #   #  #   
+                   |                                       #   #  #  #   #  #   
+                   |                              #        #   #  #  #   #  #   
+                   |                              #  #  #  #   #  #  #   #  #   
+                   |                              #  #  #  #   #  #  #   #  #   
+                   |                              #  #  #  #   #  #  #   #  #   
+                   |                              #  #  #  #   #  #  #   #  #   
+                   |                              #  #  #  #   #  #  #   #  #   
+                   |                          #   #  #  #  #   #  #  #   #  #   
+                   |                          #   #  #  #  #   #  #  #   #  #   
+                   |                          #   #  #  #  #   #  #  #   #  #   
+                   |                       #  #   #  #  #  #   #  #  #   #  #   
+           0.000 --|#  #   #  #  #   #  #  #  #   #  #  #  #   #  #  #   #  # # 
+                    -------------------------------------------------------------> NODAL TIME STEP
+                    |                                                          |
+                6.362E+04                                                  9.122E+05
+  
+  
+
+WARNING ID :    312
+** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL
+DESCRIPTION :  
+    8688 INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL
+                                             
+                                             
+ SUMMARY OF POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS :
+ -----------------------------------------------------
+                                  
+ - POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS BETWEEN
+     SEVERAL RIGID WALLS
+                                             
+                                             
+
+ 
+    STARTER STORAGE 
+    --------------- 
+ 
+    STARTER MEMORY USAGE        254 MB
+
+
+     LOCAL ENGINE STORAGE EVALUATION FOR SPMD PROCESSOR     1
+     --------------------------------------------------------
+        RESTART FILE SIZE        59 MB
+
+
+     RESTART FILES impact_0000 WRITTEN
+     -------------
+
+  
+------------------------------------------------------------------------
+  
+                   ** COMPUTE TIME INFORMATION **
+  
+ EXECUTION STARTED      :      2026/10/14  09:57:39
+ EXECUTION COMPLETED    :      2026/10/14  09:57:45
+  
+ ELAPSED TIME...........=          6.15 s
+                               00:00:06
+  
+------------------------------------------------------------------------
+
+
+
+     TERMINATION WITH WARNING           
+     ------------------                                                                  
+
+
+------------------------------------------------------------------------------------------------------------------------
+|            ERROR(S) SUMMARY                               |             WARNING(S) SUMMARY                           |
+------------------------------------------------------------------------------------------------------------------------
+|                                                           |                                                          |
+|                                                           |  --- KINEMATIC CONDITIONS                   1 WARNING(S) |
+|                                                           |       |                                                  |
+|                                                           |       |                                                  |
+|                                                           |       |---     1 WARNING ID :          312               |
+|                                                           |       | ** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL    |
+|                                                           |       |                                                  |
+|                                                           |                                                          |
+|                                                           |                                                          |
+------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+              0 ERROR(S)            
+              1 WARNING(S)          
+
+
