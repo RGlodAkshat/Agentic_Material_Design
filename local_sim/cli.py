@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
-import math
 import os
 import platform
 import urllib.request
@@ -30,7 +30,9 @@ PACKAGES = {
 
 
 def _save_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False))
+    # The website polls while extraction writes metadata and summaries.
+    from .pipeline import _save
+    _save(path, value)
 
 
 def setup(destination):
@@ -65,42 +67,18 @@ def setup(destination):
 def prepare(args):
     config = json.loads(Path(args.config).read_text())
     if args.resolution is not None:
+        config.setdefault("specimen", {}).pop("mesh_size_mm", None)
         config["specimen"]["samples_per_cell"] = args.resolution
     if args.time_step_scale is not None:
         config["time_step_scale"] = args.time_step_scale
     if args.duration is not None:
-        config[args.test]["duration_s"] = args.duration
-    specimen = config["specimen"]
-    mesh = generate_gyroid(size_mm=specimen["size_mm"], cells_per_axis=specimen["cells_per_axis"],
-                           samples_per_cell=specimen["samples_per_cell"], relative_density=specimen["relative_density"])
-    # Mesh refinement must not change the physical wall thickness.
-    if "shell_wall_thickness_mm" in specimen:
-        thickness = float(specimen["shell_wall_thickness_mm"])
-        if not math.isfinite(thickness) or thickness <= 0:
-            raise ValueError("shell_wall_thickness_mm must be finite and positive")
-        mesh["shell_wall_thickness_mm"] = thickness
-        mesh["estimated_relative_density"] = mesh["surface_area_mm2"] * thickness / mesh["size_mm"]**3
-        mesh["conservative_contact_envelope_z_mm"] = [-thickness / 2, mesh["size_mm"] + thickness / 2]
-        mesh["thickness_source"] = "Fixed physical wall thickness from case; retained across mesh refinements"
-    directory = Path(args.output).resolve()
-    if (directory / "summary.json").exists() or (directory / f"{args.test}_0001.out").exists():
-        raise RuntimeError("Use a new output directory to preserve previous results")
-    metadata = write_deck(directory, mesh, config, args.test, duration_s=args.duration)
-    _save_json(directory / "mesh.json", mesh)
-    _save_json(directory / "case.json", config)
-    metadata["case_sha256"] = hashlib.sha256((directory / "case.json").read_bytes()).hexdigest()
-    metadata["starter_sha256"] = hashlib.sha256((directory / f"{args.test}_0000.rad").read_bytes()).hexdigest()
-    metadata["engine_sha256"] = hashlib.sha256((directory / f"{args.test}_0001.rad").read_bytes()).hexdigest()
-    metadata["mesh_sha256"] = hashlib.sha256((directory / "mesh.json").read_bytes()).hexdigest()
-    metadata["software_versions"] = _versions()
-    _save_json(directory / "metadata.json", metadata)
-    print(f"Prepared {args.test}: {mesh['quality']['node_count']} nodes, {mesh['quality']['triangle_count']} triangles at {directory}", flush=True)
+        kind = args.test or config.get("test_type", "impact")
+        config.setdefault(kind, {})["duration_s"] = args.duration
+    from .pipeline import prepare_case, get_run_status
+    directory = prepare_case(config, args.output, test_type=args.test)
+    state = get_run_status(directory)
+    print(f"Prepared {state['test_type']}: {state['node_count']} nodes, {state['triangle_count']} triangles at {directory}", flush=True)
     return directory
-
-
-def _versions():
-    from importlib.metadata import version
-    return {name: version(name) for name in ("numpy", "scipy", "scikit-image")}
 
 
 def solver_from_args(args):
@@ -120,6 +98,8 @@ def process(directory, csv_path=None, vtk_paths=None, execution=None):
     files = {"case_sha256": directory / "case.json", "mesh_sha256": directory / "mesh.json",
              "starter_sha256": directory / f"{metadata['test_type']}_0000.rad",
              "engine_sha256": directory / f"{metadata['test_type']}_0001.rad"}
+    if "request_sha256" in metadata:
+        files["request_sha256"] = directory / "request.json"
     for key, path in files.items():
         if key in metadata and hashlib.sha256(path.read_bytes()).hexdigest() != metadata[key]:
             raise RuntimeError(f"Prepared input changed after preparation: {path}")
@@ -149,24 +129,36 @@ def process(directory, csv_path=None, vtk_paths=None, execution=None):
         writer = csv.writer(file)
         writer.writerow(history)
         writer.writerows(zip(*history.values()))
+    if frames:
+        payload = {"contract_version": 1, "mesh_file": "mesh.json", "mesh_index_base": 1,
+                   "frame_fixture_index_base": 0, "frames": frames}
+        (directory / "animation.json.gz").write_bytes(gzip.compress(json.dumps(payload, allow_nan=False).encode(), mtime=0))
     write_report(directory / "report.html", history, analysis,
                  mesh_vertices_mm=mesh["vertices_mm"],
                  mesh_triangles=[[n - 1 for n in face] for face in mesh["triangles"]],
                  frames=frames, metadata=metadata)
+    state_path = directory / "status.json"
+    if state_path.exists():
+        state = json.loads(state_path.read_text())
+        if state["status"] == "completed":
+            from .pipeline import _state, _artifacts
+            state["numerical_status"] = analysis["numerical_status"]
+            state["artifacts"] = _artifacts(directory)
+            _state(directory, "completed", **{k: v for k, v in state.items() if k not in ("status", "updated_at", "contract_version")})
     print(f"Report: {directory / 'report.html'}")
     print(json.dumps(analysis["metrics"], indent=2))
     return analysis
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="One Gyroid, assumed PLA, local open-source impact and compression")
+    parser = argparse.ArgumentParser(description="Parameterized local TPMS impact and compression")
     sub = parser.add_subparsers(dest="command", required=True)
     install = sub.add_parser("setup", help="Download and checksum-verify the pinned solver package")
     install.add_argument("--destination", default=str(ROOT / ".tools"))
     for name in ("prepare", "run"):
         command = sub.add_parser(name, help="Generate verified geometry and solver inputs" if name == "prepare" else "Prepare, solve, extract actual frames and write an offline report")
-        command.add_argument("--test", choices=("impact", "compression"), default="impact")
-        command.add_argument("--config", default=str(ROOT / "params" / "local_v1.json"))
+        command.add_argument("--test", choices=("impact", "compression"), help="Override config test_type")
+        command.add_argument("--config", default=str(ROOT / "params" / "local_simulation" / "gyroid_pla_impact.json"))
         command.add_argument("--output", required=True)
         command.add_argument("--resolution", type=int)
         command.add_argument("--duration", type=float)
@@ -184,16 +176,27 @@ def main(argv=None):
     benchmark.add_argument("--output", required=True)
     benchmark.add_argument("--kind", choices=("compression", "impact", "shell"), default="compression")
     _solver_arguments(benchmark)
+    sub.add_parser("capabilities", help="Print JSON input schema, material catalog, units and supported settings")
+    validate = sub.add_parser("validate", help="Validate JSON and print derived settings without meshing or solving")
+    validate.add_argument("config")
+    for name in ("status", "result"):
+        command = sub.add_parser(name, help="Print the JSON backend job contract")
+        command.add_argument("directory")
+    solve = sub.add_parser("solve", help="Execute an already prepared job once")
+    solve.add_argument("directory")
+    _solver_arguments(solve)
+    suite = sub.add_parser("reference-suite", help="Run exactly four parameterized analytical reference checks")
+    suite.add_argument("--output", required=True)
+    _solver_arguments(suite)
     args = parser.parse_args(argv)
     if args.command == "setup":
         setup(args.destination)
     elif args.command in ("prepare", "run"):
         directory = prepare(args)
         if args.command == "run":
-            csv_path, vtks, execution = solver_from_args(args).solve(directory, args.test)
-            _save_json(directory / "execution.json", execution)
-            analysis = process(directory, csv_path, vtks, execution)
-            if any(check["status"] == "failed" for check in analysis["checks"]):
+            from .pipeline import run_prepared
+            result = run_prepared(directory, solver_from_args(args))
+            if result["summary"]["numerical_status"] == "checks_failed":
                 raise SystemExit(1)
     elif args.command == "report":
         process(args.directory)
@@ -217,6 +220,29 @@ def main(argv=None):
         runner = {"compression": run_elastic_benchmark, "impact": run_impact_benchmark, "shell": run_shell_benchmark}[args.kind]
         result = runner(solver_from_args(args), args.output)
         print(json.dumps(result, indent=2))
+        if not result["passed"]:
+            raise SystemExit(1)
+    elif args.command == "capabilities":
+        from .config import get_capabilities
+        print(json.dumps(get_capabilities(), indent=2))
+    elif args.command == "validate":
+        from .config import resolve_case
+        try:
+            print(json.dumps(resolve_case(json.loads(Path(args.config).read_text())), indent=2, allow_nan=False))
+        except ValueError as error:
+            parser.error(str(error))
+    elif args.command in ("status", "result"):
+        from .pipeline import get_run_status, get_run_result
+        print(json.dumps((get_run_status if args.command == "status" else get_run_result)(args.directory), indent=2))
+    elif args.command == "solve":
+        from .pipeline import run_prepared
+        result = run_prepared(args.directory, solver_from_args(args))
+        if result["summary"]["numerical_status"] == "checks_failed":
+            raise SystemExit(1)
+    elif args.command == "reference-suite":
+        from .reference_suite import run_reference_suite
+        result = run_reference_suite(solver_from_args(args), args.output)
+        print(json.dumps({"passed": result["passed"], "cases": [{"id": c["id"], "status": c["status"]} for c in result["cases"]]}, indent=2))
         if not result["passed"]:
             raise SystemExit(1)
 

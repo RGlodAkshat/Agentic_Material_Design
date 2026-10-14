@@ -104,6 +104,12 @@ def check_report(report_path: Path, screenshot_path: Path | None = None) -> dict
         page.evaluate("window.scrollTo(0,0)")
         if screenshot_path is not None:
             screenshot_path.parent.mkdir(parents=True, exist_ok=True)
+            if frames:
+                peak_time = data["analysis"]["metrics"]["peak_force_time_s"]
+                index = min(range(len(frames["time_s"])), key=lambda i: abs(frames["time_s"][i] - peak_time))
+                page.locator("#frame").evaluate("(element, index)=>{element.value=index;element.dispatchEvent(new Event('input'))}", index)
+                if "nodal_stress_mpa" in frames:
+                    page.locator("#field").select_option("stress")
             page.screenshot(path=str(screenshot_path))
         for width in (390, 1440):
             page.set_viewport_size({"width": width, "height": 844})

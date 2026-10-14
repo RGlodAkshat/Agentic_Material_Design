@@ -1,0 +1,81 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**               Linux 64 bits, ARM, GFortran compiler                **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: elastic_impact  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     2
+ 14/10/2026
+ NC=       0 T= 0.0000E+00 DT= 4.9593E-07 ERR=  0.0% DM/M= 0.0000E+00
+     ANIMATION FILE: elastic_impactA001 WRITTEN
+     ANIMATION FILE: elastic_impactA002 WRITTEN
+     ANIMATION FILE: elastic_impactA003 WRITTEN
+     ANIMATION FILE: elastic_impactA004 WRITTEN
+ NC=    1000 T= 4.9593E-04 DT= 4.9593E-07 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          5.27 s  REMAINING TIME=         10.67 s
+     ANIMATION FILE: elastic_impactA005 WRITTEN
+     ANIMATION FILE: elastic_impactA006 WRITTEN
+     ANIMATION FILE: elastic_impactA007 WRITTEN
+ NC=    2000 T= 9.9187E-04 DT= 4.9593E-07 ERR=  0.4% DM/M= 0.0000E+00
+ ELAPSED TIME=         10.44 s  REMAINING TIME=          5.35 s
+     ANIMATION FILE: elastic_impactA008 WRITTEN
+     ANIMATION FILE: elastic_impactA009 WRITTEN
+     ANIMATION FILE: elastic_impactA010 WRITTEN
+ NC=    3000 T= 1.4878E-03 DT= 4.9593E-07 ERR=  0.4% DM/M= 0.0000E+00
+ ELAPSED TIME=         12.93 s  REMAINING TIME=          0.11 s
+     RESTART FILES: elastic_impact_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: elastic_impactA011 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .9939E+00 .1842E+01 .1410E+01 .1350E+01 .1429E+00 .7660E+00 .8557E+01
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .3713E-02     0.04 % 
+ ELEMENT FORCES..............: .9939E+00    11.62 % 
+ KINEMATIC COND..............: .1842E+01    21.52 % 
+ INTEGRATION.................: .1410E+01    16.47 % 
+ ASSEMBLING..................: .7660E+00     8.95 % 
+ OTHERS (including I/O)......: .3542E+01    41.39 % 
+ TOTAL.......................: .8557E+01   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       53 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       53 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       53 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       53 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          0 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB
+ RESTART FILE SIZE .........................:          0 MB
+  
+ ELAPSED TIME     =         13.08 s
+                          0:00:13
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :    3026

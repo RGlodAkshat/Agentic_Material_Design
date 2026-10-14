@@ -142,6 +142,39 @@ LOOKUP_TABLE default
         self.assertIn("exported scalar", frames["nodal_stress_label"])
         self.assertIn("upper/lower stress unavailable", frames["nodal_stress_label"])
 
+    def test_x_y_load_components_and_custom_part_title(self):
+        for axis in "xy":
+            with self.subTest(axis=axis), tempfile.TemporaryDirectory() as directory:
+                csvpath, _, mesh, meta = self.fixtures(directory)
+                with csvpath.open(newline="") as stream:
+                    rows = list(csv.reader(stream))
+                rows[0] = [h.replace("FNZ", "FN" + axis.upper()).replace(" DZ", " D" + axis.upper()).replace(" VZ", " V" + axis.upper()).replace("Gyroid PLA", "Diamond steel") for h in rows[0]]
+                with csvpath.open("w", newline="") as stream:
+                    csv.writer(stream).writerows(rows)
+                meta.update(loading_axis=axis, part_history_name="Diamond steel")
+                history, _, updated = extract_outputs(csvpath, [], mesh, meta)
+                np.testing.assert_array_equal(history["contact_force_n"], [0, 5])
+                np.testing.assert_array_equal(history["platen_displacement_mm"], [-.5, 1.5])
+                np.testing.assert_array_equal(history["platen_velocity_mm_s"], [1000, -200])
+                np.testing.assert_allclose(history["part_mass_kg"], [.002, .002])
+                self.assertEqual(updated["output_provenance"]["loading_axis"], axis)
+                self.assertEqual(updated["output_provenance"]["part_history_name"], "Diamond steel")
+
+    def test_explicit_linear_elastic_model_uses_ie_without_inventing_plastic_split(self):
+        with tempfile.TemporaryDirectory() as directory:
+            csvpath, _, mesh, meta = self.fixtures(directory)
+            with csvpath.open(newline="") as stream:
+                rows = list(csv.reader(stream))
+            column = next(i for i, name in enumerate(rows[0]) if name.strip() == "PLASTIC WORK")
+            for row in rows[1:]:
+                row[column] = "0"
+            with csvpath.open("w", newline="") as stream:
+                csv.writer(stream).writerows(rows)
+            meta["material"] = {"model": "linear_elastic", "name": "Example elastic material"}
+            history, _, updated = extract_outputs(csvpath, [], mesh, meta)
+        np.testing.assert_allclose(history["elastic_energy_j"], history["internal_energy_j"])
+        self.assertIn("sole linear-elastic", updated["energy_component_provenance"]["elastic_energy_j"])
+
     def test_unknown_node_identity_and_wrong_connectivity_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             csvpath, vtkpath, mesh, meta = self.fixtures(directory)

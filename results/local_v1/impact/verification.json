@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "scope": "One mesh refinement and one time-step refinement on the coarse mesh; captured impact only. This is a finite sensitivity screen, not asymptotic convergence or experimental validation.",
+  "comparisons": [
+    {
+      "kind": "mesh",
+      "status": "passed",
+      "passed": true,
+      "limit": 0.1,
+      "comparison_end_s": 0.001999674,
+      "reference_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_dt06",
+      "candidate_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s8_dt06",
+      "metrics": {
+        "peak_force_n": {
+          "reference": 5492.956,
+          "candidate": 5375.956,
+          "relative_difference": 0.021300006772309844
+        },
+        "maximum_compression_mm": {
+          "reference": 0.3691156,
+          "candidate": 0.3730791,
+          "relative_difference": 0.010623752442846595
+        },
+        "contact_impulse_ns": {
+          "reference": 2.7582420851315623,
+          "candidate": 2.7594759316873425,
+          "relative_difference": 0.00044713075465228636
+        }
+      },
+      "checks": [
+        {
+          "name": "same_physical_model",
+          "passed": true,
+          "differing_fields": [],
+          "reference_thickness_mm": 1.5535520045,
+          "candidate_thickness_mm": 1.5535520045
+        },
+        {
+          "name": "same_solver",
+          "passed": true
+        },
+        {
+          "name": "independent_physics_checks",
+          "passed": true,
+          "detail": "Completed solver, geometry, energy, artificial-energy and force-acceleration checks must pass; convergence is not used recursively"
+        },
+        {
+          "name": "only_mesh_changed",
+          "passed": true,
+          "reference_resolution": 6,
+          "candidate_resolution": 8
+        },
+        {
+          "name": "reference_complete_collision",
+          "passed": true,
+          "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+        },
+        {
+          "name": "candidate_complete_collision",
+          "passed": true,
+          "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+        },
+        {
+          "name": "peak_force_n",
+          "passed": true,
+          "reference": 5492.956,
+          "candidate": 5375.956,
+          "relative_difference": 0.021300006772309844,
+          "limit": 0.1
+        },
+        {
+          "name": "maximum_compression_mm",
+          "passed": true,
+          "reference": 0.3691156,
+          "candidate": 0.3730791,
+          "relative_difference": 0.010623752442846595,
+          "limit": 0.1
+        },
+        {
+          "name": "contact_impulse_ns",
+          "passed": true,
+          "reference": 2.7582420851315623,
+          "candidate": 2.7594759316873425,
+          "relative_difference": 0.00044713075465228636,
+          "limit": 0.1
+        },
+        {
+          "name": "force_curve_relative_l2_error",
+          "passed": true,
+          "value": 0.02283337493670496,
+          "limit": 0.1,
+          "detail": "Time-integrated curve error at common physical times; no peak shifting or smoothing"
+        }
+      ],
+      "limitations": "Two-level numerical sensitivity screen for this captured collision; not experimental validation or general convergence"
+    },
+    {
+      "kind": "time_step",
+      "status": "passed",
+      "passed": true,
+      "limit": 0.05,
+      "comparison_end_s": 0.00199971,
+      "reference_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_dt06",
+      "candidate_directory": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_verified",
+      "metrics": {
+        "peak_force_n": {
+          "reference": 5492.956,
+          "candidate": 5481.904,
+          "relative_difference": 0.002012031408953518
+        },
+        "maximum_compression_mm": {
+          "reference": 0.3691156,
+          "candidate": 0.3690869,
+          "relative_difference": 7.775341925400232e-05
+        },
+        "contact_impulse_ns": {
+          "reference": 2.7582420851315623,
+          "candidate": 2.758028345991007,
+          "relative_difference": 7.749107364709498e-05
+        }
+      },
+      "checks": [
+        {
+          "name": "same_physical_model",
+          "passed": true,
+          "differing_fields": [],
+          "reference_thickness_mm": 1.5535520045,
+          "candidate_thickness_mm": 1.5535520044980968
+        },
+        {
+          "name": "same_solver",
+          "passed": true
+        },
+        {
+          "name": "independent_physics_checks",
+          "passed": true,
+          "detail": "Completed solver, geometry, energy, artificial-energy and force-acceleration checks must pass; convergence is not used recursively"
+        },
+        {
+          "name": "only_time_step_changed",
+          "passed": true,
+          "reference_scale": 0.6,
+          "candidate_scale": 0.3
+        },
+        {
+          "name": "reference_complete_collision",
+          "passed": true,
+          "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+        },
+        {
+          "name": "candidate_complete_collision",
+          "passed": true,
+          "detail": "Upward-moving platen and force below 1% of peak at the shared end time"
+        },
+        {
+          "name": "peak_force_n",
+          "passed": true,
+          "reference": 5492.956,
+          "candidate": 5481.904,
+          "relative_difference": 0.002012031408953518,
+          "limit": 0.05
+        },
+        {
+          "name": "maximum_compression_mm",
+          "passed": true,
+          "reference": 0.3691156,
+          "candidate": 0.3690869,
+          "relative_difference": 7.775341925400232e-05,
+          "limit": 0.05
+        },
+        {
+          "name": "contact_impulse_ns",
+          "passed": true,
+          "reference": 2.7582420851315623,
+          "candidate": 2.758028345991007,
+          "relative_difference": 7.749107364709498e-05,
+          "limit": 0.05
+        },
+        {
+          "name": "force_curve_relative_l2_error",
+          "passed": true,
+          "value": 0.011327026197527453,
+          "limit": 0.05,
+          "detail": "Time-integrated curve error at common physical times; no peak shifting or smoothing"
+        }
+      ],
+      "limitations": "Two-level numerical sensitivity screen for this captured collision; not experimental validation or general convergence"
+    }
+  ]
+}

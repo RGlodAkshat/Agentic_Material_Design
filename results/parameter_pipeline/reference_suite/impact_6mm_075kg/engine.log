@@ -1,0 +1,81 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**               Linux 64 bits, ARM, GFortran compiler                **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: elastic_impact  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     2
+ 14/10/2026
+ NC=       0 T= 0.0000E+00 DT= 4.0093E-07 ERR=  0.0% DM/M= 0.0000E+00
+     ANIMATION FILE: elastic_impactA001 WRITTEN
+     ANIMATION FILE: elastic_impactA002 WRITTEN
+     ANIMATION FILE: elastic_impactA003 WRITTEN
+ NC=    1000 T= 4.0093E-04 DT= 4.0093E-07 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.14 s  REMAINING TIME=          0.40 s
+     ANIMATION FILE: elastic_impactA004 WRITTEN
+     ANIMATION FILE: elastic_impactA005 WRITTEN
+     ANIMATION FILE: elastic_impactA006 WRITTEN
+ NC=    2000 T= 8.0186E-04 DT= 4.0093E-07 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.24 s  REMAINING TIME=          0.24 s
+     ANIMATION FILE: elastic_impactA007 WRITTEN
+     ANIMATION FILE: elastic_impactA008 WRITTEN
+ NC=    3000 T= 1.2028E-03 DT= 4.0093E-07 ERR=  0.2% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.34 s  REMAINING TIME=          0.11 s
+     ANIMATION FILE: elastic_impactA009 WRITTEN
+     ANIMATION FILE: elastic_impactA010 WRITTEN
+     RESTART FILES: elastic_impact_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: elastic_impactA011 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .1493E+00 .5234E-01 .3696E-01 .1552E+00 .3379E-01 .2219E-01 .5785E+00
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .1912E-02     0.33 % 
+ ELEMENT FORCES..............: .1493E+00    25.80 % 
+ KINEMATIC COND..............: .5234E-01     9.05 % 
+ INTEGRATION.................: .3696E-01     6.39 % 
+ ASSEMBLING..................: .2219E-01     3.84 % 
+ OTHERS (including I/O)......: .3159E+00    54.60 % 
+ TOTAL.......................: .5785E+00   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       52 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       52 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       52 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       52 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          0 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB
+ RESTART FILE SIZE .........................:          0 MB
+  
+ ELAPSED TIME     =          0.45 s
+                          0:00:00
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :    3992

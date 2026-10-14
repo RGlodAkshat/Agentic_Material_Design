@@ -1,0 +1,19 @@
+{
+  "solver": "OpenCourant",
+  "release": "latest-20261011",
+  "target": "linuxa64",
+  "threads": 2,
+  "runs": [
+    {
+      "tool": "starter",
+      "elapsed_s": 2.3712258329906035,
+      "exit_code": 0
+    },
+    {
+      "tool": "engine",
+      "elapsed_s": 4178.040342916996,
+      "exit_code": 0
+    }
+  ],
+  "solver_completed": true
+}

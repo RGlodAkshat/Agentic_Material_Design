@@ -26,9 +26,10 @@ SOURCE_COMMIT = "c58c805696f7364f0efe80b5dd1585f70670232e"
 SOURCE_URL = f"https://github.com/OpenCourant/Tools/blob/{SOURCE_COMMIT}/output_converters/th_to_csv/src/th_to_csv.c"
 # The v1 decks only request these force/reaction quantities. New force channels
 # require a source-backed extension rather than an inferred numerical unit.
-SUPPORTED_IMPULSE_FIELDS = {"FNZ": {101, 102}, "FTX": {101, 102}, "FTY": {101, 102}, "REACZ": {0}}
-DIRECT_FIELDS = {"DZ": {0}, "VZ": {0}, "AZ": {0},
-                 "CE_ELAST": {101}, "CE_FRIC": {101}, "CE_DAMP": {101}}
+SUPPORTED_IMPULSE_FIELDS = {prefix + axis: {101, 102} for prefix in ("FN", "FT") for axis in "XYZ"}
+SUPPORTED_IMPULSE_FIELDS.update({"REAC" + axis: {0} for axis in "XYZ"})
+DIRECT_FIELDS = {prefix + axis: {0} for prefix in ("D", "V", "A") for axis in "XYZ"}
+DIRECT_FIELDS.update({"CE_ELAST": {101}, "CE_FRIC": {101}, "CE_DAMP": {101}})
 OBSERVED_SUFFIXES = {"\x04", "\x1e"}
 
 
@@ -144,9 +145,9 @@ def normalize_native_history(csv_path, titles_path=None):
         normalized = output.getvalue().encode("utf-8")
         backup.write_bytes(raw)
         path.write_bytes(normalized)
-        message = ("Known th_to_csv control-suffix defect: force columns retained cumulative impulses; "
-                   "matching title identities were differentiated once using the upstream formula. "
-                   "Raw CSV and correction provenance are preserved.")
+        message = (("Known th_to_csv control-suffix defect: force columns retained cumulative impulses; "
+                    "matching title identities were differentiated once using the upstream formula. ") if corrected else
+                   "Known th_to_csv control-suffix defect: affected direct-field label suffixes were removed; their numeric values are unchanged. ") + "Raw CSV and correction provenance are preserved."
         warnings.warn(message, RuntimeWarning, stacklevel=2)
     else:
         normalized = raw

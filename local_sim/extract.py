@@ -20,6 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .results import loading_axis
+
 
 def _csv_columns(path):
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
@@ -243,7 +245,9 @@ def _extract_frames(paths, mesh):
 def extract_outputs(csv_path, vtk_paths, mesh, metadata):
     """Return (history, actual_frames_or_None, provenance_metadata).
 
-    Required titles identify the guided top platen node's DZ/VZ and wall FNZ.
+    Required titles identify the moving platen's D/V and wall FN components
+    along metadata.loading_axis (or geometry.loading_axis; legacy default Z).
+    part_history_name identifies the sole specimen part (legacy Gyroid PLA).
     The top wall's signed normal force is used as supplied, not max(|top|,|bottom|).
     Global energies use exact titles; part energy uses the unique specimen title.
     ``elastic_energy_j`` is an explicitly labelled IE−PW estimate for this v1's
@@ -252,6 +256,11 @@ def extract_outputs(csv_path, vtk_paths, mesh, metadata):
     outputs are retained even if they disagree. No source value is clamped.
     """
     meta = dict(metadata)
+    axis = loading_axis(meta)
+    component = axis.upper()
+    part_name = meta.get("part_history_name", "Gyroid PLA")
+    if not isinstance(part_name, str) or not part_name.strip():
+        raise ValueError("part_history_name must be a nonempty string")
     columns = _csv_columns(csv_path)
     history, provenance = {}, {}
 
@@ -263,13 +272,13 @@ def extract_outputs(csv_path, vtk_paths, mesh, metadata):
         return values
 
     assign("time_s", exact="time", required=True)
-    assign("contact_force_n", contains="Guided top", suffix="FNZ", required=True)
-    assign("bottom_reaction_force_n", contains="Fixed bottom", suffix="FNZ", factor=-1)
-    assign("platen_displacement_mm", contains="Top platen node", suffix="DZ", factor=-1, required=True)
+    assign("contact_force_n", contains="Guided top", suffix="FN" + component, required=True)
+    assign("bottom_reaction_force_n", contains="Fixed bottom", suffix="FN" + component, factor=-1)
+    assign("platen_displacement_mm", contains="Top platen node", suffix="D" + component, factor=-1, required=True)
     history["platen_displacement_mm"] -= float(meta["initial_gap_mm"])
     provenance["platen_displacement_mm"]["subtract_initial_gap_mm"] = float(meta["initial_gap_mm"])
-    assign("platen_velocity_mm_s", contains="Top platen node", suffix="VZ", factor=-1, required=True)
-    assign("platen_acceleration_mm_s2", contains="Top platen node", suffix="AZ", factor=-1)
+    assign("platen_velocity_mm_s", contains="Top platen node", suffix="V" + component, factor=-1, required=True)
+    assign("platen_acceleration_mm_s2", contains="Top platen node", suffix="A" + component, factor=-1)
     energy_titles = {"internal_energy_j": "INTERNAL ENERGY", "kinetic_energy_j": "KINETIC ENERGY",
                      "rotation_energy_j": "ROTATION ENERGY", "external_work_j": "EXTERNAL WORK",
                      "spring_energy_j": "SPRING ENERGY", "contact_energy_j": "CONTACT ENERGY",
@@ -281,11 +290,11 @@ def extract_outputs(csv_path, vtk_paths, mesh, metadata):
         assign(key, exact=title, factor=.001)
     assign("global_mass_kg", exact="MASS", factor=1000)
     assign("added_mass_kg", exact="ADDED MASS", factor=1000)
-    assign("part_mass_kg", contains="Gyroid PLA", suffix="MASS", factor=1000)
-    assign("part_artificial_energy_j", contains="Gyroid PLA", suffix="HE", factor=.001)
-    assign("part_internal_energy_j", contains="Gyroid PLA", suffix="IE", factor=.001)
-    assign("part_kinetic_energy_j", contains="Gyroid PLA", suffix="KE", factor=.001)
-    assign("part_plastic_energy_j", contains="Gyroid PLA", suffix="PW", factor=.001)
+    assign("part_mass_kg", contains=part_name, suffix="MASS", factor=1000)
+    assign("part_artificial_energy_j", contains=part_name, suffix="HE", factor=.001)
+    assign("part_internal_energy_j", contains=part_name, suffix="IE", factor=.001)
+    assign("part_kinetic_energy_j", contains=part_name, suffix="KE", factor=.001)
+    assign("part_plastic_energy_j", contains=part_name, suffix="PW", factor=.001)
     assign("friction_energy_j", contains="Self contact", suffix="CE_FRIC", factor=.001)
     assign("self_contact_elastic_energy_j", contains="Self contact", suffix="CE_ELAST", factor=.001)
     assign("self_contact_damping_energy_j", contains="Self contact", suffix="CE_DAMP", factor=.001)
@@ -298,7 +307,12 @@ def extract_outputs(csv_path, vtk_paths, mesh, metadata):
                                                     "external_work_is_separate": True}
         meta["energy_balance_terms"] = ["accounted_balance_energy_j"]
     material = meta.get("material", {})
-    if isinstance(material, dict) and material.get("plastic_curve") and "internal_energy_j" in history and "plastic_energy_j" in history:
+    model = material.get("model") if isinstance(material, dict) else None
+    if model == "linear_elastic" and "internal_energy_j" in history:
+        history["elastic_energy_j"] = history["internal_energy_j"].copy()
+        provenance["elastic_energy_j"] = {"derived": "global internal energy for the sole linear-elastic specimen",
+                                           "assumption": "No constitutive plastic, damage, thermal or other material dissipation; derived recoverable estimate"}
+    elif isinstance(material, dict) and (model == "elastoplastic" or model is None and material.get("plastic_curve")) and "internal_energy_j" in history and "plastic_energy_j" in history:
         history["elastic_energy_j"] = history["internal_energy_j"] - history["plastic_energy_j"]
         provenance["elastic_energy_j"] = {"derived": "global internal energy minus global plastic work",
                                            "assumption": "Sole elastoplastic specimen material; no damage, thermal or other constitutive dissipation; derived recoverable estimate"}
@@ -307,9 +321,11 @@ def extract_outputs(csv_path, vtk_paths, mesh, metadata):
         provenance["impactor_kinetic_energy_j"] = {"derived": "0.5 × impactor_mass_kg × (actual platen velocity mm/s / 1000)^2"}
     frames, frame_provenance = _extract_frames(list(vtk_paths), mesh)
     meta["output_provenance"] = {"history_csv": str(Path(csv_path)), "source_units": "N, mm, s, tonne; energy=Nmm",
+                                 "loading_axis": axis, "part_history_name": part_name,
                                  "columns": provenance, **frame_provenance}
     meta["energy_component_provenance"] = {
-        "elastic_energy_j": "Derived IE − PW recoverable estimate; not a direct solver elastic-energy output" if "elastic_energy_j" in history else "Unavailable",
+        "elastic_energy_j": ("Derived IE recoverable estimate for the sole linear-elastic specimen; not a separate solver elastic-energy output" if model == "linear_elastic"
+                             else "Derived IE − PW recoverable estimate; not a direct solver elastic-energy output") if "elastic_energy_j" in history else "Unavailable",
         "plastic_energy_j": "Direct global plastic work, not damage/fracture energy" if "plastic_energy_j" in history else "Unavailable",
         "friction_energy_j": "Direct self-contact CE_FRIC only; platen friction excluded" if "friction_energy_j" in history else "Unavailable",
         "artificial_energy_j": "Direct global hourglass output; part hourglass retained separately in part_artificial_energy_j",

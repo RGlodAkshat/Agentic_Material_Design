@@ -7,6 +7,7 @@ shared observation window; a shorter job cannot establish later durability.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -39,13 +40,19 @@ def _equal(a, b):
 
 def _physical_signature(run):
     mesh, case, meta = (run[k] for k in ("mesh", "case", "metadata"))
+    material = {k: v for k, v in case["material"].items() if k in ("model", "density_kg_m3", "youngs_modulus_mpa", "poissons_ratio", "plastic_curve")}
+    material.setdefault("model", "elastoplastic" if "plastic_curve" in material else "linear_elastic")
     return {
-        "topology": mesh["topology"], "size_mm": mesh["size_mm"],
-        "cells_per_axis": mesh["cells_per_axis"], "phase_radians": mesh["phase_radians"],
+        "topology": mesh["topology"], "dimensions_mm": mesh.get("dimensions_mm", [mesh.get("size_mm")] * 3),
+        "cells_per_axis": mesh["cells_per_axis"] if isinstance(mesh["cells_per_axis"], list) else [mesh["cells_per_axis"]] * 3,
+        "phase_radians": mesh["phase_radians"],
         "loading_axis": mesh["loading_axis"],
         "shell_wall_thickness_mm": mesh["shell_wall_thickness_mm"],
-        "material": case["material"], "friction_coefficient": case["friction_coefficient"],
-        "impact": {k: case["impact"][k] for k in ("impactor_mass_kg", "drop_height_mm", "initial_gap_mm")},
+        "material": material,
+        "contact": case.get("contact", {"platen_friction": case["friction_coefficient"], "self_friction": case["friction_coefficient"], "self_contact": True}),
+        "numerics": case.get("numerics", {"shell_damping": .0001, "contact_damping": .05}),
+        "impact": {"impactor_mass_kg": case["impact"]["impactor_mass_kg"], "initial_gap_mm": case["impact"]["initial_gap_mm"],
+                   "initial_velocity_mm_s": case["impact"].get("initial_velocity_mm_s", math.sqrt(2 * 9810 * case["impact"].get("drop_height_mm", 0)))},
         "gravity_enabled": meta["gravity_enabled"],
     }
 

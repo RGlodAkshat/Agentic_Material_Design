@@ -1,4 +1,4 @@
-"""Deterministic, validated Gyroid shell midsurfaces (length unit: mm).
+"""Deterministic, validated TPMS shell midsurfaces (length unit: mm).
 
 Triangles and boundary node IDs use one-based indexing in the public JSON API.
 Shell density is the thin-sheet approximation A*t/V, not a measured print mass.
@@ -14,6 +14,10 @@ from skimage.measure import marching_cubes
 
 
 PHASE_RADIANS = np.array([0.2, 0.4, 1.0])
+# Primitive uses a different cut of its periodic surface because the Gyroid
+# phase fails the conservative projection gate at six samples per cell.
+TOPOLOGY_PHASES = {"gyroid": [0.2, 0.4, 1.0], "diamond": [0.2, 0.4, 1.0],
+                   "primitive": [0.2, 0.4, 0.8]}
 
 
 def _field_gradient(vertices, wave_number):
@@ -40,13 +44,14 @@ def _crosses(vertices, triangles):
     return np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
 
 
-def _smooth_on_surface(vertices, triangles, size_mm, wave_number):
+def _smooth_on_surface(vertices, triangles, size_mm, wave_number, field_gradient=None):
     """Improve marching-cubes slivers without deleting components or triangles.
 
 Five conservative Laplacian steps are projected onto the analytic zero surface.
 Boundary coordinates are fixed on their original box faces. Any proposed step
 that turns a triangle over is rejected for all its incident vertices.
 """
+    evaluate = field_gradient or (lambda points: _field_gradient(points, wave_number))
     edges, _, _ = _edges(triangles)
     degree = np.bincount(edges.ravel(), minlength=len(vertices))
     fixed = np.isclose(vertices, 0.0, atol=size_mm * 1e-7, rtol=0) | np.isclose(
@@ -63,11 +68,11 @@ that turns a triangle over is rejected for all its incident vertices.
             np.add.at(neighbour_sum, edges[:, 1], vertices[edges[:, 0]])
             candidate += 0.2 * (neighbour_sum / degree[:, None] - vertices)
         for _ in range(8):
-            field, gradient = _field_gradient(candidate, wave_number)
+            field, gradient = evaluate(candidate)
             gradient[fixed] = 0.0
             norm_squared = np.einsum("ij,ij->i", gradient, gradient)
             if np.any(norm_squared < 1e-20):
-                raise ValueError("Gyroid projection encountered a constrained stationary point")
+                raise ValueError("TPMS projection encountered a constrained stationary point")
             candidate -= field[:, None] * gradient / norm_squared[:, None]
             candidate[fixed] = original_boundary[fixed]
         new_cross = _crosses(candidate, triangles)
@@ -87,6 +92,10 @@ def audit_mesh(vertices, triangles, size_mm, spacing_mm):
     """
     vertices = np.asarray(vertices, dtype=float)
     triangles = np.asarray(triangles, dtype=np.int64)
+    dimensions = np.broadcast_to(np.asarray(size_mm, dtype=float), (3,))
+    spacing_mm = float(np.min(np.asarray(spacing_mm, dtype=float)))
+    if vertices.ndim != 2 or vertices.shape[1] != 3 or triangles.ndim != 2 or triangles.shape[1] != 3:
+        raise ValueError("Mesh vertices and triangles must have three entries per row")
     if not np.isfinite(vertices).all() or len(triangles) == 0:
         raise ValueError("Mesh contains nonfinite coordinates or no triangles")
     if triangles.min() < 0 or triangles.max() >= len(vertices):
@@ -102,7 +111,7 @@ def audit_mesh(vertices, triangles, size_mm, spacing_mm):
                        shape=(len(vertices), len(vertices)))
     components, labels = connected_components(graph, directed=False)
     if components != 1:
-        raise ValueError(f"Gyroid has {components} disconnected pieces; no pieces were removed")
+        raise ValueError(f"TPMS has {components} disconnected pieces; no pieces were removed")
     points = vertices[triangles]
     edge_squared = np.sum((points[:, [1, 2, 0]] - points) ** 2, axis=2)
     double_area = np.linalg.norm(_crosses(vertices, triangles), axis=1)
@@ -112,12 +121,12 @@ def audit_mesh(vertices, triangles, size_mm, spacing_mm):
     if min_edge < spacing_mm * 0.005 or min_area < spacing_mm**2 * 1e-5 or quality.min() < 0.05:
         raise ValueError(f"Mesh fails element-quality gate: min quality={quality.min():.5g}, "
                          f"min edge={min_edge:.5g} mm; choose another resolution")
-    tol = size_mm * 1e-7
-    if np.any(vertices < -tol) or np.any(vertices > size_mm + tol):
+    tol = float(np.max(dimensions)) * 1e-7
+    if np.any(vertices < -tol) or np.any(vertices > dimensions + tol):
         raise ValueError("Projected geometry extends outside the specimen box")
     boundary_nodes = {}
     for axis, letter in enumerate("xyz"):
-        for side, coordinate in (("min", 0.0), ("max", size_mm)):
+        for side, coordinate in (("min", 0.0), ("max", dimensions[axis])):
             selected = np.flatnonzero(np.isclose(vertices[:, axis], coordinate, atol=tol, rtol=0))
             if not len(selected):
                 raise ValueError(f"Mesh does not meet loading/envelope face {letter}{side}")
@@ -126,7 +135,7 @@ def audit_mesh(vertices, triangles, size_mm, spacing_mm):
     endpoint_coordinates = vertices[exterior_edges]
     on_common_face = np.any(
         np.all(np.isclose(endpoint_coordinates, 0, atol=tol, rtol=0), axis=1)
-        | np.all(np.isclose(endpoint_coordinates, size_mm, atol=tol, rtol=0), axis=1), axis=1)
+        | np.all(np.isclose(endpoint_coordinates, dimensions, atol=tol, rtol=0), axis=1), axis=1)
     if not on_common_face.all():
         raise ValueError("Mesh contains a free edge away from the specimen boundary")
     zmin_labels = set(labels[np.array(boundary_nodes["zmin"]) - 1])
@@ -143,6 +152,111 @@ def audit_mesh(vertices, triangles, size_mm, spacing_mm):
         "bounds_mm": [vertices.min(axis=0).tolist(), vertices.max(axis=0).tolist()],
         "boundary_nodes": boundary_nodes,
     }
+
+
+def _tpms_field_gradient(vertices, wave_numbers, phase, topology):
+    """Analytic field/physical-coordinate gradient for the three TPMS families."""
+    x, y, z = (vertices * wave_numbers + phase).T
+    sx, sy, sz = np.sin(x), np.sin(y), np.sin(z)
+    cx, cy, cz = np.cos(x), np.cos(y), np.cos(z)
+    if topology == "gyroid":
+        field = sx * cy + sy * cz + sz * cx
+        gradient = np.column_stack([cx * cy - sz * sx, -sx * sy + cy * cz,
+                                    -sy * sz + cz * cx])
+    elif topology == "diamond":
+        field = sx * sy * sz + sx * cy * cz + cx * sy * cz + cx * cy * sz
+        gradient = np.column_stack([
+            cx * sy * sz + cx * cy * cz - sx * sy * cz - sx * cy * sz,
+            sx * cy * sz - sx * sy * cz + cx * cy * cz - cx * sy * sz,
+            sx * sy * cz - sx * cy * sz - cx * sy * sz + cx * cy * cz,
+        ])
+    else:  # topology is validated at the public boundary.
+        field = cx + cy + cz
+        gradient = -np.column_stack([sx, sy, sz])
+    return field, gradient * wave_numbers
+
+
+def _vector(value, name, *, integer=False):
+    """Accept a scalar or three physical-axis values, rejecting lossy coercion."""
+    if any(isinstance(entry, (bool, np.bool_)) for entry in np.asarray(value, dtype=object).flat):
+        raise ValueError(f"{name} must contain numbers, not booleans")
+    values = np.asarray(value, dtype=float)
+    if values.ndim == 0:
+        values = np.repeat(values, 3)
+    if values.shape != (3,) or not np.isfinite(values).all() or np.any(values <= 0):
+        raise ValueError(f"{name} must be a positive scalar or three finite positive values")
+    if integer:
+        if np.any(values != np.floor(values)):
+            raise ValueError(f"{name} must contain positive integers")
+        return values.astype(np.int64)
+    return values
+
+
+def generate_tpms(topology="gyroid", dimensions_mm=(50.0, 50.0, 50.0), cells_per_axis=3,
+                  samples_per_cell=8, relative_density=0.3, phase_radians=None):
+    """Create a rectangular TPMS specimen with one-based connectivity.
+
+    Dimensions and cell counts are X/Y/Z values, or scalars for equal values.
+    Sampling is a scalar number of intervals per cell on every axis; the caller
+    may resolve a physical target mesh size to this integer before calling.
+    Phase defaults are fixed per topology; arbitrary phases can clip floating
+    fragments, which are rejected rather than removed. Loading defaults to Z.
+    """
+    if topology not in TOPOLOGY_PHASES:
+        raise ValueError("topology must be gyroid, diamond, or primitive")
+    dimensions = _vector(dimensions_mm, "dimensions_mm")
+    cells = _vector(cells_per_axis, "cells_per_axis", integer=True)
+    if (isinstance(samples_per_cell, (bool, np.bool_)) or not np.isscalar(samples_per_cell)
+            or not np.isfinite(samples_per_cell) or samples_per_cell != int(samples_per_cell)
+            or samples_per_cell < 6):
+        raise ValueError("samples_per_cell must be an integer at least 6; low sampling aliases TPMS fields")
+    if not np.isfinite(relative_density) or not 0 < relative_density < 1:
+        raise ValueError("relative_density must be finite and between 0 and 1")
+    phase = np.asarray(TOPOLOGY_PHASES[topology] if phase_radians is None else phase_radians, dtype=float)
+    if phase.shape != (3,) or not np.isfinite(phase).all():
+        raise ValueError("phase_radians must contain three finite values")
+    samples_per_cell = int(samples_per_cell)
+    grid_shape = cells * samples_per_cell + 1
+    spacing = dimensions / (grid_shape - 1)
+    wave_numbers = 2 * np.pi * cells / dimensions
+    locations = [np.linspace(0.0, length, int(count)) for length, count in zip(dimensions, grid_shape)]
+    coordinates = np.stack(np.meshgrid(*locations, indexing="ij"), axis=-1)
+    evaluate = lambda points: _tpms_field_gradient(points, wave_numbers, phase, topology)
+    field = evaluate(coordinates.reshape(-1, 3))[0].reshape(tuple(grid_shape))
+    vertices, triangles, _, _ = marching_cubes(field, level=0, spacing=tuple(spacing), allow_degenerate=False)
+    vertices = _smooth_on_surface(vertices.astype(float), triangles, dimensions, wave_numbers, evaluate)
+    gradient = evaluate(vertices[triangles].mean(axis=1))[1]
+    alignment = np.einsum("ij,ij->i", _crosses(vertices, triangles), gradient)
+    if np.median(alignment) < 0:
+        triangles = triangles[:, [0, 2, 1]]
+        alignment = -alignment
+    if np.any(alignment <= 0):
+        raise ValueError(f"Mesh normal disagrees with the analytic {topology} surface")
+    quality = audit_mesh(vertices, triangles, dimensions, spacing)
+    field_error = float(np.max(np.abs(evaluate(vertices)[0])))
+    if field_error > 1e-5:
+        raise ValueError(f"Mesh projection residual is too large: {field_error:g}")
+    area, volume = quality["surface_area_mm2"], float(np.prod(dimensions))
+    thickness = float(relative_density * volume / area)
+    payload = {
+        "topology": topology, "dimensions_mm": dimensions.tolist(), "cells_per_axis": cells.tolist(),
+        "cells_vector": cells.tolist(), "samples_per_cell": samples_per_cell,
+        "spacing_mm": spacing.tolist(), "envelope_volume_mm3": volume,
+        "target_relative_density": float(relative_density),
+        "estimated_relative_density": float(area * thickness / volume),
+        "density_model": "thin_shell_area_times_thickness_over_envelope_volume",
+        "surface_area_mm2": area, "shell_wall_thickness_mm": thickness,
+        "phase_radians": phase.tolist(), "index_base": 1, "loading_axis": "z",
+        "vertices_mm": vertices.tolist(), "triangles": (triangles + 1).tolist(),
+        "boundary_nodes": quality.pop("boundary_nodes"),
+        "quality": {**quality, "maximum_implicit_field_residual": field_error},
+        "conservative_contact_envelope_z_mm": [-thickness / 2, float(dimensions[2] + thickness / 2)],
+        "limitations": ["Shell density approximates a thin sheet; finite-thickness boundary clipping is not modeled.",
+                        "Mesh quality is verified; discretization convergence and experimental validation are separate checks."],
+    }
+    if np.all(dimensions == dimensions[0]):
+        payload["size_mm"] = float(dimensions[0])
+    return payload
 
 
 def generate_gyroid(size_mm=50.0, cells_per_axis=3, samples_per_cell=8, relative_density=0.3):

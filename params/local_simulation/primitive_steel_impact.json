@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "name": "primitive_steel_impact",
+  "test_type": "impact",
+  "loading_axis": "y",
+  "specimen": {
+    "topology": "primitive",
+    "dimensions_mm": [
+      30,
+      30,
+      30
+    ],
+    "cells_per_axis": [
+      2,
+      2,
+      2
+    ],
+    "samples_per_cell": 6,
+    "relative_density": 0.1
+  },
+  "material": {
+    "id": "steel_elastic_reference"
+  },
+  "impact": {
+    "impactor_mass_kg": 0.5,
+    "initial_velocity_mm_s": 300,
+    "initial_gap_mm": 0.2,
+    "duration_s": 0.002
+  }
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -32,11 +33,57 @@ IMPACT_SPECIFICATION = {
 }
 
 
-def _write_cube_benchmark(directory, *, impact=False):
+def _specification(defaults, specification):
+    """Resolve partial reference-case overrides without mutating shared defaults."""
+    supplied = {} if specification is None else dict(specification)
+    if supplied.keys() - defaults.keys():
+        raise ValueError(f"Unknown benchmark parameters: {sorted(supplied.keys() - defaults.keys())}")
+    p = {**defaults, **supplied}
+    for key, value in p.items():
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
+            raise ValueError(f"Benchmark {key} must be finite and numeric")
+        if key == "poissons_ratio":
+            if not -1 < value < 0.5:
+                raise ValueError("Benchmark poissons_ratio must lie between -1 and 0.5")
+        elif key == "initial_gap_mm" and value == 0:
+            continue
+        elif value <= 0:
+            raise ValueError(f"Benchmark {key} must be positive")
+        if key.endswith("_cells") and (not isinstance(value, int) or value < 1):
+            raise ValueError(f"Benchmark {key} must be a positive integer")
+    if p["time_step_scale"] > 0.9:
+        raise ValueError("Benchmark time_step_scale must not exceed 0.9")
+    return p
+
+
+def _check_reference_scope(p, kind):
+    """Keep each approximate analytical oracle inside its declared regime."""
+    if kind == "compression" and p["compression_mm"] / p["cube_length_mm"] > .01:
+        raise ValueError("Elastic cube reference requires at most 1% compression")
+    if kind == "impact":
+        ratio = p["density_kg_m3"] * p["cube_length_mm"]**3 * 1e-9 / p["platen_mass_kg"]
+        omega = math.sqrt(p["youngs_modulus_mpa"] * p["cube_length_mm"] / (p["platen_mass_kg"] / 1000))
+        if ratio > .002 or p["initial_velocity_mm_s"] / omega / p["cube_length_mm"] > .01:
+            raise ValueError("Spring reference requires cube mass <=0.2% of impactor and compression <=1%")
+    if kind == "shell" and (p["thickness_mm"] / p["length_mm"] > .02
+                            or p["width_mm"] / p["length_mm"] > .1
+                            or p["tip_displacement_mm"] / p["length_mm"] > .01):
+        raise ValueError("Shell beam reference requires a slender, narrow strip with small displacement")
+
+
+def _elastic_material(p):
+    """Use the production material exporter for these independent elastic coupons."""
+    from .deck import write_material
+    return write_material({"name": "Linear elastic analytical reference", "model": "linear_elastic",
+                           **{key: p[key] for key in ("youngs_modulus_mpa", "poissons_ratio", "density_kg_m3")}})
+
+
+def _write_cube_benchmark(directory, *, impact=False, specification=None):
     """Shared cube fixture; free inertial impact or prescribed compression."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    p = IMPACT_SPECIFICATION if impact else SPECIFICATION
+    p = _specification(IMPACT_SPECIFICATION if impact else SPECIFICATION, specification)
+    _check_reference_scope(p, "impact" if impact else "compression")
     name = IMPACT_NAME if impact else NAME
     length = p["cube_length_mm"]
     height = length + p.get("initial_gap_mm", 0)
@@ -45,8 +92,7 @@ def _write_cube_benchmark(directory, *, impact=False):
     text = "#RADIOSS STARTER\n/BEGIN\n" + name + "\n" + _i(2026, 0)
     text += f"{'Mg':>20}{'mm':>20}{'s':>20}\n" * 2
     text += "/TITLE\nElastic cube: analytical uniaxial force/work benchmark\n"
-    text += "/MAT/LAW1/1\nLinear elastic reference\n" + _f(p["density_kg_m3"] * 1e-12, 0)
-    text += _f(p["youngs_modulus_mpa"], p["poissons_ratio"])
+    text += _elastic_material(p)
     text += "/PROP/SOLID/1\nHA8 fully integrated, small-strain elastic benchmark\n"
     # Eight integration points, small strain: the reference F=EA*d/L is exact.
     text += _i(14, 1, 0, 3, 0, 222, 0, 0)[:-1] + _f(0)
@@ -95,14 +141,14 @@ def _write_cube_benchmark(directory, *, impact=False):
     return dict(p)
 
 
-def write_elastic_benchmark(directory):
+def write_elastic_benchmark(directory, specification=None):
     """Write the fixed frictionless displacement-controlled elastic benchmark."""
-    return _write_cube_benchmark(directory)
+    return _write_cube_benchmark(directory, specification=specification)
 
 
-def write_impact_benchmark(directory):
+def write_impact_benchmark(directory, specification=None):
     """Write the fixed free-moving mass striking the elastic cube."""
-    return _write_cube_benchmark(directory, impact=True)
+    return _write_cube_benchmark(directory, impact=True, specification=specification)
 
 
 def read_benchmark_csv(path):
@@ -141,7 +187,8 @@ def _column(history, ending, *, containing=None):
 
 def analyze_elastic_benchmark(history, specification=None):
     """Compare finite-element force and work with a separate analytical solution."""
-    p = dict(SPECIFICATION if specification is None else specification)
+    p = _specification(SPECIFICATION, specification)
+    _check_reference_scope(p, "compression")
     t = history["time"]
     displacement = -_column(history, "DZ")
     force = _column(history, "FNZ", containing="Top")
@@ -201,12 +248,13 @@ def analyze_elastic_benchmark(history, specification=None):
 def analyze_impact_benchmark(history, specification=None):
     """Compare a real continuum impact with its lightweight elastic-spring limit.
 
-    The cube's distributed mass is 0.124% of the impactor mass. The lumped spring
-    solution is therefore a useful approximation, not an exact continuum oracle.
+    The cube's distributed mass must remain small compared with the impactor.
+    The lumped spring solution is a useful approximation, not an exact continuum oracle.
     A 3% allowance covers wave propagation and sampled force differentiation.
     Contact duration uses the interval above 1% of peak force in both solutions.
     """
-    p = dict(IMPACT_SPECIFICATION if specification is None else specification)
+    p = _specification(IMPACT_SPECIFICATION, specification)
+    _check_reference_scope(p, "impact")
     t = history["time"]
     if not np.all(np.diff(t) > 0):
         raise ValueError("Benchmark history time must strictly increase")
@@ -279,11 +327,11 @@ def analyze_impact_benchmark(history, specification=None):
                         "global_energy_balance_residual_j": residual.tolist()}}
 
 
-def _run_benchmark(solver, output_dir, *, impact=False):
+def _run_benchmark(solver, output_dir, *, impact=False, specification=None):
     directory = Path(output_dir).resolve()
     if directory.exists() and any(directory.iterdir()):
         raise FileExistsError(f"Benchmark output directory is not empty: {directory}")
-    specification = _write_cube_benchmark(directory, impact=impact)
+    specification = _write_cube_benchmark(directory, impact=impact, specification=specification)
     csv_path, frames, provenance = solver.solve(directory, IMPACT_NAME if impact else NAME)
     analyze = analyze_impact_benchmark if impact else analyze_elastic_benchmark
     result = analyze(read_benchmark_csv(csv_path), specification)
@@ -294,14 +342,14 @@ def _run_benchmark(solver, output_dir, *, impact=False):
     return result
 
 
-def run_elastic_benchmark(solver, output_dir):
+def run_elastic_benchmark(solver, output_dir, specification=None):
     """Execute the compression benchmark and retain all raw solver evidence."""
-    return _run_benchmark(solver, output_dir)
+    return _run_benchmark(solver, output_dir, specification=specification)
 
 
-def run_impact_benchmark(solver, output_dir):
+def run_impact_benchmark(solver, output_dir, specification=None):
     """Execute the free-impact benchmark and retain all raw solver evidence."""
-    return _run_benchmark(solver, output_dir, impact=True)
+    return _run_benchmark(solver, output_dir, impact=True, specification=specification)
 
 
 SHELL_NAME = "shell_cantilever"
@@ -313,11 +361,12 @@ SHELL_SPECIFICATION = {
 }
 
 
-def write_shell_benchmark(directory):
+def write_shell_benchmark(directory, specification=None):
     """Write a slender clamped strip using the Gyroid's DKT18 formulation."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    p = SHELL_SPECIFICATION
+    p = _specification(SHELL_SPECIFICATION, specification)
+    _check_reference_scope(p, "shell")
     duration = p["loading_duration_s"] + p["hold_duration_s"]
     x = np.linspace(0, p["length_mm"], p["longitudinal_cells"] + 1)
     y = np.linspace(0, p["width_mm"], p["width_cells"] + 1)
@@ -332,8 +381,7 @@ def write_shell_benchmark(directory):
     text = "#RADIOSS STARTER\n/BEGIN\n" + SHELL_NAME + "\n" + _i(2026, 0)
     text += f"{'Mg':>20}{'mm':>20}{'s':>20}\n" * 2
     text += "/TITLE\nDKT18 slender cantilever versus Euler-Bernoulli beam limit\n"
-    text += "/MAT/LAW1/1\nLinear elastic reference\n" + _f(p["density_kg_m3"] * 1e-12, 0)
-    text += _f(p["youngs_modulus_mpa"], p["poissons_ratio"])
+    text += _elastic_material(p)
     text += "/PROP/SHELL/1\nSame DKT18 shell controls as Gyroid\n"
     text += _i(12, 4, 30, 0)[:-1] + " " * 30 + _i(0)
     text += _f(0, 0, 0, 0, 0.0001)
@@ -366,7 +414,8 @@ def write_shell_benchmark(directory):
 
 def analyze_shell_benchmark(history, specification=None):
     """Check DKT18 bending against the slender-beam approximation (5% limit)."""
-    p = dict(SHELL_SPECIFICATION if specification is None else specification)
+    p = _specification(SHELL_SPECIFICATION, specification)
+    _check_reference_scope(p, "shell")
     t = history["time"]
     displacement_fields = [values for name, values in history.items() if name.rstrip().endswith("DZ")]
     reaction_fields = [values for name, values in history.items() if name.rstrip().endswith("REACZ")]
@@ -408,12 +457,12 @@ def analyze_shell_benchmark(history, specification=None):
             "experimental_validation": False}
 
 
-def run_shell_benchmark(solver, output_dir):
+def run_shell_benchmark(solver, output_dir, specification=None):
     """Execute the DKT18 cantilever comparison and preserve actual solver output."""
     directory = Path(output_dir).resolve()
     if directory.exists() and any(directory.iterdir()):
         raise FileExistsError(f"Benchmark output directory is not empty: {directory}")
-    p = write_shell_benchmark(directory)
+    p = write_shell_benchmark(directory, specification=specification)
     csv_path, frames, execution = solver.solve(directory, SHELL_NAME)
     result = analyze_shell_benchmark(read_benchmark_csv(csv_path), p)
     result.update({"solver": execution, "raw_history": csv_path.name, "animation_frame_count": len(frames)})

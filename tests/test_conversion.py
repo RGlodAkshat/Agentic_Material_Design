@@ -53,6 +53,34 @@ class ConversionTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), raw)
             self.assertFalse(Path(str(path) + ".raw").exists())
 
+    def test_all_axis_force_reaction_selectors_preserve_identity_proof(self):
+        for axis in "XYZ":
+            for prefix, kind in (("FN", 102), ("FT", 101), ("REAC", 0)):
+                with self.subTest(channel=prefix + axis), tempfile.TemporaryDirectory() as directory:
+                    path, _ = self.fixture(directory, label=prefix + axis, kind=kind, marker="\x1e")
+                    with self.assertWarns(RuntimeWarning):
+                        normalized = normalize_native_history(path)
+                    rows = list(csv.reader(StringIO(path.read_text())))
+                    np.testing.assert_allclose([float(row[2]) for row in rows[1:]], [100, 40 / .3, 150], rtol=1e-6)
+                    self.assertEqual(normalized["corrected_impulse_columns"][0]["variable"], prefix + axis)
+        with tempfile.TemporaryDirectory() as directory:
+            path, _ = self.fixture(directory, label="FNX", kind=0)
+            raw = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, "Unsupported"):
+                normalize_native_history(path)
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_axis_displacement_velocity_acceleration_are_never_differentiated(self):
+        for axis in "XYZ":
+            for prefix in "DVA":
+                with self.subTest(channel=prefix + axis), tempfile.TemporaryDirectory() as directory:
+                    path, _ = self.fixture(directory, label=prefix + axis, kind=0)
+                    with self.assertWarns(RuntimeWarning):
+                        normalized = normalize_native_history(path)
+                    rows = list(csv.reader(StringIO(path.read_text())))
+                    np.testing.assert_array_equal([float(row[2]) for row in rows[1:]], [0, 10, 40])
+                    self.assertEqual(normalized["corrected_impulse_columns"], [])
+
     def test_record_separator_requires_same_metadata_backed_repair(self):
         with tempfile.TemporaryDirectory() as directory:
             path, _ = self.fixture(directory, marker="\x1e")

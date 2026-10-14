@@ -179,6 +179,43 @@ class ResultsTests(unittest.TestCase):
         self.assertNotIn('<a href="https://unrelated.example', text)
         self.assertIn("1%", text)
 
+    def test_rectangular_geometry_selects_axis_height_and_loaded_footprint(self):
+        dimensions = np.array([20., 30., 40.])
+        for index, axis in enumerate("xyz"):
+            with self.subTest(axis=axis):
+                height = dimensions[index]
+                area = np.prod(np.delete(dimensions, index))
+                t = np.linspace(0, 1, 101)
+                d = .05 * height * t
+                force = 100 * area / height * d
+                history = {"time_s": t, "contact_force_n": force, "platen_displacement_mm": d}
+                meta = {"test_type": "compression", "geometry": {"dimensions_mm": dimensions.tolist(), "loading_axis": axis}}
+                result = analyze_history(history, meta)
+                self.assertAlmostEqual(result["metrics"]["compressive_modulus_mpa_2_to_5_percent"], 100)
+                self.assertAlmostEqual(result["metrics"]["initial_stiffness_n_mm_2_to_5_percent"], 100 * area / height)
+                self.assertAlmostEqual(result["metrics"]["peak_engineering_stress_mpa"], 5)
+                self.assertAlmostEqual(result["metrics"]["work_to_current_strain_limit_j"], 3)
+        result = analyze_history(history, {"test_type": "compression", "height_mm": 40, "footprint_area_mm2": 600})
+        self.assertAlmostEqual(result["metrics"]["compressive_modulus_mpa_2_to_5_percent"], 100)
+
+    def test_report_uses_actual_topology_axis_dimensions_and_material_status(self):
+        history, _ = self.impact()
+        meta = {"geometry": {"topology": "diamond", "dimensions_mm": [20, 30, 40], "loading_axis": "y"},
+                "material": {"name": "Example steel", "model": "linear_elastic", "calibration_status": "LAB_CALIBRATED"}}
+        with tempfile.TemporaryDirectory() as directory:
+            text = write_report(Path(directory) / "report.html", history, analyze_history(history, meta), metadata=meta).read_text()
+        self.assertIn("Diamond · Impact", text)
+        self.assertIn("Loading axis Y", text)
+        self.assertIn("Dimensions X × Y × Z: 20 × 30 × 40 mm", text)
+        self.assertIn("Example steel", text)
+        self.assertIn("Material calibration: LAB CALIBRATED", text)
+        self.assertIn("Derived recoverable energy (linear-elastic IE)", text)
+
+    def test_invalid_loading_axis_is_rejected(self):
+        history, _ = self.impact()
+        with self.assertRaisesRegex(ValueError, "loading_axis"):
+            analyze_history(history, {"loading_axis": "vertical"})
+
 
 if __name__ == "__main__":
     unittest.main()

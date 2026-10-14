@@ -1,0 +1,17 @@
+{
+  "status": "unmodified_native_converter",
+  "observed_suffix_bytes": [],
+  "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+  "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+  "diagnosis": "No observed defective suffix; native CSV bytes and numeric values are unchanged",
+  "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+  "warning": null,
+  "corrected_impulse_columns": [],
+  "normalized_label_columns": [],
+  "raw_csv": null,
+  "raw_csv_sha256": "56424b02f900ea22ac7dad15a2926444a5a4ec5d2e7a4aff4a7c3d01c97b3222",
+  "normalized_csv_sha256": "56424b02f900ea22ac7dad15a2926444a5a4ec5d2e7a4aff4a7c3d01c97b3222",
+  "titles_file": "elastic_cube_0001.thy_TITLES",
+  "titles_sha256": "4a9c86c7142b2060611b543e376d604c97cc90bdedbc6149041bf470147b4618",
+  "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+}

@@ -2,18 +2,75 @@
 
 Local finite-element impact and compression simulations for TPMS structures.
 
-The current v1 uses Python and the open-source OpenCourant explicit solver for
-one corrected Gyroid specimen with assumed PLA properties. It generates a mesh,
+The local pipeline uses Python and the open-source OpenCourant explicit solver for
+Gyroid, Diamond, and Primitive specimens with selectable material inputs. It generates a mesh,
 runs the physics solver, extracts real deformation frames and force/energy
 histories, and presents an offline interactive report. Abaqus is not required
-for this workflow. Agentic optimisation is outside v1.
+for this workflow. The localhost research website exposes parameter controls,
+actual deformation/stress playback, force and energy curves, and numerical
+checks. Agentic optimisation is a later project stage.
 
 > **Research status:** PLA is uncalibrated. Read each report's numerical quality
 > gates before interpreting its curves. Independent elastic benchmarks check
 > solver units, force, energy and shell bending; they do not establish experimental accuracy.
 > The older Abaqus study used a coarse mesh and is retained as historical data.
 
-## Local simulation v1
+## Windows quick start
+
+Install **Git for Windows** and **64-bit Python 3.13**. Use ordinary PowerShell;
+the setup creates a project-local Python environment and downloads the pinned,
+checksum-verified native Windows solver.
+
+```powershell
+git clone --branch codex/local-simulation-v1 https://github.com/RGlodAkshat/Agentic_Material_Design.git
+cd Agentic_Material_Design
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1
+```
+
+Open **http://localhost:8765**. The saved Gyroid impact and four verification
+references are included, so results appear immediately. Set your parameters,
+prepare a mesh, then run a simulation. The Victus uses the native CPU solver;
+start with four threads. The RTX GPU draws the browser's 3D viewer.
+
+For later sessions, run only `scripts/start_windows.ps1`. The
+[Windows setup guide](docs/windows_setup.md) includes manual commands, updating
+an existing clone, custom solver locations and common setup issues. Website
+development needs only the three packages in `requirements-local.txt`.
+
+## Local research website
+
+From the repository root, using the environment installed below:
+
+```powershell
+.\.venv\Scripts\python.exe -m local_sim.web
+```
+
+On Mac, use `.venv/bin/python -m local_sim.web`. Open
+**http://localhost:8765**. The interface includes all case parameters, actual 3D
+deformation/stress playback, force and energy curves, numerical checks, saved
+runs, and four analytical reference cases. Your IIT Bombay project details are
+included. It runs entirely locally with no frontend build or hosted services.
+
+Mesh preparation and saved results work without a running solver. Windows uses
+the native solver; the Mac reuses the existing solver VM when it is running.
+See [website setup and controls](docs/local_website.md) for both platforms.
+An [actual workspace preview](docs/images/website-preview.png) is included.
+
+## Simulation pipeline and verification
+
+The [parameter workflow](docs/local_simulation_v1.md#parameterized-pipeline)
+describes dimensions, cell counts, wall thickness/density, mesh spacing,
+material models, X/Y/Z loading, impact velocity/mass and controlled compression.
+Four editable examples are in [`params/local_simulation`](params/local_simulation).
+The [four reference solves](results/parameter_pipeline/reference_suite/suite.json)
+passed: two compression coupons, one impact and one shell-bending case.
+
+```powershell
+.\.venv\Scripts\python.exe -m local_sim capabilities
+.\.venv\Scripts\python.exe -m local_sim validate params/local_simulation/gyroid_pla_impact.json
+.\.venv\Scripts\python.exe -m local_sim run --config params/local_simulation/gyroid_pla_impact.json --output runs/my_impact --solver-root .tools/OpenCourant --threads 4
+```
 
 The first specimen is a 50 mm Gyroid cube with three cells per axis and nominal
 30% shell density. The impact uses a 1 kg guided platen at the velocity of a
@@ -39,7 +96,7 @@ workflow does not use the RTX GPU. The Mac runs the Linux ARM64 solver through
 an existing Lima VM. Native Windows execution should be checked with all three
 benchmarks on the Victus before relying on its results.
 
-See [the v1 guide](docs/local_simulation_v1.md) for setup, compression, mesh and
+See [the simulation guide](docs/local_simulation_v1.md) for setup, compression, mesh and
 time-step checks, energy interpretation, and the model's contact limitations.
 The curated [impact report](results/local_v1/impact/report.html) and
 [verification record](results/local_v1/verification.json) retain the delivered
@@ -70,13 +127,18 @@ next topology, density, wall thickness, print settings, and impact condition.
 .
 ├── params/                       # Single source of truth for the design matrix
 ├── local_sim/                    # OpenCourant geometry, decks, execution and reports
+├── web/                          # Local academic website, 3D viewer and charts
+├── scripts/                      # Windows setup/start helpers and report checks
 ├── tests/                        # Geometry and numerical-analysis checks
 ├── notebooks/                    # Short professor/demo walkthrough
 ├── results/                      # Curated CSV outputs and numerical audit
 ├── docs/
+│   ├── windows_setup.md          # Windows installation and daily workflow
+│   ├── source_documents/         # All original workspace PDFs
 │   ├── plans/                    # Original TPMS experiment plan
 │   ├── reports/                  # Curated professor-facing simulation report
 │   └── research_brief.md         # Initial research scope and hardware context
+├── legacy/tpms_pipeline/         # Preserved earlier pipeline source/configuration
 ├── examples/solid_block_baseline # Minimal Abaqus/Explicit impact example
 ├── generate_tpms_surface.py      # TPMS implicit surface generation
 ├── prepare_virtual_matrix.py     # Creates geometry and Abaqus case definitions
@@ -89,6 +151,14 @@ next topology, density, wall thickness, print settings, and impact condition.
 Large Abaqus job products, generated meshes, ODBs, and recovery files are
 intentionally ignored by Git. They can be regenerated locally from the tracked
 code and `params/design_matrix.json`.
+
+The upload includes all current source, website assets, notebooks, tests,
+editable configurations, project PDFs and curated simulation/verification
+evidence. Original PDFs are also retained by filename in
+[`docs/source_documents`](docs/source_documents). The earlier pipeline source
+snapshot is in [`legacy/tpms_pipeline`](legacy/tpms_pipeline).
+Local environments, downloaded solver binaries, credentials and scratch jobs
+stay outside version control. Saved reference data under `results/` is included.
 
 ## Legacy Abaqus requirements
 
@@ -142,6 +212,7 @@ treated as slow compression data.
 - [`results/numerical_audit.csv`](results/numerical_audit.csv)
 - [`docs/reports/TPMS_Virtual_Simulation_Report_Akshat_Kumar.pdf`](docs/reports/TPMS_Virtual_Simulation_Report_Akshat_Kumar.pdf)
 - [`docs/plans/TPMS_Experiment_Plan.pdf`](docs/plans/TPMS_Experiment_Plan.pdf)
+- [All original project PDFs](docs/source_documents)
 
 ## Validation gates before optimisation
 

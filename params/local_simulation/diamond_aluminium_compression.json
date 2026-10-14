@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "name": "diamond_aluminium_compression",
+  "test_type": "compression",
+  "loading_axis": "x",
+  "specimen": {
+    "topology": "diamond",
+    "dimensions_mm": [
+      20,
+      30,
+      40
+    ],
+    "cells_per_axis": [
+      1,
+      2,
+      3
+    ],
+    "mesh_size_mm": 2.5,
+    "shell_wall_thickness_mm": 0.4
+  },
+  "material": {
+    "id": "aluminium_elastic_reference"
+  },
+  "compression": {
+    "displacement_mm": 0.4,
+    "duration_s": 0.03,
+    "hold_duration_s": 0.005,
+    "platen_mass_kg": 1
+  }
+}

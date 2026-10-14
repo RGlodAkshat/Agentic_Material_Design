@@ -2,7 +2,21 @@
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.csv text eol=lf
+*.rad text eol=lf
+*.out text eol=lf
+*.log text eol=lf
+*.vtk text eol=lf
+*_TITLES text eol=lf
 *.ps1 text eol=crlf
 *.ipynb text eol=lf
 *.pdf binary
 *.png binary
+*.thy binary
+*.gz binary
+# Preserve native fixed-width padding and original archive formatting.
+results/** -whitespace
+legacy/** -whitespace

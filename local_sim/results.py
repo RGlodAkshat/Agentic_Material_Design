@@ -1,7 +1,8 @@
 """Unit-explicit analysis of actual solver histories; no invented energy partitions.
 
 History columns are aligned, finite arrays with increasing ``time_s``. Forces
-are positive in compression; platen displacement/velocity are positive downwards.
+are positive in compression; platen displacement/velocity are positive towards
+the support (the negative direction of metadata.loading_axis, default Z).
 Displacement is measured from the fixture's defined contact plane (negative in
 the initial clearance). Energy is in joules, distance in mm, force in newtons.
 
@@ -14,6 +15,8 @@ cumulative external work, including prescribed motion/gravity when enabled.
 Metadata: test_type, specimen_height_mm, specimen_area_mm2, mass_kg (specimen),
 impactor_mass_kg, initial_energy_j, gravity_enabled, gravity_mm_s2 (default 9810),
 solver_completed, geometry_quality/convergence dictionaries with ``passed``.
+height_mm and footprint_area_mm2 are supported alongside their legacy specimen
+names. Otherwise geometry.dimensions_mm determines them along loading_axis.
 accounted_balance_energy_j may hold the source-defined global stored-energy sum
 (excluding external work). Otherwise energy_balance_terms may override
 [kinetic_energy_j, internal_energy_j] when accounting requires non-overlapping
@@ -38,6 +41,30 @@ ENERGY_COLUMNS = (
     "global_friction_contact_energy_j", "global_contact_damping_energy_j",
     "self_contact_elastic_energy_j", "self_contact_damping_energy_j",
 )
+
+
+def loading_axis(metadata: Mapping) -> str:
+    """Resolve the declared fixture axis, preserving legacy Z-loading histories."""
+    geometry = metadata.get("geometry", {})
+    axis = metadata.get("loading_axis", geometry.get("loading_axis", "z"))
+    if axis not in ("x", "y", "z"):
+        raise ValueError("loading_axis must be x, y, or z")
+    return axis
+
+
+def _loaded_dimensions(metadata):
+    axis = loading_axis(metadata)
+    height = metadata.get("height_mm", metadata.get("specimen_height_mm"))
+    area = metadata.get("footprint_area_mm2", metadata.get("specimen_area_mm2"))
+    dimensions = metadata.get("geometry", {}).get("dimensions_mm")
+    if dimensions is not None:
+        dimensions = np.asarray(dimensions, dtype=float)
+        if dimensions.shape != (3,) or not np.isfinite(dimensions).all() or np.any(dimensions <= 0):
+            raise ValueError("geometry.dimensions_mm must contain three finite positive lengths")
+        index = "xyz".index(axis)
+        height = float(dimensions[index]) if height is None else height
+        area = float(np.prod(np.delete(dimensions, index))) if area is None else area
+    return height, area
 
 
 def normalize_history(history: Mapping) -> dict[str, np.ndarray]:
@@ -71,6 +98,7 @@ def analyze_history(history: Mapping, metadata: Mapping | None = None) -> dict:
     """
     h = normalize_history(history)
     meta = dict(metadata or {})
+    height, area = _loaded_dimensions(meta)
     test_type = meta.get("test_type", "impact")
     if test_type not in ("impact", "compression"):
         raise ValueError("test_type must be impact or compression")
@@ -202,7 +230,6 @@ def analyze_history(history: Mapping, metadata: Mapping | None = None) -> dict:
                 check("quasi_static_max_kinetic_internal_ratio", detail="No resolved internal energy")
         else:
             check("quasi_static_max_kinetic_internal_ratio", detail="Requires global kinetic and internal energies")
-        height, area = meta.get("specimen_height_mm"), meta.get("specimen_area_mm2")
         if height and area and float(height) > 0 and float(area) > 0 and monotonic:
             strain = d / float(height)
             metrics["terminal_engineering_strain"] = float(strain[-1])

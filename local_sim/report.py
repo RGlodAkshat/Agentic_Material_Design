@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .results import normalize_history
+from .results import loading_axis, normalize_history
 
 
 ENERGY_LABELS = {
@@ -140,6 +140,15 @@ def write_report(output_path, history, analysis, mesh_vertices_mm=None,
     """
     h = normalize_history(history)
     meta = dict(metadata or {})
+    axis = loading_axis(meta)
+    geometry = meta.get("geometry", {})
+    material = meta.get("material", {})
+    material_name = material.get("name", "Material unspecified") if isinstance(material, dict) else str(material)
+    material_model = material.get("model") if isinstance(material, dict) else None
+    calibration = meta.get("material_calibration") or (material.get("calibration_status") if isinstance(material, dict) else None) or meta.get("material_status") or "assumed; not experimentally calibrated"
+    energy_labels = dict(ENERGY_LABELS)
+    if material_model == "linear_elastic":
+        energy_labels["elastic_energy_j"] = "Derived recoverable energy (linear-elastic IE)"
     animation = None
     if frames is not None:
         if mesh_vertices_mm is None or mesh_triangles is None:
@@ -186,7 +195,7 @@ def write_report(output_path, history, analysis, mesh_vertices_mm=None,
     energy_plot = _plot(time_ms, [(label, h[key], color) for key, label, color in
                                 [("kinetic_energy_j", "Global kinetic", blue), ("internal_energy_j", "Global internal", green),
                                  ("external_work_j", "External work", amber)] if key in h], "Time (ms)", "Energy (J)")
-    additional = [(ENERGY_LABELS[key], h[key], color)
+    additional = [(energy_labels[key], h[key], color)
                   for key, color in [("elastic_energy_j", blue), ("plastic_energy_j", green),
                                      ("friction_energy_j", amber), ("contact_energy_j", red),
                                      ("artificial_energy_j", "#8b6fb5"), ("part_artificial_energy_j", "#bd3e91"),
@@ -203,7 +212,7 @@ def write_report(output_path, history, analysis, mesh_vertices_mm=None,
                                 "peak_engineering_stress_", "initial_stiffness_", "work_to_current_strain_")
         displayed_metrics = {key: value for key, value in displayed_metrics.items() if not key.startswith(compression_prefixes)}
     metric_rows = "".join(f'<tr><td>{_escape(key.replace("_", " "))}</td><td>{_number(value)}</td></tr>' for key, value in displayed_metrics.items())
-    energy_rows = "".join(f'<tr><td>{_escape(ENERGY_LABELS.get(key, key))}</td><td>{_number(item["initial"] if item else None)}</td><td>{_number(item["final"] if item else None)}</td><td>{_number(item["maximum"] if item else None)}</td></tr>' for key, item in analysis["energies"].items())
+    energy_rows = "".join(f'<tr><td>{_escape(energy_labels.get(key, key))}</td><td>{_number(item["initial"] if item else None)}</td><td>{_number(item["final"] if item else None)}</td><td>{_number(item["maximum"] if item else None)}</td></tr>' for key, item in analysis["energies"].items())
     def quality_value(check):
         value = check["value"]
         if not isinstance(value, dict):
@@ -215,14 +224,20 @@ def write_report(output_path, history, analysis, mesh_vertices_mm=None,
     quality_rows = "".join(f'<tr><td>{_escape(c["name"].replace("_", " "))}<small>{_escape(c["detail"])}</small></td><td><span class="badge {c["status"]}">{c["status"]}</span></td><td>{quality_value(c)}</td></tr>' for c in analysis["checks"])
     notes = "".join(f'<li>{_escape(note)}</li>' for note in analysis["notes"])
     convergence_section = _convergence_section(meta.get("convergence"), Path(output_path).parent)
-    title = f'{meta.get("structure", "Gyroid")} · {analysis["test_type"].replace("_", " ").capitalize()}'
+    topology = meta.get("structure", str(geometry.get("topology", "Gyroid")).capitalize())
+    title = f'{topology} · {analysis["test_type"].replace("_", " ").capitalize()}'
+    case_description = f"Loading axis {axis.upper()}"
+    if geometry.get("dimensions_mm") is not None:
+        case_description += " · Dimensions X × Y × Z: " + " × ".join(_number(float(v)) for v in geometry["dimensions_mm"]) + " mm"
+    if material_model:
+        case_description += " · Material model: " + material_model.replace("_", " ")
     raw_payload = json.dumps({"animation": animation, "history": {k: v.tolist() for k, v in h.items()},
                               "analysis": analysis, "metadata": meta}, allow_nan=False, separators=(",", ":"),
                              default=lambda v: v.item() if isinstance(v, np.generic) else str(v)).encode("utf-8")
     payload = json.dumps({"encoding": "gzip-base64", "data": base64.b64encode(gzip.compress(raw_payload, mtime=0)).decode("ascii")})
     animation_note = "Actual solver displacement frames · physical scale 1× · drag to rotate" if animation else "Deformation animation unavailable: actual solver field frames were not supplied."
     if animation and "fixture_vertices_mm" in animation:
-        animation_note += " · translucent grey: actual solver-exported rigid planes (fixed base / guided upper platen); drawing extents are not physical block dimensions"
+        animation_note += " · translucent grey: actual solver-exported rigid planes (fixed support / guided moving platen); drawing extents are not physical block dimensions"
     stress_scope = meta.get("output_provenance", {}).get("stress_scope")
     if animation and "nodal_stress_mpa" in animation and stress_scope:
         animation_note += " · " + stress_scope
@@ -230,7 +245,7 @@ def write_report(output_path, history, analysis, mesh_vertices_mm=None,
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#173142;font:15px/1.5 system-ui,-apple-system,sans-serif}header{background:#102e40;color:white;padding:36px max(24px,calc((100vw - 1280px)/2));border-bottom:4px solid #23a58b}header p{color:#b7cedb;margin:8px 0}h1{font-size:32px;letter-spacing:-.7px;margin:8px 0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px}main{max-width:1328px;margin:auto;padding:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:white;border:1px solid #dce5eb;border-radius:12px;padding:22px;margin-bottom:20px;min-width:0}.grid .card{margin-bottom:0}.full{grid-column:1/-1}.muted,small{color:#617987}small{display:block;margin-top:5px;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}.kpi{padding:20px;background:white;border:1px solid #dce5eb;border-radius:10px}.kpi b{display:block;font-size:28px;font-weight:600}.kpi span{color:#617987;font-size:13px}.badge{display:inline-block;padding:4px 9px;border-radius:5px;background:#e5ebf0;font-size:12px;font-weight:650}.passed{background:#d9f4e9;color:#176b4a}.failed{background:#ffe5e4;color:#9f3333}.unavailable,.checks_incomplete{background:#fff0d2;color:#845e1b}.checks_failed{background:#ffe5e4;color:#9f3333}.checks_passed{background:#d9f4e9;color:#176b4a}.notice{background:#f4f8fa;border-left:3px solid #c58612;padding:12px 16px;margin-bottom:20px}svg{width:100%;display:block}svg text{font:11px system-ui;fill:#536978}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.legend i{width:14px;height:3px;display:inline-block;margin:0 6px 3px 0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid #e4ebef;vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums}th{color:#617987;font-weight:600}button,select{border:1px solid #bdced8;background:#fff;color:#173142;padding:8px 13px;border-radius:6px;cursor:pointer}button:hover{background:#edf4f7}canvas{width:100%;height:420px;display:block;background:#102e40;border-radius:8px;touch-action:none}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}input[type=range]{flex:1;min-width:120px;accent-color:#168c74}pre{overflow:auto;white-space:pre-wrap;background:#f4f8fa;padding:16px;font-size:12px}.empty{padding:40px;color:#617987}.exports{display:flex;gap:12px;margin-top:12px}footer{padding:24px 0;color:#617987;font-size:12px}@media(max-width:850px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}main{padding:16px}header{padding:25px 20px}h1{font-size:26px}canvas{height:350px}.card{padding:16px}td{word-break:break-word}}@media print{button,.controls{display:none}body{background:white}.card{break-inside:avoid}.grid{display:block}}
 select{max-width:100%}
-</style></head><body><header><p>LOCAL MATERIAL MECHANICS / V1</p><h1>__TITLE__</h1><p>__SOLVER__ · __MATERIAL__ · Abaqus-independent result artifact</p><span class="badge __STATUS__">__STATUSLABEL__</span></header><main>
+</style></head><body><header><p>LOCAL MATERIAL MECHANICS / V1</p><h1>__TITLE__</h1><p>__SOLVER__ · __MATERIAL__ · Abaqus-independent result artifact</p><p>__CASE__</p><span class="badge __STATUS__">__STATUSLABEL__</span></header><main>
 <div class="notice"><strong>Numerical evidence, not experimental validation.</strong> Material calibration: __CALIBRATION__. Missing outputs stay unavailable. A passing energy screen alone does not verify the specimen or test.</div>
 <div class="kpis"><div class="kpi"><span>Peak contact force</span><b>__PEAK__ N</b></div><div class="kpi"><span>Maximum platen compression</span><b>__DISPLACEMENT__ mm</b></div><div class="kpi"><span>Peak global internal energy</span><b>__INTERNAL__ J</b></div></div>
 <div class="grid"><section class="card full"><h2>Deformation playback</h2><p class="muted">__ANIMATIONNOTE__</p><canvas id="scene" aria-label="Recorded specimen deformation"></canvas><div class="controls"><button id="play">Play</button><input id="frame" type="range" min="0" max="0" value="0" aria-label="Animation frame"><span id="stamp"></span><select id="field" aria-label="Mesh field"><option value="disp">Displacement magnitude (mm)</option></select></div><small id="fieldrange"></small></section>
@@ -274,9 +289,9 @@ window.addEventListener('resize',resize);resize();requestAnimationFrame(tick);
 </script></body></html>'''
     replacements = {
         "TITLE": _escape(title), "SOLVER": _escape(meta.get("solver", "Solver provenance unavailable")),
-        "MATERIAL": _escape(meta.get("material", {}).get("name", "Material unspecified") if isinstance(meta.get("material"), dict) else meta.get("material", "Material unspecified")),
+        "MATERIAL": _escape(material_name), "CASE": _escape(case_description),
         "STATUS": _escape(analysis["numerical_status"]), "STATUSLABEL": _escape(analysis["numerical_status"].replace("_", " ")),
-        "CALIBRATION": _escape(meta.get("material_calibration", "assumed; not experimentally calibrated")),
+        "CALIBRATION": _escape(str(calibration).replace("_", " ")),
         "PEAK": _number(analysis["metrics"]["peak_contact_force_n"]),
         "DISPLACEMENT": _number(analysis["metrics"]["maximum_compression_mm"]),
         "INTERNAL": _number(analysis["metrics"]["peak_internal_energy_j"]),

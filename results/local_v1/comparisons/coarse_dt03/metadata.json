@@ -1,0 +1,271 @@
+{
+  "name": "impact",
+  "test_type": "impact",
+  "duration_s": 0.006,
+  "impactor_mass_kg": 1.0,
+  "initial_gap_mm": 0.5,
+  "initial_velocity_mm_s": 1400.7141035914503,
+  "initial_energy_j": 0.9810000000000001,
+  "mass_kg": 0.0465,
+  "specimen_height_mm": 50.0,
+  "specimen_area_mm2": 2500.0,
+  "gravity_enabled": false,
+  "material": {
+    "name": "PLA_ASSUMED_UNCALIBRATED",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "plastic_curve": [
+      [
+        0.0,
+        52.0
+      ],
+      [
+        0.02,
+        55.0
+      ],
+      [
+        1.0,
+        55.0
+      ]
+    ]
+  },
+  "geometry_quality": {
+    "node_count": 5268,
+    "triangle_count": 9936,
+    "connected_components": 1,
+    "loading_face_spanning_components": 1,
+    "boundary_edge_count": 1008,
+    "nonmanifold_edge_count": 0,
+    "minimum_edge_mm": 0.624984314663055,
+    "minimum_triangle_area_mm2": 0.20833266911342668,
+    "minimum_triangle_quality": 0.37974064240376076,
+    "median_triangle_quality": 0.885996545920149,
+    "surface_area_mm2": 24138.232831230554,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        50.0,
+        50.0,
+        50.0
+      ]
+    ],
+    "maximum_implicit_field_residual": 7.827072323607354e-15,
+    "passed": true
+  },
+  "fixture": "Rigid nodal planes: platen contact ignores shell thickness. TYPE25 rounded self-contact uses the full shell thickness and excludes nearby pairs on the same continuous sheet; edge-edge contact is not modeled.",
+  "numerical_damping": "DKT18 dn=0.0001; TYPE25 contact VisS=0.05. Reported numerical/contact damping energies are retained.",
+  "material_status": "ASSUMED_UNCALIBRATED_NOT_EXPERIMENTALLY_VALIDATED",
+  "case_reconstruction": "Recovered from actual input decks: generated Starter byte-identical; Engine byte-identical after excluding the original ignored upper/lower VonMises animation requests.",
+  "case_sha256": "ce49459334957e7831a2f1d51fa31fde9d0d06a51091ecbd33f9b0e6ec133642",
+  "starter_sha256": "e7d0e7ba6fb58890f9161e45851b5a68e2a23bb6323e62fd841dbd1dfa48253f",
+  "engine_sha256": "73d0290bb06b4ccc00f8b01d4e05522cb614a026d479f0d34183f4a474c4282b",
+  "mesh_sha256": "fdf222b9ca4ed25e182f352790041a8c39a4f3dffc63780048c20cc5b583aead",
+  "software_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0"
+  },
+  "history_interval_s": 1e-06,
+  "shell_wall_thickness_mm": 1.5535520044980968,
+  "estimated_relative_density": 0.3,
+  "solver": "OpenCourant",
+  "release": "latest-20261011",
+  "target": "linuxa64",
+  "threads": 2,
+  "runs": [
+    {
+      "tool": "starter",
+      "elapsed_s": 2.3712258329906035,
+      "exit_code": 0
+    },
+    {
+      "tool": "engine",
+      "elapsed_s": 4178.040342916996,
+      "exit_code": 0
+    }
+  ],
+  "solver_completed": true,
+  "history_conversion": {
+    "status": "unmodified_native_converter",
+    "observed_suffix_bytes": [],
+    "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+    "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+    "diagnosis": "No observed defective suffix; native CSV bytes and numeric values are unchanged",
+    "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+    "warning": null,
+    "corrected_impulse_columns": [],
+    "normalized_label_columns": [],
+    "raw_csv": null,
+    "raw_csv_sha256": "c46ea9a507d079f28dcf151b4cab7efa75a72f99ae7a50fa9076a8953ca50816",
+    "normalized_csv_sha256": "c46ea9a507d079f28dcf151b4cab7efa75a72f99ae7a50fa9076a8953ca50816",
+    "titles_file": "impact_0001.thy_TITLES",
+    "titles_sha256": "2550ff24f55736228252cd7c36425eaf471f3419554571f1aa91ee8594556c3e",
+    "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+  },
+  "energy_balance_terms": [
+    "accounted_balance_energy_j"
+  ],
+  "output_provenance": {
+    "history_csv": "/Users/akshatkumar/Desktop/IITB/DDP/DDP/Agentic_Material_Design/runs/local_v1/impact_s6_verified/impact_0001.thy.csv",
+    "source_units": "N, mm, s, tonne; energy=Nmm",
+    "columns": {
+      "time_s": {
+        "source_column": "time",
+        "conversion_factor": 1
+      },
+      "contact_force_n": {
+        "source_column": "Platens                                                                                              2 Guided top nodal plane                                                                                FNZ",
+        "conversion_factor": 1
+      },
+      "bottom_reaction_force_n": {
+        "source_column": "Platens                                                                                              1 Fixed bottom nodal plane Z=0                                                                          FNZ",
+        "conversion_factor": -1
+      },
+      "platen_displacement_mm": {
+        "source_column": "Top platen node                                                                                      5269 top_platen                                                                                            DZ",
+        "conversion_factor": -1,
+        "subtract_initial_gap_mm": 0.5
+      },
+      "platen_velocity_mm_s": {
+        "source_column": "Top platen node                                                                                      5269 top_platen                                                                                            VZ",
+        "conversion_factor": -1
+      },
+      "platen_acceleration_mm_s2": {
+        "source_column": "Top platen node                                                                                      5269 top_platen                                                                                            AZ",
+        "conversion_factor": -1
+      },
+      "internal_energy_j": {
+        "source_column": "INTERNAL ENERGY",
+        "conversion_factor": 0.001
+      },
+      "kinetic_energy_j": {
+        "source_column": "KINETIC ENERGY",
+        "conversion_factor": 0.001
+      },
+      "rotation_energy_j": {
+        "source_column": "ROTATION ENERGY",
+        "conversion_factor": 0.001
+      },
+      "external_work_j": {
+        "source_column": "EXTERNAL WORK",
+        "conversion_factor": 0.001
+      },
+      "spring_energy_j": {
+        "source_column": "SPRING ENERGY",
+        "conversion_factor": 0.001
+      },
+      "contact_energy_j": {
+        "source_column": "CONTACT ENERGY",
+        "conversion_factor": 0.001
+      },
+      "artificial_energy_j": {
+        "source_column": "HOURGLASS ENERGY",
+        "conversion_factor": 0.001
+      },
+      "plastic_energy_j": {
+        "source_column": "PLASTIC WORK",
+        "conversion_factor": 0.001
+      },
+      "elastic_contact_energy_j": {
+        "source_column": "ELASTIC CONTACT ENERGY",
+        "conversion_factor": 0.001
+      },
+      "global_friction_contact_energy_j": {
+        "source_column": "FRICTIONAL CONTACT ENERGY",
+        "conversion_factor": 0.001
+      },
+      "global_contact_damping_energy_j": {
+        "source_column": "DAMPING CONTACT ENERGY",
+        "conversion_factor": 0.001
+      },
+      "global_mass_kg": {
+        "source_column": "MASS",
+        "conversion_factor": 1000
+      },
+      "added_mass_kg": {
+        "source_column": "ADDED MASS",
+        "conversion_factor": 1000
+      },
+      "part_mass_kg": {
+        "source_column": "Gyroid PLA                                                                                            MASS",
+        "conversion_factor": 1000
+      },
+      "part_artificial_energy_j": {
+        "source_column": "Gyroid PLA                                                                                            HE",
+        "conversion_factor": 0.001
+      },
+      "part_internal_energy_j": {
+        "source_column": "Gyroid PLA                                                                                            IE",
+        "conversion_factor": 0.001
+      },
+      "part_kinetic_energy_j": {
+        "source_column": "Gyroid PLA                                                                                            KE",
+        "conversion_factor": 0.001
+      },
+      "part_plastic_energy_j": {
+        "source_column": "Gyroid PLA                                                                                            PW",
+        "conversion_factor": 0.001
+      },
+      "friction_energy_j": {
+        "source_column": "Self contact                                                                                         1 Gyroid self-contact with rounded thickness gaps                                                       CE_FRIC",
+        "conversion_factor": 0.001
+      },
+      "self_contact_elastic_energy_j": {
+        "source_column": "Self contact                                                                                         1 Gyroid self-contact with rounded thickness gaps                                                       CE_ELAST",
+        "conversion_factor": 0.001
+      },
+      "self_contact_damping_energy_j": {
+        "source_column": "Self contact                                                                                         1 Gyroid self-contact with rounded thickness gaps                                                       CE_DAMP",
+        "conversion_factor": 0.001
+      },
+      "accounted_balance_energy_j": {
+        "derived_sum_of_source_histories": [
+          "internal_energy_j",
+          "kinetic_energy_j",
+          "rotation_energy_j",
+          "contact_energy_j",
+          "artificial_energy_j",
+          "spring_energy_j"
+        ],
+        "external_work_is_separate": true
+      },
+      "elastic_energy_j": {
+        "derived": "global internal energy minus global plastic work",
+        "assumption": "Sole elastoplastic specimen material; no damage, thermal or other constitutive dissipation; derived recoverable estimate"
+      },
+      "impactor_kinetic_energy_j": {
+        "derived": "0.5 \u00d7 impactor_mass_kg \u00d7 (actual platen velocity mm/s / 1000)^2"
+      }
+    },
+    "animation": "Deformed native VTK POINTS reordered by specimen NODE_ID; actual frames only",
+    "animation_frame_count": 61,
+    "animation_time_range_s": [
+      0.0,
+      0.00600001
+    ],
+    "animation_displacement_crosscheck_max_mm": 5.661260011313729e-05,
+    "fixture_animation": "Actual zero-element-ID rigid-wall drawing quads; finite drawing extents represent the solver's infinite nodal-contact planes; no invented solid impactor geometry",
+    "stress_source_fields": [
+      "2DELEM_Von_Mises"
+    ],
+    "stress_scope": "Only scalar Von_Mises export available; upper/lower stress not exported; this does not assess bending failure",
+    "stress_projection": "Maximum of available exported shell von Mises scalars, projected using original triangle area; not a direct nodal stress output. Through-thickness locations are recognized only when explicitly labelled upper/lower by the export."
+  },
+  "energy_component_provenance": {
+    "elastic_energy_j": "Derived IE \u2212 PW recoverable estimate; not a direct solver elastic-energy output",
+    "plastic_energy_j": "Direct global plastic work, not damage/fracture energy",
+    "friction_energy_j": "Direct self-contact CE_FRIC only; platen friction excluded",
+    "artificial_energy_j": "Direct global hourglass output; part hourglass retained separately in part_artificial_energy_j"
+  },
+  "solver_specimen_mass_kg": 0.0465,
+  "global_part_hourglass_discrepancy_j": 3.8786290000000004e-05,
+  "hourglass_accounting_note": "Global and part hourglass outputs are preserved separately. The source global stored-energy accounting uses global HE; disagreement must be inspected, not concealed.",
+  "recorded_history_end_s": 0.005999007,
+  "recorded_duration_fraction": 0.9998345,
+  "recorded_final_time_s": 0.005999007
+}

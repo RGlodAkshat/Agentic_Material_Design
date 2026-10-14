@@ -37,6 +37,7 @@ class ProcessCompletionTests(unittest.TestCase):
                 metadata = {"test_type": "impact", "duration_s": .002, "initial_energy_j": 1}
                 for name, data in (("mesh", mesh), ("metadata", metadata), ("case", {"history_intervals": 6000})):
                     (path / f"{name}.json").write_text(json.dumps(data))
+                (path / "status.json").write_text(json.dumps({"status": "completed", "numerical_status": "old_status"}))
                 history = {key: np.asarray(values) for key, values in {
                     "time_s": [0, final_time], "contact_force_n": [0, 0],
                     "platen_displacement_mm": [-.5, -1], "kinetic_energy_j": [1, .9],
@@ -52,6 +53,10 @@ class ProcessCompletionTests(unittest.TestCase):
                 recorded = json.loads((path / "metadata.json").read_text())
                 self.assertEqual(recorded["solver_completed"], expected)
                 self.assertEqual(recorded["recorded_final_time_s"], final_time)
+                summary = json.loads((path / "summary.json").read_text())
+                state = json.loads((path / "status.json").read_text())
+                self.assertEqual(state["numerical_status"], summary["numerical_status"])
+                self.assertEqual(state["artifacts"]["history"], "history.csv")
 
 
 if __name__ == "__main__":

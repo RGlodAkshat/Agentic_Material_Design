@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from local_sim.geometry import PHASE_RADIANS, audit_mesh, generate_gyroid
+from local_sim.geometry import PHASE_RADIANS, TOPOLOGY_PHASES, audit_mesh, generate_gyroid, generate_tpms
 
 
 class GyroidGeometryTests(unittest.TestCase):
@@ -106,6 +106,101 @@ class GyroidGeometryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "quality"):
             audit_mesh(np.array([[0, 0, 0], [1, 0, 0], [0.5, 0, 0]]),
                        np.array([[0, 1, 2]]), 1, 0.1)
+
+
+class ParameterizedTPMSGeometryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.meshes = {(family, resolution): generate_tpms(family, samples_per_cell=resolution)
+                      for family in ("gyroid", "diamond", "primitive") for resolution in (6, 8)}
+
+    @staticmethod
+    def independent_field(coordinates, family):
+        x, y, z = coordinates.T
+        if family == "gyroid":
+            return np.sin(x) * np.cos(y) + np.sin(y) * np.cos(z) + np.sin(z) * np.cos(x)
+        if family == "diamond":
+            # A trigonometric identity independent of the generator's four-term expression.
+            return np.sin(x) * np.cos(y - z) + np.cos(x) * np.sin(y + z)
+        return np.cos(x) + np.cos(y) + np.cos(z)
+
+    def test_each_family_twice_with_independent_surface_connectivity_checks(self):
+        for (family, resolution), mesh in self.meshes.items():
+            with self.subTest(family=family, resolution=resolution):
+                v, triangles = np.asarray(mesh["vertices_mm"]), np.asarray(mesh["triangles"]) - 1
+                coordinates = v * (6 * np.pi / 50) + mesh["phase_radians"]
+                self.assertLess(np.max(np.abs(self.independent_field(coordinates, family))), 1e-10)
+                adjacency = [set() for _ in v]
+                edge_counts = {}
+                for face in triangles:
+                    for a, b in zip(face, np.roll(face, -1)):
+                        adjacency[a].add(int(b))
+                        adjacency[b].add(int(a))
+                        edge = tuple(sorted((int(a), int(b))))
+                        edge_counts[edge] = edge_counts.get(edge, 0) + 1
+                seen, pending = set(), [0]
+                while pending:
+                    node = pending.pop()
+                    if node not in seen:
+                        seen.add(node)
+                        pending.extend(adjacency[node] - seen)
+                self.assertEqual(len(seen), len(v))
+                self.assertTrue(all(count in (1, 2) for count in edge_counts.values()))
+                points = v[triangles]
+                cross = np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
+                centre = points.mean(axis=1)
+                shifted = centre + cross / np.linalg.norm(cross, axis=1)[:, None] * 1e-5
+                phase = mesh["phase_radians"]
+                self.assertTrue(np.all(self.independent_field(shifted * (6 * np.pi / 50) + phase, family)
+                                       > self.independent_field(centre * (6 * np.pi / 50) + phase, family)))
+
+    def test_rectangular_cell_counts_and_physical_scaling(self):
+        for family in TOPOLOGY_PHASES:
+            with self.subTest(family=family):
+                mesh = generate_tpms(family, dimensions_mm=[20, 30, 40], cells_per_axis=[1, 2, 3],
+                                     samples_per_cell=6)
+                self.assertNotIn("size_mm", mesh)
+                self.assertEqual(mesh["cells_vector"], [1, 2, 3])
+                np.testing.assert_allclose(mesh["spacing_mm"], [20 / 6, 30 / 12, 40 / 18])
+                self.assertEqual(mesh["quality"]["bounds_mm"], [[0, 0, 0], [20, 30, 40]])
+                v = np.asarray(mesh["vertices_mm"])
+                field = self.independent_field(v * (2 * np.pi * np.array([1, 2, 3]) / [20, 30, 40])
+                                               + mesh["phase_radians"], family)
+                self.assertLess(np.max(np.abs(field)), 1e-10)
+                self.assertAlmostEqual(mesh["surface_area_mm2"] * mesh["shell_wall_thickness_mm"]
+                                       / (20 * 30 * 40), 0.3)
+                doubled = generate_tpms(family, dimensions_mm=[40, 60, 80], cells_per_axis=[1, 2, 3],
+                                        samples_per_cell=6)
+                self.assertAlmostEqual(doubled["surface_area_mm2"], mesh["surface_area_mm2"] * 4)
+                self.assertAlmostEqual(doubled["shell_wall_thickness_mm"], mesh["shell_wall_thickness_mm"] * 2)
+                for axis, letter in enumerate("xyz"):
+                    for side, coordinate in (("min", 0), ("max", mesh["dimensions_mm"][axis])):
+                        nodes = np.asarray(mesh["boundary_nodes"][letter + side]) - 1
+                        self.assertTrue(np.all(v[nodes, axis] == coordinate))
+
+    def test_legacy_mesh_arrays_and_json_contract_are_preserved(self):
+        legacy = generate_gyroid()
+        generic = self.meshes[("gyroid", 8)]
+        for key in ("vertices_mm", "triangles", "quality", "boundary_nodes", "phase_radians",
+                    "surface_area_mm2", "shell_wall_thickness_mm"):
+            self.assertEqual(generic[key], legacy[key])
+        self.assertEqual(legacy["cells_per_axis"], 3)
+        self.assertNotIn("dimensions_mm", legacy)
+        self.assertEqual(json.loads(json.dumps(generic)), generic)
+
+    def test_invalid_inputs_and_floating_fragments_are_rejected(self):
+        for kwargs in ({"topology": "unknown"}, {"dimensions_mm": [0, 20, 30]},
+                       {"dimensions_mm": [20, float("inf"), 30]},
+                       {"cells_per_axis": [1, 1.5, 2]}, {"cells_per_axis": [True, 2, 3]},
+                       {"samples_per_cell": 2}, {"phase_radians": [0, 1]},
+                       {"phase_radians": [0, 1, float("nan")]}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                generate_tpms(**kwargs)
+        with self.assertRaisesRegex(ValueError, "disconnected pieces; no pieces were removed"):
+            generate_tpms("gyroid", phase_radians=[0.27, 0.43, 0.61])
+        changed = generate_tpms("primitive", samples_per_cell=6, phase_radians=[0.37, 0.71, 1.23])
+        self.assertEqual(changed["phase_radians"], [0.37, 0.71, 1.23])
+        self.assertNotEqual(changed["vertices_mm"], self.meshes[("primitive", 6)]["vertices_mm"])
 
 
 if __name__ == "__main__":

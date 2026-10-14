@@ -1,0 +1,75 @@
+{
+  "name": "compression",
+  "test_type": "compression",
+  "duration_s": 0.04,
+  "history_interval_s": 6.666666666666667e-06,
+  "impactor_mass_kg": 1.0,
+  "initial_gap_mm": 0.0,
+  "initial_velocity_mm_s": 0.0,
+  "initial_energy_j": 0.0,
+  "mass_kg": 0.04650000000005697,
+  "shell_wall_thickness_mm": 1.5535520045,
+  "estimated_relative_density": 0.30000000000036753,
+  "specimen_height_mm": 50.0,
+  "specimen_area_mm2": 2500.0,
+  "gravity_enabled": false,
+  "material": {
+    "name": "PLA_ASSUMED_UNCALIBRATED",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "plastic_curve": [
+      [
+        0.0,
+        52.0
+      ],
+      [
+        0.02,
+        55.0
+      ],
+      [
+        1.0,
+        55.0
+      ]
+    ]
+  },
+  "geometry_quality": {
+    "node_count": 5268,
+    "triangle_count": 9936,
+    "connected_components": 1,
+    "loading_face_spanning_components": 1,
+    "boundary_edge_count": 1008,
+    "nonmanifold_edge_count": 0,
+    "minimum_edge_mm": 0.624984314663055,
+    "minimum_triangle_area_mm2": 0.20833266911342668,
+    "minimum_triangle_quality": 0.37974064240376076,
+    "median_triangle_quality": 0.885996545920149,
+    "surface_area_mm2": 24138.232831230554,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        50.0,
+        50.0,
+        50.0
+      ]
+    ],
+    "maximum_implicit_field_residual": 7.827072323607354e-15,
+    "passed": true
+  },
+  "fixture": "Rigid nodal planes: platen contact ignores shell thickness. TYPE25 rounded self-contact uses the full shell thickness and excludes nearby pairs on the same continuous sheet; edge-edge contact is not modeled.",
+  "numerical_damping": "DKT18 dn=0.0001; TYPE25 contact VisS=0.05. Reported numerical/contact damping energies are retained.",
+  "material_status": "ASSUMED_UNCALIBRATED_NOT_EXPERIMENTALLY_VALIDATED",
+  "case_sha256": "50239a7c3b3d47beb18f36e2ce15b35020fe51b5356ecfd5e63442f5b06d208f",
+  "starter_sha256": "5b3afe9a54b61e523078ce7848d86465627ca7fda138b3ee6f7e80cd1f149fb1",
+  "engine_sha256": "3b49e4a7955e4f747ec65ccc1a5f91aa928c14274f14d0a86014c752f05b1186",
+  "mesh_sha256": "61da6ad9d64c9ccba91f2b9db7a25afdf933be8d7533120a16711b1189f862ba",
+  "software_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0"
+  }
+}

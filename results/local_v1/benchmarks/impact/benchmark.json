@@ -1,0 +1,161 @@
+{
+  "benchmark": "free_impactor_on_linear_elastic_cube",
+  "passed": true,
+  "specification": {
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "density_kg_m3": 1240.0,
+    "cube_length_mm": 10.0,
+    "platen_mass_kg": 1.0,
+    "time_step_scale": 0.1,
+    "initial_velocity_mm_s": 100.0,
+    "initial_gap_mm": 0.005,
+    "duration_s": 0.0015
+  },
+  "metrics": {
+    "analytical_peak_force_n": 547.722557505166,
+    "measured_peak_force_n": 551.7192,
+    "analytical_maximum_compression_mm": 0.018257418583505537,
+    "measured_maximum_compression_mm": 0.018291349999999998,
+    "analytical_contact_duration_s": 0.0005735737209545475,
+    "analytical_duration_above_1_percent_peak_s": 0.0005699221763770457,
+    "measured_duration_above_1_percent_peak_s": 0.00057181273,
+    "analytical_contact_impulse_ns": 0.2,
+    "measured_contact_impulse_ns": 0.20046233645725242,
+    "measured_restitution_coefficient": 1.003381,
+    "analytical_initial_energy_j": 0.005000000000000001,
+    "measured_initial_global_kinetic_energy_j": 0.005,
+    "measured_peak_internal_energy_j": 0.005020545,
+    "measured_final_impactor_kinetic_energy_j": 0.005033867155805,
+    "maximum_energy_balance_relative_error": 0.0043112927999998385,
+    "maximum_external_work_fraction": 0.0035812579999999986,
+    "cube_to_impactor_mass_ratio": 0.00124
+  },
+  "checks": {
+    "peak_force": {
+      "measured": 551.7192,
+      "expected": 547.722557505166,
+      "relative_error": 0.007296837495680997,
+      "limit": 0.03,
+      "passed": true
+    },
+    "maximum_compression": {
+      "measured": 0.018291349999999998,
+      "expected": 0.018257418583505537,
+      "relative_error": 0.0018585002222120117,
+      "limit": 0.03,
+      "passed": true
+    },
+    "contact_duration": {
+      "measured": 0.00057181273,
+      "expected": 0.0005699221763770457,
+      "relative_error": 0.003317213650067874,
+      "limit": 0.03,
+      "passed": true
+    },
+    "impulse": {
+      "measured": 0.20046233645725242,
+      "expected": 0.2,
+      "relative_error": 0.0023116822862621067,
+      "limit": 0.03,
+      "passed": true
+    },
+    "restitution": {
+      "measured": 1.003381,
+      "expected": 1.0,
+      "relative_error": 0.0033810000000000784,
+      "limit": 0.03,
+      "passed": true
+    },
+    "initial_global_kinetic_energy": {
+      "measured": 0.005,
+      "expected": 0.005000000000000001,
+      "relative_error": 2.220446049250313e-16,
+      "limit": 0.03,
+      "passed": true
+    },
+    "peak_internal_energy": {
+      "measured": 0.005020545,
+      "expected": 0.005000000000000001,
+      "relative_error": 0.004108999999999918,
+      "limit": 0.03,
+      "passed": true
+    },
+    "energy_balance": {
+      "value": 0.0043112927999998385,
+      "limit": 0.01,
+      "passed": true
+    },
+    "external_work_negligible": {
+      "value": 0.0035812579999999986,
+      "limit": 0.01,
+      "passed": true
+    },
+    "requested_end_time": {
+      "value": 0.001498715,
+      "expected": 0.0015,
+      "passed": true
+    },
+    "separated_rebound": {
+      "passed": true
+    }
+  },
+  "scope": "Free massive rigid-wall motion, contact force/impulse, rebound, timing and energy accounting",
+  "limitations": "Lumped spring comparison neglects the cube's small distributed mass; no Gyroid shell or plasticity validation",
+  "experimental_validation": false,
+  "solver": {
+    "solver": "OpenCourant",
+    "release": "latest-20261011",
+    "installation": {
+      "release": "latest-20261011",
+      "architecture": "linuxa64",
+      "sha256": "ded9814e2460767353d591c89695ba1f76251291041943ab0ad73070a6c865f7",
+      "url": "https://github.com/OpenCourant/OpenCourant/releases/download/latest-20261011/OpenCourant_linuxa64.zip"
+    },
+    "target": "linuxa64",
+    "threads": 2,
+    "runs": [
+      {
+        "tool": "starter",
+        "executable": "starter_linuxa64_gf",
+        "executable_sha256": "f9e95cb9bf8a994bc2038e35bc1258f16fe8440fa114a5a5b5856acf19d04458",
+        "elapsed_s": 4.775536667002598,
+        "exit_code": 0
+      },
+      {
+        "tool": "engine",
+        "executable": "engine_linuxa64_gf",
+        "executable_sha256": "25de8c8eb62bcd09dc5f96b38e3dff015849b373050286b7c59fef1b6bc6ccaa",
+        "elapsed_s": 13.48825387499528,
+        "exit_code": 0
+      }
+    ],
+    "solver_completed": true,
+    "executed_input_sha256": {
+      "elastic_impact_0000.rad": "cd2b0af7776c7fba6685312571b6ec17b0b0aa87c31cc5301089be318f5d2bdc",
+      "elastic_impact_0001.rad": "bdfb8542be18bc16584f2812c530cef9ba1cc47ea324904be082bc9895ecbcbd"
+    },
+    "history_conversion": {
+      "status": "unmodified_native_converter",
+      "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+      "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+      "diagnosis": "No EOT signature; native CSV bytes and numeric values are unchanged",
+      "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+      "warning": null,
+      "corrected_impulse_columns": [],
+      "normalized_label_columns": [],
+      "raw_csv": null,
+      "raw_csv_sha256": "e42782381e552c806bf05815d426df880b2787ace90fe43c1972e67fe700edd2",
+      "normalized_csv_sha256": "e42782381e552c806bf05815d426df880b2787ace90fe43c1972e67fe700edd2",
+      "titles_file": "elastic_impact_0001.thy_TITLES",
+      "titles_sha256": "4a9c86c7142b2060611b543e376d604c97cc90bdedbc6149041bf470147b4618",
+      "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+    },
+    "starter_warning_ids": [
+      312
+    ],
+    "starter_warning_scope": "312 flags potentially incompatible nodal kinematic conditions. This fixture places all specimen nodes in two parallel rigid-plane groups; their separation stays positive in the prescribed test. The warning is retained, and all other warning IDs require review."
+  },
+  "raw_history": "elastic_impact_0001.thy.csv",
+  "animation_frame_count": 11
+}
