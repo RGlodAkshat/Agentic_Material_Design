@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from .results import loading_axis
+from .cancellation import check_cancelled
 
 
 def _csv_columns(path):
@@ -60,6 +61,7 @@ def read_native_vtk(path):
     but containing four indices with a duplicate last node. Unsupported tokens
     fail explicitly. Returned numeric fields retain their original names.
     """
+    check_cancelled()
     lines = Path(path).read_text(encoding="utf-8").splitlines()
     if len(lines) < 4 or lines[2].strip() != "ASCII" or lines[3].strip() != "DATASET UNSTRUCTURED_GRID":
         raise ValueError("Expected native legacy ASCII UNSTRUCTURED_GRID VTK")
@@ -83,6 +85,7 @@ def read_native_vtk(path):
         return values
 
     while cursor < len(tokens):
+        check_cancelled()
         keyword = take(1)[0]
         if keyword == "FIELD":
             _, number = take(2)
@@ -166,6 +169,7 @@ def _extract_frames(paths, mesh):
     fixture_raw_connectivity = None
     max_displacement_difference = 0.0
     for path in paths:
+        check_cancelled()
         raw = read_native_vtk(path)
         raw_node_ids = raw["point_data"].get("NODE_ID", raw["point_data"].get("NUM_ID"))
         nrows = _identity_rows(raw_node_ids, node_ids, "node")
@@ -255,6 +259,7 @@ def extract_outputs(csv_path, vtk_paths, mesh, metadata):
     Self-contact CE_FRIC excludes platen friction. Both global and part hourglass
     outputs are retained even if they disagree. No source value is clamped.
     """
+    check_cancelled()
     meta = dict(metadata)
     axis = loading_axis(meta)
     component = axis.upper()

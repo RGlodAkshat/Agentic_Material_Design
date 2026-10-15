@@ -56,6 +56,20 @@ or a long test campaign. The execution-policy override applies to this process.
 If you only want the UI, saved results and mesh preparation initially, append
 `-SkipSolver`; install the solver later using the manual command below.
 
+To include the historical plotting/PDF dependencies, use `-IncludeReports`.
+For the full development environment, including those packages, a notebook
+kernel, Playwright and its Chromium browser, use:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1 -IncludeDevTools
+```
+
+`requirements-local.txt` is the minimal website/solver environment;
+`requirements.txt` includes it plus plotting/reporting packages;
+`requirements-dev.txt` includes both plus development tools. None installs
+Abaqus or its proprietary Python modules. The core numerical versions stay
+pinned when installing the larger requirement sets.
+
 Equivalent manual setup:
 
 ```powershell
@@ -97,6 +111,80 @@ The direct command is:
 
 Stop the website with Ctrl+C. An active worker is allowed to finish. Starting
 the website again retains your jobs; it does not automatically rerun a solve.
+Use one server per checkout so only one worker manages its saved jobs.
+
+### Windows compute checks on this machine
+
+Operational checks on 14 October 2026 used the Core 7 240H (10 cores, 16 logical
+CPUs) and RTX 5060 Laptop GPU (8 GB). Both installed Edge and Chrome selected
+the NVIDIA Direct3D 11 WebGL renderer automatically, with GPU compositing enabled
+and no lost context. The browser GPU draws the 3D result; this repository's native
+solver executes on CPU threads and has no CUDA execution path.
+
+Fresh website-submitted quick impact and compression cases completed normally
+in about 10 and 74 seconds of engine time with one thread. Both produced 31
+frames, 2,000 history samples, working CSV downloads and preserved archive entries.
+During these small solves the engine used roughly one full CPU core and peaked
+near 80 MB resident memory. All 16 logical CPUs were available to the process;
+its affinity was not restricted.
+
+A separate short execution-timing check used the default 8,688-node / 16,416-shell
+mesh, keeping geometry and test controls fixed across thread counts:
+
+| CPU threads | Engine time | Native execution |
+| --- | --- | --- |
+| 1 | 27.87 s | Normal termination |
+| 2 | 17.99 s | Normal termination |
+| 4 | 15.14 s | Normal termination |
+| 8 | 21.99 s | Normal termination |
+| 16 | 27.01 s | Normal termination |
+
+Four threads remain the startup default for the research mesh. One is faster for
+the tiny quick examples. Higher CPU utilization alone does not imply faster
+completion on this hybrid CPU. These are single operational timing observations,
+not a universal optimum or an evaluation of simulation accuracy. Larger meshes
+can have a different best thread count. Do not change physics settings to tune
+CPU utilization.
+
+Raw operational and timing evidence is under `runs/windows_runtime/`; the
+`operations.json` and `thread_profile.json` files retain the observed resources
+and execution records. The website was also checked after a normal server
+restart, including both new saved runs, in Edge and Chrome at desktop/mobile
+sizes with no application console errors.
+
+### First hands-on check
+
+For these small cases, start the website with one CPU thread:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1 -Threads 1
+```
+
+On this Victus, the same quick impact engine run took about 111 seconds with
+four threads and 12 seconds with one, with identical recorded peak force.
+Thread synchronization dominates tiny meshes; benchmark thread counts again
+for larger research cases. Stop the existing server before changing its thread
+setting, and let its active job finish first.
+
+1. Open `http://localhost:8765`. Confirm the native solver is ready and the
+   included Gyroid baseline has real frames and force/energy plots.
+2. Under **Load a starting case**, select **Gyroid quick impact**. This is a
+   20 mm one-cell specimen with 236 nodes and 368 triangles, rather than the
+   larger research baseline.
+3. Click **Validate inputs**, then **Prepare mesh**. A static mesh should appear;
+   playback and solved response curves stay unavailable at this stage.
+4. Click **Solve prepared case**. Wait for completion, then exercise playback,
+   the stress field selector and **Download histories CSV**.
+5. Select **Gyroid quick compression**, validate, and click **Run simulation**
+   to exercise the combined prepare/solve path. Find both completed jobs in
+   **Run archive**. Their artifacts are in `runs/web/<id>/run/`.
+
+Explicit solves can take minutes even for milliseconds of simulated time.
+Compression includes a loading and hold period and can take longer than impact.
+These quick cases test the installation, not mesh/time-step convergence or
+calibration. `checks_incomplete` is expected when convergence is unavailable;
+inspect every failed numerical check separately. The original four reference
+cards show saved evidence; run the command below for fresh checks on this CPU.
 
 ## 5. Work on the code
 
@@ -110,7 +198,18 @@ For later sessions, start the website without reinstalling anything. To obtain
 new commits, stop the server and run `git pull --ff-only`. Run setup again only
 if the dependency list or solver installation changes.
 
-Future test commands, when you choose to use them:
+Run the dependency checks and test suite:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test_windows.ps1
+```
+
+Add `-WithSolver` to run four fresh analytical references plus both small TPMS
+cases. Results go to a unique `runs/verification/<timestamp>_<id>/` directory;
+existing evidence is preserved. The helper uses one thread for these small
+checks; use `-Threads 4` to select another setting.
+
+Equivalent individual test commands:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -120,6 +219,19 @@ Future test commands, when you choose to use them:
 The reference suite runs exactly four coupon cases. It is optional for getting
 the website started. Passing numerical checks does not calibrate the assumed
 material presets or validate every new TPMS configuration.
+
+To check an offline report in a real headless browser after installing the
+development tools:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_local_report.py results/local_v1/impact/report.html
+```
+
+For `notebooks/professor_demo.ipynb`, select this checkout's `.venv` as the VS Code
+notebook kernel. It reads the included historical CSVs and requires no solver.
+Do not run the historical collectors against an empty `runs/` directory: they
+can replace those curated CSVs with empty tables. See the
+[codebase guide](codebase_guide.md) for the two workflows and module boundaries.
 
 ## Common setup issues
 

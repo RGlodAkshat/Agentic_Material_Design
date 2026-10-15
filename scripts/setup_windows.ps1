@@ -1,6 +1,11 @@
-param([switch]$SkipSolver)
+param(
+    [switch]$SkipSolver,
+    [switch]$IncludeReports,
+    [switch]$IncludeDevTools
+)
 
 $ErrorActionPreference = 'Stop'
+$env:PYTHONUTF8 = '1'
 if ($env:OS -ne 'Windows_NT') { throw 'This setup helper targets Windows. See docs/local_website.md for Mac.' }
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
@@ -19,6 +24,12 @@ if (-not (Test-Path $PythonExe)) {
 Invoke-Checked -Executable $PythonExe -CommandArguments @('-c', "import sys,struct; assert sys.version_info[:2] == (3,13), 'Use Python 3.13'; assert struct.calcsize('P') == 8, 'Use 64-bit Python'")
 Invoke-Checked -Executable $PythonExe -CommandArguments @('-m', 'pip', 'install', '--upgrade', 'pip')
 Invoke-Checked -Executable $PythonExe -CommandArguments @('-m', 'pip', 'install', '-r', 'requirements-local.txt')
+if ($IncludeDevTools) {
+    Invoke-Checked -Executable $PythonExe -CommandArguments @('-m', 'pip', 'install', '-r', 'requirements-dev.txt')
+    Invoke-Checked -Executable $PythonExe -CommandArguments @('-m', 'playwright', 'install', 'chromium')
+} elseif ($IncludeReports) {
+    Invoke-Checked -Executable $PythonExe -CommandArguments @('-m', 'pip', 'install', '-r', 'requirements.txt')
+}
 if (-not $SkipSolver) {
     Invoke-Checked -Executable $PythonExe -CommandArguments @('-m', 'local_sim', 'setup')
 }

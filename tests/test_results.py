@@ -113,7 +113,7 @@ class ResultsTests(unittest.TestCase):
                   "fixture_triangles": [[0, 1, 2]], "fixture_part_ids": [2]}
         with tempfile.TemporaryDirectory() as directory:
             report = write_report(Path(directory) / "report.html", history, result, vertices, [[0, 1, 2]], frames, meta)
-            text = report.read_text()
+            text = report.read_text(encoding="utf-8")
             self.assertNotIn("<script>bad()", text)
             payload = re.search(r'<script type="application/json" id="payload">(.*?)</script>', text, re.S).group(1)
             encoded = json.loads(payload)
@@ -172,7 +172,7 @@ class ResultsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             Path(directory, "reference.html").write_text("curated reference")
             path = write_report(Path(directory, "report.html"), history, analyze_history(history, meta), metadata=meta)
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
         self.assertIn("Two captured runs only", text)
         self.assertIn("asymptotic mesh convergence", text)
         self.assertIn('<a href="reference.html">run_a</a>', text)
@@ -203,7 +203,7 @@ class ResultsTests(unittest.TestCase):
         meta = {"geometry": {"topology": "diamond", "dimensions_mm": [20, 30, 40], "loading_axis": "y"},
                 "material": {"name": "Example steel", "model": "linear_elastic", "calibration_status": "LAB_CALIBRATED"}}
         with tempfile.TemporaryDirectory() as directory:
-            text = write_report(Path(directory) / "report.html", history, analyze_history(history, meta), metadata=meta).read_text()
+            text = write_report(Path(directory) / "report.html", history, analyze_history(history, meta), metadata=meta).read_text(encoding="utf-8")
         self.assertIn("Diamond · Impact", text)
         self.assertIn("Loading axis Y", text)
         self.assertIn("Dimensions X × Y × Z: 20 × 30 × 40 mm", text)

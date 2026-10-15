@@ -8,7 +8,24 @@ runs the physics solver, extracts real deformation frames and force/energy
 histories, and presents an offline interactive report. Abaqus is not required
 for this workflow. The localhost research website exposes parameter controls,
 actual deformation/stress playback, force and energy curves, and numerical
-checks. Agentic optimisation is a later project stage.
+checks. Setup is a separate guided page: case and loading, geometry, material,
+test conditions, contact/integration, then Review & run. Back and Next retain
+your edits. Results have separate tabs; **View selected inputs** opens the saved
+definition and **Show terminal** opens logs on demand. **Cancel & reset** stops an
+active job before resetting the setup, while preserving its archived evidence.
+The **Agent** page adds Gemini chat, editable Markdown memory, recorded-run
+analysis, on-demand sourced research and bounded adaptive optimisation campaigns.
+
+Before starting, **Review & run** automatically checks exact sampled nodes and
+shell triangles, requested outputs, workload warnings and available CPU/RAM/disk
+resources. Expand the mesh guidance for starting settings. For the default
+50 mm, three-cell-per-axis Gyroid, 8 samples per cell gives 8,688 nodes and
+16,416 triangles; 10 gives 13,800 nodes and 26,352 triangles. Finer meshes can
+also require smaller stable time steps, so triangle ratios are not runtime
+ratios. Matching saved runs can supply measured engine timing or a clearly
+labelled projection of earlier partial progress. Results explain the recorded
+stable step, integration-step count and compute pace. See the
+[workload guide](docs/local_website.md#preflight-on-review) for estimate limits.
 
 > **Research status:** PLA is uncalibrated. Read each report's numerical quality
 > gates before interpreting its curves. Independent elastic benchmarks check
@@ -16,6 +33,31 @@ checks. Agentic optimisation is a later project stage.
 > The older Abaqus study used a coarse mesh and is retained as historical data.
 
 ## Windows quick start
+
+### Start this already-configured Windows machine with one command
+
+Paste this single command into PowerShell from any folder:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\AKSHAT\OneDrive\Desktop\DDP_Work\Agentic_Material_Design\scripts\start_windows.ps1"
+```
+
+Then open **http://localhost:8765**. This starts the website in your terminal,
+uses the existing `.venv` automatically and connects the installed native solver
+with four CPU threads. No separate frontend command or environment activation
+is needed. Simulations start when you select Run in the website. Keep this
+terminal open while working; Ctrl+C stops the server (an active worker is allowed
+to finish). The normal run archive is in `runs/web/`.
+
+The command reuses an already-running website. An idle older server without the
+Agent API is restarted automatically. After other backend updates, append
+`-Restart` to the same command; restart is refused while a simulation, Agent
+response, research request or campaign is active.
+
+From another checkout's repository root, use the portable equivalent:
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1`.
+
+### First-time installation
 
 Install **Git for Windows** and **64-bit Python 3.13**. Use ordinary PowerShell;
 the setup creates a project-local Python environment and downloads the pinned,
@@ -38,6 +80,14 @@ For later sessions, run only `scripts/start_windows.ps1`. The
 an existing clone, custom solver locations and common setup issues. Website
 development needs only the three packages in `requirements-local.txt`.
 
+For reporting, notebook support and optional browser checks, install the full
+development environment with `scripts/setup_windows.ps1 -IncludeDevTools`.
+The [codebase guide](docs/codebase_guide.md) maps the current application and
+the historical Abaqus scripts. Run `scripts/test_windows.ps1` for dependency
+and automated checks; add `-WithSolver` for new reference and small TPMS solves.
+The `gyroid_quick_impact` and `gyroid_quick_compression` website examples use a
+small one-cell specimen for setup testing, without claiming convergence.
+
 ## Local research website
 
 From the repository root, using the environment installed below:
@@ -55,14 +105,139 @@ included. It runs entirely locally with no frontend build or hosted services.
 Mesh preparation and saved results work without a running solver. Windows uses
 the native solver; the Mac reuses the existing solver VM when it is running.
 See [website setup and controls](docs/local_website.md) for both platforms.
-An [actual workspace preview](docs/images/website-preview.png) is included.
+
+## Research Agent: analysis, research and bounded optimisation
+
+Open **http://localhost:8765/agent** after starting the same website command.
+The Windows startup command automatically replaces an idle pre-Agent server.
+For later backend updates, append `-Restart` to load the updated Python code.
+No second frontend or agent process is required.
+
+Use **LLM model** and **Thinking effort** in the chat composer before
+sending a message or starting research. Choose Gemini 3.6 Flash (the configured
+default), Gemini 3.8 Flash, Gemini 3.1 Pro (preview), or Gemini 3.5 Flash-Lite.
+Effort options are **Auto**, **Low**, **Medium**, and **High**. Your browser
+remembers your selection, and each response records the settings actually used.
+Higher effort can take longer and consume more tokens. These controls apply to
+LLM reasoning; they do not change solver speed or campaign limits.
+
+- **One chat workspace:** select **Chat**, **Research** or **Run analysis** in
+  the composer. Research and follow-ups remain in the same conversation;
+  **View research sources** opens the retained evidence over your chat.
+  **Add files** uploads or reuses local documents; **Saved run** attaches
+  existing inputs/results. Remove any context chip before sending if needed.
+- **Your chats:** search the sidebar and use a chat's three-dot menu to rename
+  or delete it. Deletion offers **Undo** and preserves saved runs, source files
+  and project memory. An active response must stop before its chat is deleted.
+  **New chat** creates a local draft; no empty saved conversation is created
+  until you send. Draft text and the last selected chat survive browser reloads.
+- **Chat:** choose optional run/file context, ask for recorded metrics, input
+  comparisons, numerical checks, log diagnosis or a force/energy-history chart.
+  Conversations persist across reloads. **Stop response** stops further agent
+  work after its current provider request or tool returns.
+- **Files & memory** in the sidebar: import JSON, JSONL, CSV, TXT or Markdown files (up to
+  256 KiB each). Configuration rows are validated against the existing input
+  schema. Edit project preferences in `runs/web/_agent/memory.md`; older versions
+  are retained, and new conversations use this same memory.
+- **Campaigns:** create a draft from an import, pasted JSON or a chat request.
+  Inspect each candidate's resolved inputs, click **Check all workloads**, review
+  exact sampled nodes/triangles and limits, tick the approval checkbox, then
+  approve once. Candidates run sequentially through the existing Windows solver.
+  **Pause queue** lets the current case finish; **Cancel campaign** stops its
+  active worker and skips the rest. Runs and logs remain available.
+- **Tools → Run evidence:** overlay recorded force, energy, displacement or compression
+  stress–strain curves; inspect metric tables, all resolved input differences
+  and evidence-based diagnosis. Reads start no simulation and require no LLM.
+- **Research:** ask a public literature question through Gemini with Google
+  Search grounding. Reports retain actual provider source links, claim-support
+  metadata and search queries. Select **Research** mode when web access is
+  needed, or **Chat** for local evidence. Research changes no material law or
+  approved search automatically.
+- **Optimise a design:** select the objective for this study, a starting request,
+  finite allowed design values, constraints, numerical policy and budgets. Review
+  and approve once. Adaptive coordinate search uses measured results to choose
+  further candidates, keeping loading, dimensions and solver settings fixed.
+  Inspect eligible/excluded outcomes, best-so-far scores and objective trade-offs.
+
+For a small operational test, import
+[`examples/agent_batches/quick_impact_batch.json`](examples/agent_batches/quick_impact_batch.json),
+select one CPU thread when starting the website, and approve its two cases.
+The batch uses a 20 mm, one-cell specimen with 236 nodes and 368 triangles;
+it tests the software workflow and is not a converged research study. Each case
+has real histories, deformation frames and an offline report. Read numerical
+check status separately from execution status.
+
+Gemini chat uses the optional packages and existing Vertex ADC configuration
+below. File import, manual campaign creation and execution also work without
+Gemini. The model can draft a campaign; only the website approval control can
+start it. New designs often lack per-case convergence evidence: strict ranking
+may have no winner. The explicit exploratory policy allows incomplete checks
+for screening, while failed checks and violated constraints remain excluded.
+These rankings do not establish fracture resistance or experimental validity.
+See the [Agent workflow and architecture](docs/local_website.md#research-agent)
+for file formats, budgets, storage, recovery and a complete test sequence.
+
+## Optional Gemini connection through Vertex ADC
+
+Local Gemini settings are read from `.env`, which is excluded from Git. The
+configuration selects `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and
+`GEMINI_MODEL`. Optional `GENAI_GOOGLE_CLOUD_PROJECT` takes precedence for
+inference, allowing the infrastructure and model projects to differ. The
+resolved inference project is explicitly passed to the Vertex client.
+`GOOGLE_CLOUD_QUOTA_PROJECT` sets request quota attribution and otherwise
+defaults to the resolved inference project, without modifying the ADC file.
+Authentication uses Application Default Credentials (ADC);
+tokens and private keys do not belong in `.env`. See `.env.example` for the
+configuration format. Hosted Google Cloud processes can use their attached
+service identity; local Windows use requires ADC for the intended user.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
+.\.venv\Scripts\python.exe scripts/check_llm_access.py
+```
+
+To send an example question and print Gemini's complete answer in the terminal:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/test_gemini.py
+```
+
+The default question is "What is a neural network?" with a short explanation
+and example. To ask something else, use
+`scripts/test_gemini.py --prompt "Explain backpropagation simply."` with the
+same environment's Python. Both scripts reuse `.env`, the inference-project
+override and ADC. Each invocation makes one bounded model request.
+
+If ADC is missing, complete local Google sign-in:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\login_vertex_adc.ps1
+```
+
+The helper uses the repo-local Google Cloud CLI when available, or an installed
+`gcloud`, sets the ADC quota project and runs the access check. It requires
+interactive browser sign-in. The access check makes one short, bounded request
+to the exact configured model, with no fallback. It reports missing credentials,
+refresh errors and provider rejections separately. `--adc-only` skips inference;
+an ADC refresh alone does not establish model access. Live inference can incur
+Google Cloud usage charges. These optional scripts check the same connection used
+by Agent chat. They do not launch simulations or change cloud administration.
+
+If the provider returns `403` with `Lightning dunning decision is deny`, ask
+the project billing administrator or Google Cloud Support to investigate that
+exact denial. Project billing may still report enabled; local ADC refresh and
+successful IAM checks alone do not clear a provider eligibility restriction.
+Keep the configured model unchanged until a successful inference establishes
+access. After the restriction is resolved, rerun `scripts/check_llm_access.py`;
+another browser sign-in is unnecessary unless ADC itself has expired or failed.
 
 ## Simulation pipeline and verification
 
 The [parameter workflow](docs/local_simulation_v1.md#parameterized-pipeline)
 describes dimensions, cell counts, wall thickness/density, mesh spacing,
 material models, X/Y/Z loading, impact velocity/mass and controlled compression.
-Four editable examples are in [`params/local_simulation`](params/local_simulation).
+Six editable examples are in [`params/local_simulation`](params/local_simulation),
+including two small cases for setup testing.
 The [four reference solves](results/parameter_pipeline/reference_suite/suite.json)
 passed: two compression coupons, one impact and one shell-bending case.
 

@@ -1,5 +1,4 @@
-numpy
-scikit-image
+-r requirements-local.txt
 matplotlib
 pandas
 reportlab

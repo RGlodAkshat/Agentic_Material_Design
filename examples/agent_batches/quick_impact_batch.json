@@ -1,0 +1,48 @@
+{
+  "configurations": [
+    {
+      "schema_version": 2,
+      "name": "quick_impact_wall_050",
+      "test_type": "impact",
+      "specimen": {
+        "topology": "gyroid",
+        "dimensions_mm": [20, 20, 20],
+        "cells_per_axis": [1, 1, 1],
+        "samples_per_cell": 6,
+        "shell_wall_thickness_mm": 0.5
+      },
+      "material": {"id": "pla_assumed"},
+      "impact": {
+        "impactor_mass_kg": 0.1,
+        "drop_height_mm": 10,
+        "initial_gap_mm": 0.1,
+        "duration_s": 0.004
+      },
+      "time_step_scale": 0.3,
+      "history_intervals": 100,
+      "animation_intervals": 4
+    },
+    {
+      "schema_version": 2,
+      "name": "quick_impact_wall_055",
+      "test_type": "impact",
+      "specimen": {
+        "topology": "gyroid",
+        "dimensions_mm": [20, 20, 20],
+        "cells_per_axis": [1, 1, 1],
+        "samples_per_cell": 6,
+        "shell_wall_thickness_mm": 0.55
+      },
+      "material": {"id": "pla_assumed"},
+      "impact": {
+        "impactor_mass_kg": 0.1,
+        "drop_height_mm": 10,
+        "initial_gap_mm": 0.1,
+        "duration_s": 0.004
+      },
+      "time_step_scale": 0.3,
+      "history_intervals": 100,
+      "animation_intervals": 4
+    }
+  ]
+}

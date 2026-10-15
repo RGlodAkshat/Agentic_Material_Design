@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "name": "gyroid_quick_compression",
+  "test_type": "compression",
+  "specimen": {
+    "topology": "gyroid",
+    "dimensions_mm": [20, 20, 20],
+    "cells_per_axis": [1, 1, 1],
+    "samples_per_cell": 6,
+    "shell_wall_thickness_mm": 0.5
+  },
+  "material": {"id": "pla_assumed"},
+  "compression": {
+    "terminal_strain": 0.02,
+    "duration_s": 0.025,
+    "hold_duration_s": 0.005
+  },
+  "time_step_scale": 0.3,
+  "history_intervals": 2000,
+  "animation_intervals": 30
+}

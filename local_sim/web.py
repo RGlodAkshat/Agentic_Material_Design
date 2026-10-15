@@ -10,6 +10,7 @@ import base64
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import csv
+import errno
 from datetime import datetime, timezone
 import gzip
 from http import HTTPStatus
@@ -20,6 +21,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import socket
 import subprocess
 import threading
 import time
@@ -27,8 +29,11 @@ from urllib.parse import unquote, urlsplit
 import uuid
 
 from .config import get_capabilities, resolve_case
+from .monitoring import LOG_FILES, progress_snapshot
 from .pipeline import _save, _state, get_run_status, prepare_case, run_prepared
 from .solver import Solver
+from .preflight import PreflightService
+from .fileio import read_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,15 +45,18 @@ PROJECT = {
     "report_date": "July 31, 2026", "status": "Simulation-only preliminary report",
     "material_note": "Material parameters are assumed until calibrated against printed PLA controls.",
 }
-TERMINAL = {"prepared", "completed", "failed"}
+from .cancellation import CancellationToken, CancelledError, CancellationConflict, cancellation_scope, check_cancelled, commit_completion
+
+TERMINAL = {"prepared", "completed", "failed", "cancelled"}
 ARTIFACT_NAMES = {"request.json", "case.json", "mesh.json", "metadata.json", "execution.json", "status.json",
                   "history.csv", "summary.json", "animation.json.gz", "report.html", "verification.json",
                   "starter.log", "engine.log", "starter.stderr.log", "engine.stderr.log"}
+ARTIFACT_NAMES.update(LOG_FILES)
 ARTIFACT_NAMES |= {f"{kind}_{stage}.{extension}" for kind in ("impact", "compression") for stage in ("0000", "0001") for extension in ("rad", "out")}
 
 
 def _json(path, default=None):
-    return json.loads(path.read_text()) if path.is_file() else deepcopy(default)
+    return json.loads(read_text(path)) if path.is_file() else deepcopy(default)
 
 
 def replay_request(case, mesh=None):
@@ -85,15 +93,20 @@ def replay_request(case, mesh=None):
 
 
 class SimulationApp:
-    def __init__(self, root=ROOT, *, solver=None, solver_message=None):
+    def __init__(self, root=ROOT, *, solver=None, solver_message=None, jobs_root=None):
         self.root = Path(root).resolve()
         self.web = self.root / "web"
-        self.jobs = self.root / "runs" / "web"
+        self.jobs = Path(jobs_root).resolve() if jobs_root is not None else self.root / "runs" / "web"
+        self.preflight = PreflightService(self.root, self.jobs)
         self.solver = solver
         self.solver_message = solver_message
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="simulation")
         self.lock = threading.Lock()
         self.active_job_id = None
+        self.cancellations = {}
+        self.submissions = {}
+        self._agent = None
+        self._agent_init_lock = threading.Lock()
         self._solver_status_cache = (0, None)
         self.curated = {}
         for identifier, name, relative in (
@@ -111,6 +124,8 @@ class SimulationApp:
         # a stale "running" badge or imply that its incomplete output is usable.
         for manifest in self.jobs.glob("*/job.json"):
             job = _json(manifest)
+            if job.get("submission_key"):
+                self.submissions[job["submission_key"]] = job["id"]
             run = manifest.parent / "run"
             state = _json(run / "status.json", job)
             if state.get("status") not in TERMINAL:
@@ -121,7 +136,20 @@ class SimulationApp:
                     _state(run, "failed", error=error, experimental_validation=False)
 
     def close(self):
+        if self._agent is not None:
+            self._agent.close()
         self.executor.shutdown(wait=True)
+
+    @property
+    def agent(self):
+        with self._agent_init_lock:
+            if self._agent is None:
+                from .agent import AgentService
+                self._agent = AgentService(self, self.jobs / "_agent")
+            return self._agent
+
+    def find_submission(self, key):
+        return self.submissions.get(key)
 
     def solver_status(self):
         now, cached = self._solver_status_cache
@@ -162,7 +190,12 @@ class SimulationApp:
             summary = _json(directory / "summary.json")
             return {"status": "completed", "numerical_status": summary["numerical_status"], "experimental_validation": False}
         job = _json(directory.parent / "job.json")
-        return _json(directory / "status.json", {"status": job["status"], "error": job.get("error")})
+        state = _json(directory / "status.json", {"status": job["status"], "error": job.get("error")})
+        token = self.cancellations.get(identifier)
+        state["worker_stopped"] = self.active_job_id != identifier
+        if token is not None and token.event.is_set() and self.active_job_id == identifier:
+            state.update(status="cancelling", cancellation_reason=token.reason, worker_stopped=False)
+        return state
 
     def run_detail(self, identifier):
         directory = self.directory(identifier)
@@ -209,22 +242,43 @@ class SimulationApp:
         return {"project": PROJECT, "capabilities": get_capabilities(), "solver": self.solver_status(),
                 "examples": examples, "runs": self.list_runs()}
 
-    def submit(self, request, action):
+    def submit(self, request, action, *, submission_key=None):
         if action not in ("prepare", "run"):
             raise ValueError("action: choose prepare or run")
         resolved = resolve_case(request)
         if action == "run" and not self.solver_status()["available"]:
             raise RuntimeError(self.solver_status()["message"])
         with self.lock:
+            if submission_key:
+                if not re.fullmatch(r"campaign:[a-f0-9]{12}:\d{1,2}", submission_key):
+                    raise ValueError("Invalid campaign submission key")
+                existing = self.find_submission(submission_key)
+                if existing:
+                    old = _json(self.directory(existing).parent / "job.json")
+                    if old["action"] != action or old["request"] != request:
+                        raise RuntimeError("This submission key already refers to different inputs")
+                    return {"id": existing, "state": self.state(existing), "reused": True}
             if self.active_job_id:
                 raise RuntimeError("Another job is in progress. Wait for it to finish before starting a new one.")
             identifier = uuid.uuid4().hex[:12]
             directory = self.jobs / identifier
             directory.mkdir(parents=True)
             _save(directory / "job.json", {"id": identifier, "name": resolved["name"], "action": action,
-                  "created_at": datetime.now(timezone.utc).isoformat(), "request": deepcopy(request), "status": "queued"})
+                  "created_at": datetime.now(timezone.utc).isoformat(), "request": deepcopy(request), "status": "queued",
+                  **({"submission_key": submission_key} if submission_key else {})})
+            if submission_key:
+                self.submissions[submission_key] = identifier
             self.active_job_id = identifier
-            self.executor.submit(self._work, identifier, action)
+            self.cancellations[identifier] = CancellationToken()
+            try:
+                self.executor.submit(self._work, identifier, action)
+            except Exception as error:
+                self.active_job_id = None
+                self.cancellations.pop(identifier, None)
+                job = _json(directory / "job.json")
+                job.update(status="failed", error={"type": type(error).__name__, "message": str(error)})
+                _save(directory / "job.json", job)
+                raise
         return {"id": identifier, "state": {"status": "queued"}}
 
     def solve_prepared(self, identifier):
@@ -237,28 +291,85 @@ class SimulationApp:
         with self.lock:
             if self.active_job_id:
                 raise RuntimeError("Another job is in progress. Wait for it to finish.")
+            # Cancellation can mark an inactive prepared run while the caller
+            # checks solver availability. Recheck under the same admission lock.
+            if self.state(identifier)["status"] != "prepared":
+                raise ValueError("Only a prepared job can be solved")
             self.active_job_id = identifier
-            self.executor.submit(self._work, identifier, "solve")
+            self.cancellations[identifier] = CancellationToken()
+            try:
+                self.executor.submit(self._work, identifier, "solve")
+            except Exception:
+                self.active_job_id = None
+                self.cancellations.pop(identifier, None)
+                raise
         return {"id": identifier, "state": {"status": "queued"}}
+
+    def cancel(self, identifier):
+        """Request cancellation; a running worker owns final cleanup and status."""
+        directory = self.directory(identifier)
+        if identifier in self.curated:
+            raise PermissionError("Curated reference runs are read-only and cannot be cancelled")
+        with self.lock:
+            state = self.state(identifier)
+            if state["status"] == "cancelled":
+                return {"id": identifier, "state": state, "active_job_id": self.active_job_id,
+                        "message": "This run is already cancelled; its saved evidence is retained."}
+            if state["status"] in ("completed", "failed"):
+                raise CancellationConflict(f"This run is already {state['status']}. Its recorded result is retained; reset the form to begin a new case.")
+            token = self.cancellations.get(identifier)
+            if self.active_job_id == identifier and token is not None:
+                if self.solver and self.solver.lima_instance and state["status"] in ("solving", "extracting"):
+                    raise CancellationConflict("Cancellation of a remote Lima solver process is not supported; allow that remote job to finish. Native Windows cancellation is available.")
+                if not token.request():
+                    raise CancellationConflict("This operation has already finished. Refresh its final state before resetting the form.")
+                return {"id": identifier, "state": self.state(identifier), "active_job_id": identifier,
+                        "message": "Cancellation requested. Waiting for the worker and its native process tree to stop; inputs and logs will be retained."}
+            if state["status"] != "prepared":
+                raise CancellationConflict("This run has no active worker to cancel. Refresh its saved state.")
+            _state(directory, "cancelled", cancellation_reason="Prepared case cancelled by the user. Mesh, inputs and logs are retained.",
+                   numerical_status="not_solved", experimental_validation=False)
+            manifest = directory.parent / "job.json"
+            job = _json(manifest)
+            job["status"] = "cancelled"
+            _save(manifest, job)
+            return {"id": identifier, "state": self.state(identifier), "active_job_id": self.active_job_id,
+                    "message": "Prepared case cancelled. Its saved inputs and mesh remain in the archive."}
 
     def _work(self, identifier, action):
         directory = self.directory(identifier)
         manifest = directory.parent / "job.json"
         job = _json(manifest)
+        token = self.cancellations[identifier]
         try:
-            if action != "solve":
-                prepare_case(job["request"], directory)
-            if action != "prepare":
-                run_prepared(directory, self.solver)
-        except Exception as error:
-            job.update(status="failed", error={"type": type(error).__name__, "message": str(error)})
-            _save(manifest, job)
-            if not (directory / "status.json").exists():
-                directory.mkdir(exist_ok=True)
-                _state(directory, "failed", error=job["error"], experimental_validation=False)
+            with cancellation_scope(token):
+                try:
+                    check_cancelled()
+                    if action != "solve":
+                        prepare_case(job["request"], directory)
+                    check_cancelled()
+                    if action != "prepare":
+                        run_prepared(directory, self.solver)
+                    else:
+                        commit_completion(lambda: None)
+                except Exception as error:
+                    directory.mkdir(exist_ok=True)
+                    if isinstance(error, CancelledError) or token.event.is_set():
+                        _state(directory, "cancelled", cancellation_reason=token.reason, numerical_status="not_solved", experimental_validation=False)
+                    elif not (directory / "status.json").exists() or _json(directory / "status.json").get("status") != "failed":
+                        _state(directory, "failed", error={"type": type(error).__name__, "message": str(error)}, experimental_validation=False)
         finally:
             with self.lock:
-                self.active_job_id = None
+                state = _json(directory / "status.json", {"status": "failed"})
+                job.update(status=state["status"])
+                if state.get("error"):
+                    job["error"] = state["error"]
+                try:
+                    _save(manifest, job)
+                finally:
+                    self.cancellations.pop(identifier, None)
+                    if self.active_job_id == identifier:
+                        self.active_job_id = None
 
     def animation(self, identifier):
         directory = self.directory(identifier)
@@ -269,7 +380,7 @@ class SimulationApp:
             raise FileNotFoundError("Actual solver animation is unavailable for this run")
         # The original curated report already contains actual, validated solver
         # frames. Read its payload without inventing frames or rerunning physics.
-        document = report.read_text()
+        document = report.read_text(encoding="utf-8")
         match = re.search(r'<script type="application/json" id="payload">(.*?)</script>', document, re.DOTALL)
         if not match:
             raise FileNotFoundError("Actual solver animation payload is unavailable")
@@ -346,8 +457,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._trusted()
             path = unquote(urlsplit(self.path).path)
-            if path in ("/", "/index.html"):
+            if path in ("/", "/index.html", "/setup", "/results"):
                 return self._file(self.app.web / "index.html")
+            if path == "/agent":
+                return self._file(self.app.web / "agent.html")
+            if path in ("/guide", "/guide/inputs", "/guide/mathematics", "/guide/implementation"):
+                return self._file(self.app.web / "guide.html")
             if path.startswith("/assets/"):
                 target = (self.app.web / path[8:]).resolve()
                 if not target.is_relative_to(self.app.web.resolve()):
@@ -359,6 +474,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send({"runs": self.app.list_runs(), "solver": self.app.solver_status()})
             if path == "/api/references":
                 return self._send(_json(self.app.root / "results/parameter_pipeline/reference_suite/suite.json", {"cases": [], "passed": None}))
+            if path.startswith("/api/agent/"):
+                return self._send(self.app.agent.get(path[len("/api/agent/"):]))
             match = re.fullmatch(r"/api/runs/([^/]+)(?:/(.*))?", path)
             if not match:
                 raise FileNotFoundError("Unknown route")
@@ -366,6 +483,9 @@ class Handler(BaseHTTPRequestHandler):
             directory = self.app.directory(identifier)
             if item is None:
                 return self._send(self.app.run_detail(identifier))
+            if item == "progress":
+                detail = self.app.run_detail(identifier)
+                return self._send(progress_snapshot(directory, detail["state"], identifier=identifier, request=detail.get("request")))
             if item == "mesh":
                 return self._file(directory / "mesh.json")
             if item == "animation":
@@ -397,6 +517,9 @@ class Handler(BaseHTTPRequestHandler):
             self._trusted()
             body = self._body()
             path = urlsplit(self.path).path
+            if path.startswith("/api/agent/"):
+                result = self.app.agent.post(path[len("/api/agent/"):], body)
+                return self._send(result, status=HTTPStatus.ACCEPTED if path in ("/api/agent/chat", "/api/agent/research") else HTTPStatus.OK)
             if path == "/api/validate":
                 resolved = resolve_case(body["request"])
                 warnings = []
@@ -405,18 +528,35 @@ class Handler(BaseHTTPRequestHandler):
                 if not resolved["contact"]["self_contact"]:
                     warnings.append("Self-contact is disabled; folded sheets can interpenetrate.")
                 return self._send({"resolved": resolved, "warnings": warnings})
+            if path == "/api/preflight":
+                return self._send(self.app.preflight.evaluate(body["request"], solver=self.app.solver_status()))
             if path == "/api/jobs":
                 return self._send(self.app.submit(body["request"], body.get("action", "prepare")), status=HTTPStatus.ACCEPTED)
             match = re.fullmatch(r"/api/runs/([^/]+)/solve", path)
             if match:
                 return self._send(self.app.solve_prepared(match[1]), status=HTTPStatus.ACCEPTED)
+            match = re.fullmatch(r"/api/runs/([^/]+)/cancel", path)
+            if match:
+                result = self.app.cancel(match[1])
+                return self._send(result, status=HTTPStatus.ACCEPTED if result["state"]["status"] == "cancelling" else HTTPStatus.OK)
             raise FileNotFoundError("Unknown route")
         except Exception as error:
             self._error(error)
 
 
+class LocalHTTPServer(ThreadingHTTPServer):
+    # Windows SO_REUSEADDR can let two processes serve the same address. A
+    # refreshed browser can then reach the older process and its missing routes.
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def create_server(app, port=8765):
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    server = LocalHTTPServer(("127.0.0.1", port), Handler)
     server.app = app
     return server
 
@@ -426,11 +566,28 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--solver-root", default=os.environ.get("OPENCOURANT_PATH"))
     parser.add_argument("--threads", type=int, default=4 if os.name == "nt" else 2)
+    parser.add_argument("--jobs-root", help="Separate saved-job directory for an independent workspace instance")
     parser.add_argument("--lima-instance", default=os.environ.get("TPMS_LIMA_INSTANCE"))
     parser.add_argument("--limactl", default=os.environ.get("TPMS_LIMACTL", "limactl"))
     args = parser.parse_args(argv)
     if not 0 < args.port < 65536:
         parser.error("port must be between 1 and 65535")
+    # Reserve the port before startup recovers saved jobs. A duplicate launch
+    # must never mark the first server's still-running jobs as interrupted.
+    try:
+        server = create_server(None, args.port)
+    except OSError as error:
+        if error.errno in (errno.EADDRINUSE, errno.EACCES) or getattr(error, "winerror", None) in (10048, 10013):
+            parser.exit(2, f"Port {args.port} is already in use. Stop the existing website before restarting it, "
+                          "or use scripts/start_windows.ps1 -Restart on Windows.\n")
+        raise
+    try:
+        _serve(args, server)
+    finally:
+        server.server_close()
+
+
+def _serve(args, server):
     solver = None
     message = None
     candidate = Path(args.solver_root) if args.solver_root else ROOT / ".tools/OpenCourant"
@@ -444,8 +601,8 @@ def main(argv=None):
             solver = Solver(candidate, threads=args.threads, lima_instance=args.lima_instance, limactl=args.limactl)
         except (RuntimeError, ValueError) as error:
             message = str(error)
-    app = SimulationApp(solver=solver, solver_message=message)
-    server = create_server(app, args.port)
+    app = SimulationApp(solver=solver, solver_message=message, jobs_root=args.jobs_root)
+    server.app = app
     print(f"TPMS Research Workspace: http://localhost:{args.port}", flush=True)
     print("Local files only. Press Ctrl+C to stop (an active worker is allowed to finish).", flush=True)
     try:
@@ -453,7 +610,6 @@ def main(argv=None):
     except KeyboardInterrupt:
         pass
     finally:
-        server.server_close()
         app.close()
 
 

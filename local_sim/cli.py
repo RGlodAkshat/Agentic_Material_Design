@@ -18,6 +18,7 @@ from .geometry import generate_gyroid
 from .report import write_report
 from .results import analyze_history
 from .solver import Solver
+from .cancellation import check_cancelled
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -89,6 +90,7 @@ def solver_from_args(args):
 
 
 def process(directory, csv_path=None, vtk_paths=None, execution=None):
+    check_cancelled()
     directory = Path(directory).resolve()
     mesh = json.loads((directory / "mesh.json").read_text())
     metadata = json.loads((directory / "metadata.json").read_text())
@@ -113,8 +115,11 @@ def process(directory, csv_path=None, vtk_paths=None, execution=None):
         csv_path = paths[0]
     vtk_paths = vtk_paths if vtk_paths is not None else sorted(directory.glob("frame_*.vtk"))
     from .conversion import normalize_native_history
+    check_cancelled()
     metadata["history_conversion"] = normalize_native_history(csv_path)
+    check_cancelled()
     history, frames, metadata = extract_outputs(csv_path, vtk_paths, mesh, metadata)
+    check_cancelled()
     # The history is periodic: its last record can precede the engine end by
     # one output interval. A normally terminated engine must reach that interval.
     case = json.loads((directory / "case.json").read_text())
@@ -123,20 +128,24 @@ def process(directory, csv_path=None, vtk_paths=None, execution=None):
     metadata["recorded_final_time_s"] = float(history["time_s"][-1])
     metadata["solver_completed"] = bool(metadata.get("solver_completed") and abs(history["time_s"][-1] - metadata["duration_s"]) <= tolerance)
     analysis = analyze_history(history, metadata)
+    check_cancelled()
     _save_json(directory / "metadata.json", metadata)
     _save_json(directory / "summary.json", analysis)
     with (directory / "history.csv").open("w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(history)
         writer.writerows(zip(*history.values()))
+    check_cancelled()
     if frames:
         payload = {"contract_version": 1, "mesh_file": "mesh.json", "mesh_index_base": 1,
                    "frame_fixture_index_base": 0, "frames": frames}
         (directory / "animation.json.gz").write_bytes(gzip.compress(json.dumps(payload, allow_nan=False).encode(), mtime=0))
+    check_cancelled()
     write_report(directory / "report.html", history, analysis,
                  mesh_vertices_mm=mesh["vertices_mm"],
                  mesh_triangles=[[n - 1 for n in face] for face in mesh["triangles"]],
                  frames=frames, metadata=metadata)
+    check_cancelled()
     state_path = directory / "status.json"
     if state_path.exists():
         state = json.loads(state_path.read_text())

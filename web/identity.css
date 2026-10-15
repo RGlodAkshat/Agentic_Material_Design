@@ -1,0 +1,179 @@
+/* IITB academic identity. The official wordmark is used unchanged, without filters.
+   Source: https://www.iitb.ac.in/sites/default/files/IITBLogo.png
+   Presentation only: forms, navigation, solver settings and saved data are unchanged. */
+:root {
+  --paper: #f5f7fa;
+  --card: #ffffff;
+  --ink: #293e50;
+  --muted: #65788a;
+  --navy: #173e65;
+  --teal: #286b78;
+  --line: #dce4ec;
+  --soft: #edf3f7;
+  --gold: #937342;
+}
+body { background: var(--paper); -webkit-font-smoothing: antialiased; }
+a { text-decoration-thickness: 1px; }
+button, input, select, textarea { transition: border-color .15s, background-color .15s, box-shadow .15s; }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.academic-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  padding: 20px max(32px, calc((100vw - 1400px) / 2));
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.academic-institution { min-width: 0; }
+.iitb-wordmark { display: block; width: 340px; max-width: 100%; }
+.iitb-wordmark img { display: block; width: 100%; height: auto; }
+.academic-institution > p { font: 12px/1.5 var(--sans); color: var(--muted); margin: 7px 0 0 5px; }
+.academic-edition { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.ddp-label { display: inline-block; color: #fff; background: var(--navy); border-radius: 4px; padding: 5px 12px; font: 600 11px/1.5 var(--sans); letter-spacing: 1.1px; white-space: nowrap; }
+.academic-edition > p { margin: 0; color: var(--muted); font-size: 12px; }
+.academic-masthead .project-info { display: inline-flex; align-items: center; gap: 14px; padding: 0; border: 0; background: transparent; font-size: 12px; color: var(--teal); }
+.academic-masthead .project-info:hover { text-decoration: underline; text-underline-offset: 4px; }
+.project-banner { background: linear-gradient(110deg, #f0f5fa, #f8fafc); border-bottom: 1px solid var(--line); }
+.project-banner-inner { max-width: 1220px; margin: auto; padding: 24px 34px; display: grid; grid-template-columns: minmax(0, 1fr) 266px; align-items: center; gap: 32px; }
+.project-banner h1 { font: normal 27px/1.3 var(--serif); letter-spacing: -.4px; color: var(--navy); margin: 0; }
+.project-banner h1 > span { display: block; color: #49647c; font-size: 21px; margin-top: 4px; }
+.project-credits { border-left: 1px solid #ccd9e5; margin: 0; padding-left: 26px; display: grid; gap: 12px; }
+.project-credits dt { color: var(--muted); font-size: 10px; margin: 0 0 3px; }
+.project-credits dd { color: var(--navy); font-size: 13px; font-weight: 600; margin: 0; line-height: 1.6; }
+.project-credits .roll-number { font-size: 11px; font-weight: 400; white-space: nowrap; }
+.credit-separator { color: #95a7b5; margin: 0 4px; }
+.navigation { background: #fff; border-bottom-color: var(--line); padding: 0 32px; }
+.navigation .nav-item { font-size: 12px; color: #64798d; }
+.navigation .nav-item.active { color: var(--navy); border-bottom-color: var(--navy); }
+.navigation .nav-item:hover { color: var(--navy); }
+.navigation #run-count { background: #edf2f8; color: var(--navy); }
+.view.active.setup-layout { padding-top: 30px; }
+.flow-page-heading h2, .result-heading h2 { color: var(--navy); }
+.flow-page-heading .eyebrow { color: #657f94; }
+.setup-card, .viewer-card, .chart-card, .quality-card, .monitor-card { border-color: var(--line); box-shadow: 0 3px 14px #163a5905; }
+.setup-card { background: #fff; }
+.setup-card-heading { padding-top: 18px; }
+.setup-card .input-group fieldset { padding-top: 14px; padding-bottom: 28px; gap: 27px 30px; }
+.setup-card .input-group fieldset .control, .setup-card .vector-title { color: #27445d; }
+.setup-card .field-help { color: #687d8c; }
+.setup-card .field-help a { color: #2d697b; }
+.setup-card #case-form input, .setup-card #case-form select, .setup-card #case-form textarea { border-color: #d3dfe9; background: #fbfcfe; border-radius: 5px; }
+.setup-card #case-form input:hover, .setup-card #case-form select:hover, .setup-card #case-form textarea:hover { border-color: #9fb8cb; }
+.setup-card #case-form input:focus, .setup-card #case-form select:focus, .setup-card #case-form textarea:focus { background: #fff; box-shadow: 0 0 0 3px #286b7810; }
+.setup-card #catalog-material { background: #f0f5f9; border-color: #d4e1eb; }
+.setup-card .advanced > summary { background: #f2f6fa; border-color: #dbe5ed; }
+.wizard-step-list { border-color: #d9e3ed; background: #fff; }
+.wizard-step-list li { border-color: #e0e7ee; }
+.wizard-step-button { color: #63798c; min-height: 59px; }
+.wizard-step-button:hover { background: #f0f5fa; }
+.wizard-step-number { background: #f5f8fb; border-color: #cddbe7; color: #627c91; }
+.wizard-step-button[aria-current="step"] { background: #eaf1f8; color: var(--navy); }
+.wizard-step-button[aria-current="step"] .wizard-step-number { background: var(--navy); border-color: var(--navy); color: #fff; }
+.wizard-step-list .is-complete .wizard-step-number { background: #edf4f7; border-color: #cadde5; }
+.wizard-controls { background: #f8fafc; border-top-color: var(--line); }
+.wizard-next, .setup-card .primary, .dialog-footer .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.wizard-next:hover, .setup-card .primary:hover, .dialog-footer .primary:hover { background: #22547f; border-color: #22547f; }
+.wizard-back, .secondary, .quiet { border-color: #d4e0ea; background: #fff; color: var(--navy); }
+.secondary:hover, .quiet:hover { background: #eef4f9; }
+.preflight-card { background: #f6f9fc; border-color: #d3e0ec; }
+.preflight-metrics > div { border-color: #cbdce9; }
+.input-summary-card { background: #f8fafc; border-color: #dde6ed; }
+.results-layout .monitor-card { background: #fff; }
+.monitor-progress { background: #e6edf3; }
+.monitor-progress-fill { background: var(--teal); }
+.monitor-workload-note { background: #fcf6e9; }
+.results-layout .canvas-wrap { background: #edf3f8; }
+.results-tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--navy); }
+.card-title { border-bottom-color: var(--line); }
+.flow-dialog { box-shadow: 0 18px 80px #15355230; border-color: #cddbe7; }
+.dialog-heading { background: #f8fafc; border-bottom-color: var(--line); }
+.document-heading { margin-bottom: 26px; }
+.document-heading h2 { color: var(--navy); }
+.academic-report.project-document { padding: 0; max-width: 960px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 4px 20px #163a5906; }
+.report-cover { text-align: center; padding: 40px 45px 32px; border-top: 3px solid var(--navy); }
+.report-cover h3 { font: normal 31px/1.3 var(--serif); max-width: 740px; margin: 25px auto 13px; color: var(--navy); }
+.report-cover h3 > span { display: block; font-size: 25px; margin-top: 5px; color: #49647c; }
+.report-cover .report-subtitle { color: var(--muted); font-size: 14px; }
+.academic-report .report-people { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 34px 0 28px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.report-people dt { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.report-people dd { margin: 0; font-size: 17px; color: var(--navy); }
+.report-people small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.report-cover .report-institution { font-size: 13px; color: #647b8c; line-height: 1.85; margin: 0; }
+.report-institution strong { font-weight: 500; color: var(--navy); }
+.report-scope { background: #f0f5f9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; padding: 18px 25px; }
+.report-scope .document-stamp { border: 0; color: var(--navy); background: transparent; padding: 0; font-size: 11px; letter-spacing: .6px; }
+.report-scope p { margin: 5px 0 0; font-size: 12px; color: var(--muted); }
+.report-body { padding: 12px 40px 30px; }
+.report-body h4 { font: normal 22px/1.4 var(--serif); color: var(--navy); margin: 23px 0 10px; }
+.report-body p { color: #5c7284; font-size: 13px; line-height: 1.85; }
+.handbook-identity { display: flex; align-items: center; justify-content: flex-end; gap: 18px; color: var(--muted); font-size: 13px; }
+.handbook-header .iitb-wordmark { width: 320px; }
+.handbook-header .academic-institution > p { font-size: 11px; }
+.chapter-tabs { background: #fff; }
+.chapter-heading { border-bottom-color: var(--line); }
+.chapter-section, .chapter-sidebar { border-color: var(--line); }
+.handbook-footer { background: #fff; }
+@media (min-width: 1600px) {
+  .navigation { padding-inline: max(32px, calc((100vw - 1400px) / 2)); }
+}
+@media (max-width: 1050px) {
+  .academic-masthead { padding-inline: 26px; }
+  .project-banner-inner { grid-template-columns: minmax(0, 1fr) 246px; gap: 23px; padding: 23px 28px; }
+  .project-banner h1 { font-size: 25px; }
+  .project-banner h1 > span { font-size: 20px; }
+  .project-credits { padding-left: 20px; }
+  .handbook-identity > span:not(.ddp-label) { display: none; }
+}
+@media (max-width: 760px) {
+  .academic-masthead { padding: 17px 20px; gap: 20px; }
+  .iitb-wordmark { width: 290px; }
+  .academic-institution > p { font-size: 10px; margin-left: 3px; }
+  .academic-edition > p { max-width: 160px; text-align: right; font-size: 10px; }
+  .academic-edition { flex-shrink: 0; gap: 6px; }
+  .academic-masthead .project-info { font-size: 11px; }
+  .project-banner-inner { grid-template-columns: 1fr; padding: 22px 20px; gap: 19px; }
+  .project-banner h1 { font-size: 25px; }
+  .project-banner h1 > span { font-size: 19px; }
+  .project-credits { grid-template-columns: 1fr 1fr; gap: 18px; border-left: 0; border-top: 1px solid #d8e3ed; padding: 15px 0 0; }
+  .project-credits dd { font-size: 12px; }
+  .credit-separator { display: none; }
+  .project-credits .roll-number { display: block; margin-top: 2px; }
+  .handbook-header .iitb-wordmark { width: 280px; }
+  .handbook-identity { flex-direction: column; align-items: flex-end; gap: 9px; }
+  .handbook-identity .workspace-link { font-size: 11px; padding: 6px 9px; }
+  .report-cover { padding: 28px 25px; }
+  .report-cover h3 { font-size: 27px; }
+  .report-cover h3 > span { font-size: 22px; }
+  .report-body { padding: 6px 25px 23px; }
+}
+@media (max-width: 480px) {
+  .academic-masthead { padding: 15px 14px; gap: 10px; align-items: flex-start; }
+  .iitb-wordmark, .handbook-header .iitb-wordmark { width: 244px; }
+  .academic-institution { flex: 1; }
+  .academic-institution > p, .handbook-header .academic-institution > p { font-size: 9px; margin-top: 5px; max-width: 220px; }
+  .academic-edition { width: 87px; gap: 8px; padding-top: 3px; }
+  .academic-edition > p { display: none; }
+  .ddp-label { font-size: 10px; padding: 4px 9px; letter-spacing: .7px; }
+  .academic-masthead .project-info { font-size: 10px; text-align: right; line-height: 1.5; gap: 4px; }
+  .project-banner-inner { padding: 19px 14px 18px; gap: 15px; }
+  .project-banner h1 { font-size: 23px; line-height: 1.35; letter-spacing: -.3px; }
+  .project-banner h1 > span { font-size: 18px; margin-top: 6px; }
+  .project-credits { gap: 14px; padding-top: 13px; }
+  .project-credits dt { font-size: 9px; }
+  .project-credits dd { font-size: 11px; }
+  .project-credits .roll-number { font-size: 10px; }
+  .wizard-step-button { min-height: 52px; }
+  .report-cover { padding: 25px 20px; }
+  .report-cover h3 { font-size: 24px; }
+  .report-cover h3 > span { font-size: 20px; }
+  .academic-report .report-people { grid-template-columns: 1fr; margin: 25px 0 22px; gap: 22px; }
+  .report-people dd { font-size: 16px; }
+  .report-body { padding: 4px 20px 22px; }
+  .handbook-header { flex-wrap: wrap; }
+  .handbook-header .academic-institution { flex: 1 1 240px; }
+  .handbook-identity { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, input, select, textarea { transition: none; }
+}

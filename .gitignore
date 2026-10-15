@@ -53,6 +53,8 @@ OpenCourant_*.zip
 .DS_Store
 Thumbs.db
 Desktop.ini
+# Local UI inspection screenshot, not a website asset.
+/Inspected image.png
 
 # Possible future frontend dependencies/builds.
 node_modules/

@@ -1,15 +1,17 @@
 """HTTP integration checks for the local worker; never execute a FE solver."""
 import http.client
+import contextlib
+import io
 import json
 from pathlib import Path
 import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from local_sim.solver import Solver
-from local_sim.web import SimulationApp, create_server
+from local_sim.web import ROOT, SimulationApp, create_server, main
 
 
 class WebServerTests(unittest.TestCase):
@@ -100,6 +102,71 @@ class WebServerTests(unittest.TestCase):
         self.assertEqual(code, 400)
         self.assertFalse(self.app.jobs.exists())
 
+    def test_agent_navigation_serves_html_and_browser_modules(self):
+        # The real navigation target must serve the Agent UI, rather than a
+        # JSON "Unknown route" response; follow its module imports as well.
+        self.app.web = ROOT / "web"
+        code, page = self.request("GET", "/agent")
+        self.assertEqual(code, 200)
+        self.assertIn(b"Research Agent", page)
+        self.assertIn(b'/assets/agent.js', page)
+        self.assertIn(b'id="chat-mode"', page)
+        self.assertNotIn(b'id="agent-panel-research"', page)
+        self.assertNotIn(b'class="agent-tabs"', page)
+        for name in ("agent.js", "agent-evidence.js", "agent-extensions.js", "agent-models.js", "agent-chat-ui.js",
+                     "agent-icons.js", "agent.css", "agent-chat.css"):
+            with self.subTest(asset=name):
+                code, content = self.request("GET", f"/assets/{name}")
+                self.assertEqual(code, 200)
+                self.assertGreater(len(content), 100)
+
+    def test_conversation_actions_and_modes_are_routed_and_origin_guarded(self):
+        from local_sim.agent import AgentService
+        from tests.test_agent import FakeProvider
+        self.app._agent = AgentService(self.app, self.app.jobs / "_agent", provider=FakeProvider())
+        code, session = self.request("POST", "/api/agent/sessions", {})
+        self.assertEqual(code, 200)
+        base = "/api/agent/sessions/" + session["id"]
+        code, record = self.request("POST", base + "/rename", {"title": "HTTP conversation"})
+        self.assertEqual(code, 200)
+        self.assertEqual(record["title"], "HTTP conversation")
+        code, _ = self.request("POST", base + "/delete", {}, {"Origin": "https://attacker.example"})
+        self.assertEqual(code, 403)
+        self.assertFalse(self.app.agent.store.read("sessions", session["id"]).get("deleted_at"))
+        code, _ = self.request("POST", base + "/delete", {})
+        self.assertEqual(code, 200)
+        code, _ = self.request("GET", base)
+        self.assertEqual(code, 404)
+        code, _ = self.request("POST", base + "/restore", {})
+        self.assertEqual(code, 200)
+        code, restored = self.request("GET", base)
+        self.assertEqual(code, 200)
+        self.assertEqual(restored["title"], "HTTP conversation")
+        for mode in ("analysis", "unknown"):
+            code, _ = self.request("POST", "/api/agent/chat", {"message": "Read a run", "mode": mode})
+            self.assertEqual(code, 400)
+        self.assertEqual(self.app.agent.store.list("turns"), [])
+        self.assertIsNone(self.app.active_job_id)
+
+    def test_second_server_cannot_share_a_listening_port(self):
+        with self.assertRaises(OSError):
+            duplicate = create_server(None, self.server.server_port)
+            duplicate.server_close()
+
+    def test_busy_port_rejects_startup_before_recovering_saved_jobs(self):
+        active = self.root / "runs/web/123456abcdef"
+        active.mkdir(parents=True)
+        manifest = active / "job.json"
+        original = json.dumps({"id": "123456abcdef", "status": "solving"})
+        manifest.write_text(original)
+        with patch("local_sim.web.SimulationApp") as app_factory, contextlib.redirect_stderr(io.StringIO()) as output:
+            with self.assertRaises(SystemExit) as exited:
+                main(["--port", str(self.server.server_port), "--jobs-root", str(self.root / "runs/web")])
+        self.assertEqual(exited.exception.code, 2)
+        self.assertIn("already in use", output.getvalue())
+        app_factory.assert_not_called()
+        self.assertEqual(manifest.read_text(), original)
+
     def test_invalid_parameters_do_not_create_jobs(self):
         invalid = self.tiny_case()
         invalid["material"] = {"id": "custom", "youngs_modulus_mpa": -1, "density_kg_m3": 1240, "poissons_ratio": .3}
@@ -128,6 +195,14 @@ class WebServerTests(unittest.TestCase):
         self.assertFalse(detail["read_only"])
         self.assertIsNone(detail["summary"])
         self.assertEqual(detail["state"]["numerical_status"], "not_solved")
+        code, progress = self.request("GET", f"/api/runs/{identifier}/progress")
+        self.assertEqual(code, 200)
+        self.assertEqual(progress["phase"], "prepared")
+        self.assertEqual(progress["percent"], 100)
+        self.assertIsNone(progress["eta_s"])
+        self.assertGreater(progress["outputs"]["node_count"], 0)
+        self.assertGreater(len(progress["events"]), 0)
+        self.assertFalse(progress["outputs"]["history_available"])
         self.assertNotIn("history", detail["artifacts"])
         self.assertNotIn("animation", detail["artifacts"])
         code, mesh = self.request("GET", f"/api/runs/{identifier}/mesh")
@@ -174,6 +249,29 @@ class WebServerTests(unittest.TestCase):
         self.assertIsNone(detail["summary"])
         self.assertNotIn("history", detail["artifacts"])
         self.assertNotIn("animation", detail["artifacts"])
+        code, progress = self.request("GET", f"/api/runs/{identifier}/progress")
+        self.assertEqual(code, 200)
+        self.assertEqual(progress["status"], "failed")
+        self.assertIsNone(progress["percent"])
+        self.assertIsNone(progress["eta_s"])
+        self.assertEqual(progress["error"]["message"], "Deliberate test solver failure")
+        code, activity = self.request("GET", f"/api/runs/{identifier}/artifacts/events.jsonl")
+        self.assertEqual(code, 200)
+        self.assertIn(b"Deliberate test solver failure", activity)
+
+    def test_independent_job_directory_does_not_recover_another_workers_job(self):
+        # A preview server must not mark a live job in the normal workspace failed.
+        active = self.root / "runs/web/123456abcdef"
+        active.mkdir(parents=True)
+        manifest = active / "job.json"
+        original = json.dumps({"id": "123456abcdef", "status": "solving"})
+        manifest.write_text(original)
+        separate = self.root / "runs/ui_checks"
+        preview = SimulationApp(self.root, jobs_root=separate)
+        self.addCleanup(preview.close)
+        self.assertEqual(preview.jobs, separate.resolve())
+        self.assertEqual(manifest.read_text(), original)
+        self.assertNotIn("123456abcdef", [item["id"] for item in preview.list_runs()])
 
 
 if __name__ == "__main__":

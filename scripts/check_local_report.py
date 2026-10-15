@@ -90,10 +90,10 @@ def check_report(report_path: Path, screenshot_path: Path | None = None) -> dict
             destination = Path(downloads) / filename
             download.save_as(destination)
             if filename.endswith(".json"):
-                actual = json.loads(destination.read_text())
+                actual = json.loads(destination.read_text(encoding="utf-8"))
                 assert actual == {"analysis": data["analysis"], "metadata": data["metadata"]}
             else:
-                with destination.open(newline="") as stream:
+                with destination.open(newline="", encoding="utf-8") as stream:
                     rows = list(csv.DictReader(stream))
                 assert len(rows) == len(data["history"]["time_s"])
                 assert list(rows[0]) == list(data["history"])

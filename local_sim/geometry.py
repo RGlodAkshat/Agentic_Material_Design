@@ -192,6 +192,35 @@ def _vector(value, name, *, integer=False):
     return values
 
 
+def _sample_tpms_surface(topology, dimensions, cells, samples_per_cell, phase):
+    """Shared raw sampling; subsequent projection/auditing preserves its counts."""
+    grid_shape = cells * samples_per_cell + 1
+    spacing = dimensions / (grid_shape - 1)
+    wave_numbers = 2 * np.pi * cells / dimensions
+    locations = [np.linspace(0.0, length, int(count)) for length, count in zip(dimensions, grid_shape)]
+    coordinates = np.stack(np.meshgrid(*locations, indexing="ij"), axis=-1)
+    evaluate = lambda points: _tpms_field_gradient(points, wave_numbers, phase, topology)
+    field = evaluate(coordinates.reshape(-1, 3))[0].reshape(tuple(grid_shape))
+    vertices, triangles, _, _ = marching_cubes(field, level=0, spacing=tuple(spacing), allow_degenerate=False)
+    return vertices, triangles, spacing, wave_numbers, evaluate
+
+
+def sample_mesh_stats(specimen):
+    """Count the exact pre-audit topology for an already resolved specimen.
+
+    Callers must resolve_case before invoking this helper. It deliberately skips
+    smoothing, projection and audits, which do not add/remove nodes or triangles.
+    The full Prepare stage can still reject the mesh on quality/connectivity.
+    """
+    dimensions = np.asarray(specimen["dimensions_mm"], dtype=float)
+    cells = np.asarray(specimen["cells_per_axis"], dtype=np.int64)
+    samples = specimen["samples_per_cell"]
+    phase = np.asarray(specimen["phase_radians"], dtype=float)
+    vertices, triangles, spacing, _, _ = _sample_tpms_surface(specimen["topology"], dimensions, cells, samples, phase)
+    return {"node_count": len(vertices), "triangle_count": len(triangles),
+            "grid_shape": (cells * samples + 1).tolist(), "sampling_spacing_mm": spacing.tolist()}
+
+
 def generate_tpms(topology="gyroid", dimensions_mm=(50.0, 50.0, 50.0), cells_per_axis=3,
                   samples_per_cell=8, relative_density=0.3, phase_radians=None):
     """Create a rectangular TPMS specimen with one-based connectivity.
@@ -216,14 +245,7 @@ def generate_tpms(topology="gyroid", dimensions_mm=(50.0, 50.0, 50.0), cells_per
     if phase.shape != (3,) or not np.isfinite(phase).all():
         raise ValueError("phase_radians must contain three finite values")
     samples_per_cell = int(samples_per_cell)
-    grid_shape = cells * samples_per_cell + 1
-    spacing = dimensions / (grid_shape - 1)
-    wave_numbers = 2 * np.pi * cells / dimensions
-    locations = [np.linspace(0.0, length, int(count)) for length, count in zip(dimensions, grid_shape)]
-    coordinates = np.stack(np.meshgrid(*locations, indexing="ij"), axis=-1)
-    evaluate = lambda points: _tpms_field_gradient(points, wave_numbers, phase, topology)
-    field = evaluate(coordinates.reshape(-1, 3))[0].reshape(tuple(grid_shape))
-    vertices, triangles, _, _ = marching_cubes(field, level=0, spacing=tuple(spacing), allow_degenerate=False)
+    vertices, triangles, spacing, wave_numbers, evaluate = _sample_tpms_surface(topology, dimensions, cells, samples_per_cell, phase)
     vertices = _smooth_on_surface(vertices.astype(float), triangles, dimensions, wave_numbers, evaluate)
     gradient = evaluate(vertices[triangles].mean(axis=1))[1]
     alignment = np.einsum("ij,ij->i", _crosses(vertices, triangles), gradient)
