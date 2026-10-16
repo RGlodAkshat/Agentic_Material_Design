@@ -1,6 +1,7 @@
 const NS='http://www.w3.org/2000/svg';
 export const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const format=value=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('en',{maximumSignificantDigits:6}).format(value):'Unavailable';
+const formatTick=value=>new Intl.NumberFormat('en',{maximumSignificantDigits:3}).format(value);
 const node=(tag,attributes={},text='')=>{const result=document.createElementNS(NS,tag);for(const [name,value] of Object.entries(attributes))result.setAttribute(name,value);if(text)result.textContent=text;return result};
 const palette=['#246b65','#b18749','#477c9a','#936e88','#a15c4b','#8c9856','#6b7b88','#bd9e70'];
 
@@ -27,7 +28,7 @@ export function drawEvidencePlot(container,data){
   host.querySelector('.agent-plot-legend')?.remove();host.querySelector('.agent-plot-summary')?.remove();
   const curves=data.series,finite=curves.flatMap(curve=>curve.x.map((x,index)=>({x,y:curve.y[index]})).filter(point=>Number.isFinite(point.x)&&Number.isFinite(point.y)));
   if(!finite.length){container.textContent='No finite recorded pairs available.';return}
-  const width=Math.max(360,container.clientWidth||800),height=container.clientHeight||390,left=74,right=24,top=24,bottom=53;
+  const width=Math.max(240,container.clientWidth||800),height=container.clientHeight||390,left=74,right=width<480?12:24,top=24,bottom=53;
   const pw=width-left-right,ph=height-top-bottom;
   let xmin=Math.min(...finite.map(point=>point.x)),xmax=Math.max(...finite.map(point=>point.x));
   let ymin=Math.min(0,...finite.map(point=>point.y)),ymax=Math.max(0,...finite.map(point=>point.y));
@@ -35,8 +36,9 @@ export function drawEvidencePlot(container,data){
   const timeScale=data.x_field==='time_s'&&xmax<1?1000:1,axisUnit=timeScale===1000?'ms':data.x_unit;
   const X=x=>left+(x-xmin)/(xmax-xmin)*pw,Y=y=>top+ph-(y-ymin)/(ymax-ymin)*ph;
   const svg=node('svg',{xmlns:NS,viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':data.title});
-  for(let i=0;i<5;i++){const q=i/4,y=top+ph*(1-q);svg.append(node('line',{x1:left,y1:y,x2:width-right,y2:y,stroke:'#e0e8ee','stroke-dasharray':'3 4'}),node('text',{x:left-9,y:y+4,'text-anchor':'end'},format(ymin+q*(ymax-ymin))),node('text',{x:left+pw*q,y:height-bottom+22,'text-anchor':'middle'},format((xmin+q*(xmax-xmin))*timeScale)))}
-  svg.append(node('text',{x:left+pw/2,y:height-5,'text-anchor':'middle'},`${data.x_field} (${axisUnit})`),node('text',{transform:`translate(15,${top+ph/2}) rotate(-90)`,'text-anchor':'middle'},data.y_unit));
+  const intervals=width<480?2:4;
+  for(let i=0;i<=intervals;i++){const q=i/intervals,y=top+ph*(1-q);svg.append(node('line',{x1:left,y1:y,x2:width-right,y2:y,stroke:'#e0e8ee','stroke-dasharray':'3 4'}),node('text',{x:left-9,y:y+4,'text-anchor':'end'},format(ymin+q*(ymax-ymin))),node('text',{x:left+pw*q,y:height-bottom+22,'text-anchor':'middle'},formatTick((xmin+q*(xmax-xmin))*timeScale)))}
+  svg.append(node('text',{x:left+pw/2,y:height-5,'text-anchor':'middle'},`${data.x_label||data.x_field} (${axisUnit})`),node('text',{transform:`translate(15,${top+ph/2}) rotate(-90)`,'text-anchor':'middle'},data.y_unit));
   const groups=curves.map((curve,index)=>{const group=node('g');let segment=[];const flush=()=>{if(segment.length){if(data.chart_type==='scatter')for(const point of segment)group.append(node('circle',{cx:X(point.x),cy:Y(point.y),r:5,fill:palette[index%palette.length],opacity:.8}));else{group.append(node('polyline',{points:segment.map(point=>`${X(point.x)},${Y(point.y)}`).join(' '),fill:'none',stroke:palette[index%palette.length],'stroke-width':2}));if(segment.length===1)group.append(node('circle',{cx:X(segment[0].x),cy:Y(segment[0].y),r:3,fill:palette[index%palette.length]}))}segment=[]}};curve.x.forEach((x,i)=>{const y=curve.y[i];if(Number.isFinite(x)&&Number.isFinite(y))segment.push({x,y});else flush()});flush();svg.append(group);return group});
   const cursor=node('line',{x1:left,y1:top,x2:left,y2:top+ph,stroke:'#809bad','stroke-dasharray':'3 3',visibility:'hidden'}),overlay=node('rect',{x:left,y:top,width:pw,height:ph,fill:'transparent'});
   svg.append(cursor,overlay);const tooltip=document.createElement('div');tooltip.className='chart-tooltip hidden';container.append(svg,tooltip);

@@ -52,8 +52,12 @@ def candidate_request(spec, values, index):
 def validate_spec(value):
     from .web import replay_request
     allowed = {"baseline", "variables", "objectives", "constraints", "quality_policy", "patience", "min_improvement", "target_score"}
-    if not isinstance(value, dict) or set(value) - allowed:
-        raise ValueError("Unknown optimisation fields")
+    if not isinstance(value, dict):
+        raise ValueError("Optimisation specification must be an object")
+    if set(value) - allowed:
+        raise ValueError("Unknown optimisation fields: " + ", ".join(sorted(set(value) - allowed)) +
+                         ". Accepted fields: " + ", ".join(sorted(allowed)) +
+                         ". pool_size and algorithm are read-only output fields. Prefer plan_optimisation for a single design variable.")
     original = value.get("baseline")
     baseline = replay_request(resolve_case(original))
     # Default topology phases follow topology; an explicitly supplied phase is pinned.
@@ -70,7 +74,7 @@ def validate_spec(value):
     seen, pool = set(), 1
     for variable in variables:
         if not isinstance(variable, dict) or set(variable) != {"path", "values"} or variable["path"] not in DESIGN_FIELDS:
-            raise ValueError("Vary only supported design fields; loading, specimen dimensions and solver settings stay fixed")
+            raise ValueError("Vary only these design paths: " + ", ".join(sorted(DESIGN_FIELDS)) + "; loading, specimen dimensions and solver settings stay fixed")
         path, values = variable["path"], variable["values"]
         if path in seen or not isinstance(values, list) or not 2 <= len(values) <= 20:
             raise ValueError("Each variable needs 2–20 distinct allowed values")
@@ -99,7 +103,7 @@ def validate_spec(value):
         raise ValueError("Use distinct objective metrics")
     for item in objectives + constraints:
         if not isinstance(item, dict) or item.get("metric") not in METRICS or kind not in METRICS[item["metric"]]["tests"]:
-            raise ValueError("Choose a supported metric for the selected test type")
+            raise ValueError("Choose a supported metric for the selected test type: " + ", ".join(name for name, info in METRICS.items() if kind in info["tests"]))
     for objective in objectives:
         if set(objective) - {"metric", "goal", "weight", "scale"} or objective.get("goal") not in ("min", "max"):
             raise ValueError("Objectives use metric, goal (min/max), positive weight and positive scale")

@@ -16,6 +16,23 @@ active job before resetting the setup, while preserving its archived evidence.
 The **Agent** page adds Gemini chat, editable Markdown memory, recorded-run
 analysis, on-demand sourced research and bounded adaptive optimisation campaigns.
 
+The model dropdown also supports **Qwen3.5 4B · Local (Q4_K_M)**, with memory,
+file imports, plots, real simulations and bounded optimisation through Ollama.
+Install it once with `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_local_llm.ps1`.
+Then use the same Windows startup command below; it starts the local runtime
+when needed. Local requests have no cloud fallback; web research is unavailable
+for this model. See the [local model setup and demo prompts](docs/local_llm.md).
+
+Agent replies stream into the chat as they are generated, with live Markdown,
+a writing indicator and reduced-motion support. Refreshing or reopening a chat
+reconnects to the same response. **Stop response** retains any partial text and
+marks it incomplete; tool calls execute only after the complete model response
+has been received and validated. See [streaming behaviour](docs/local_llm.md#streaming-in-chat).
+For the supplied small professor-demo cases, append `-Threads 1` to the startup
+command; this was faster than four solver threads on this machine.
+The [mechanical interpretation reference](docs/agent_mechanics.md) is loaded
+automatically for every agent response and can be maintained as a Markdown file.
+
 Before starting, **Review & run** automatically checks exact sampled nodes and
 shell triangles, requested outputs, workload warnings and available CPU/RAM/disk
 resources. Expand the mesh guidance for starting settings. For the default
@@ -90,6 +107,13 @@ small one-cell specimen for setup testing, without claiming convergence.
 
 ## Local research website
 
+Open **[Research handbook → Validation & evidence](http://localhost:8765/guide/validation)**
+for four newly executed literature stiffness comparisons, four independent
+elastic verification cases, sensitivity checks, comparison graphs and downloadable
+native logs, inputs and histories. The tables report the measured values and
+percentage differences as obtained. See [the study record](docs/validation_study.md)
+for sources, scope and reproduction commands.
+
 From the repository root, using the environment installed below:
 
 ```powershell
@@ -159,6 +183,42 @@ LLM reasoning; they do not change solver speed or campaign limits.
   further candidates, keeping loading, dimensions and solver settings fixed.
   Inspect eligible/excluded outcomes, best-so-far scores and objective trade-offs.
 
+**Run studies directly in chat:** choose **Run within limits** beside the
+composer and review **Limits** before sending a simulation command. The default
+message envelope is 3 cases, 120 seconds per case, 300 total active seconds,
+5,000 nodes, 10,000 triangles and 121 animation frames per case. The model cannot
+increase these limits or start a second campaign from the same message. Permissions
+start in **Review before running** after a page reload. Research and Run analysis
+modes cannot launch work.
+
+Each attached study has a live card in the conversation: case counts, sampled
+meshes, native stage progress and engine ETA when available, **Show terminal**,
+recorded results, inputs and limits, and **Cancel study**. A study keeps running
+when the model finishes answering; reload the chat to reconnect. **Stop response**
+stops model calls; **Cancel study** stops the simulation worker and pending cases.
+**Actions & observations** shows public plans, tools and outcomes, not private
+model reasoning. Unknown progress stays indeterminate rather than inventing an ETA.
+
+Import the quick batch below, select **Run within limits**, then send:
+
+> Run both configurations in my attached file as actual simulations. Keep the
+> inputs unchanged, start now within the selected limits, and show progress here.
+
+For iterative screening using the first imported configuration as baseline:
+
+> Minimise peak_contact_force_n. Vary only specimen.shell_wall_thickness_mm over
+> [0.5, 0.45, 0.4]. Stop when peak force is at most 100 N or after 3 simulations.
+> Constrain maximum_compression_mm to at most 0.5 mm. Use allow_incomplete explicitly
+> for exploratory screening. Keep loading, material, mesh and solver settings fixed.
+> Start now within my selected limits and track every case here.
+
+Choose an objective for each new search. A strict search needs passed numerical
+checks before any candidate can meet a target. Exploratory results are provisional;
+failed checks, missing metrics and constraint violations never qualify. The search
+also stops when its design grid or patience is exhausted, its time budget runs
+out, or you cancel it. The controller adapts candidates from measured results;
+it does not use invented model scores or promise a globally optimal material.
+
 For a small operational test, import
 [`examples/agent_batches/quick_impact_batch.json`](examples/agent_batches/quick_impact_batch.json),
 select one CPU thread when starting the website, and approve its two cases.
@@ -169,8 +229,9 @@ check status separately from execution status.
 
 Gemini chat uses the optional packages and existing Vertex ADC configuration
 below. File import, manual campaign creation and execution also work without
-Gemini. The model can draft a campaign; only the website approval control can
-start it. New designs often lack per-case convergence evidence: strict ranking
+Gemini. In Chat mode the model can start one study when you select **Run within
+limits** before sending. **Review before running** keeps drafts pending your
+approval on their inline cards. The server enforces the captured limits. New designs often lack per-case convergence evidence: strict ranking
 may have no winner. The explicit exploratory policy allows incomplete checks
 for screening, while failed checks and violated constraints remain excluded.
 These rankings do not establish fracture resistance or experimental validity.

@@ -1,0 +1,3 @@
+{"time": "2026-10-16T01:49:07.983643+00:00", "stage": "preparing", "message": "Preparing and auditing the specimen mesh", "kind": "state"}
+{"time": "2026-10-16T01:49:07.989624+00:00", "stage": "preparing", "message": "Original inputs validated and saved", "kind": "detail"}
+{"time": "2026-10-16T01:49:07.994154+00:00", "stage": "failed", "message": "Execution stopped; inspect the preserved error and logs", "kind": "state", "error": {"type": "ValueError", "message": "TPMS projection encountered a constrained stationary point"}, "experimental_validation": false}

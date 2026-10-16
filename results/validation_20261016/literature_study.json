@@ -1,0 +1,923 @@
+{
+  "title": "Four conditional experimental stiffness comparisons",
+  "created_utc": "2026-10-16T01:53:22.396336+00:00",
+  "manifest_sha256": "3aa313b3f5b0531f1a0aeec9589eec5f17bde2a18241d62a4026bde3d23ee26c",
+  "manifest": {
+    "title": "Four conditional experimental stiffness comparisons",
+    "source": {
+      "authors": "Zimmerman et al.",
+      "title": "Investigating property-porosity relationships for micro-architected lattice structures",
+      "doi": "10.1038/s41598-026-35262-6",
+      "url": "https://www.nature.com/articles/s41598-026-35262-6",
+      "geometry_locator": "Table 1: samples 1, 7, 10, 13; 40 mm single-cell cubes",
+      "measurement_locator": "Figure 5a: orange experimental markers",
+      "material_locator": "Supplementary Table S1: elastic modulus 112 GPa",
+      "supplement_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-026-35262-6/MediaObjects/41598_2026_35262_MOESM1_ESM.pdf",
+      "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-026-35262-6/MediaObjects/41598_2026_35262_Fig5_HTML.png",
+      "image_sha256": "2c88af3e737d15bfce81d6ac5c12815fe33fb335f3c396fe676d9724551145a8",
+      "accessed": "2026-10-16",
+      "image_dimensions_px": [
+        1737,
+        1153
+      ],
+      "digitisation": {
+        "method": "Centroids of orange marker interiors in Figure 5a; axes calibrated from the 0 and 10 GPa grid lines. Rounded to 0.01 GPa; +/-0.10 GPa readout allowance, not experimental confidence intervals.",
+        "pixel_x_zero": 136,
+        "pixel_x_per_mm": 87,
+        "pixel_y_zero": 437,
+        "pixel_y_per_gpa": -11.1,
+        "warning": "Overlapping low-thickness markers and absence of raw data limit precision. The paper text also describes the lowest-density modulus as approximately 0.35 GPa; it lies within the stated readout interval."
+      }
+    },
+    "protocol": {
+      "fit_green_lagrange_strain": [
+        0.0005,
+        0.002
+      ],
+      "fit_scope": "Initial elastic apparent modulus only. No peak strength, crushing, fracture, impact or repeated-load validation.",
+      "literature_screen_relative_error": 0.2,
+      "screen_note": "A declared engineering comparison screen, not an experimental uncertainty or certification criterion.",
+      "kinetic_to_internal_limit": 0.05,
+      "mesh_change_limit": 0.1,
+      "rate_change_limit": 0.05,
+      "time_step_change_limit": 0.05,
+      "per_job_timeout_seconds": 300,
+      "planned_base_jobs": 4,
+      "sensitivity_anchor": "llnl_sample_07"
+    },
+    "fidelity_gaps": [
+      "The source STL files and exact gyroid phase are unavailable. The production generator uses its documented fixed phase; geometry identity is not established.",
+      "Published sheet thickness is preserved. Thin-shell A*t/V density is reported alongside nominal experimental density; the two are not silently forced to agree.",
+      "Experiments include manufactured face plates; this production model uses guided rigid nodal contact planes and does not reproduce bonded face plates.",
+      "Poisson ratio 0.34, density 4430 kg/m^3 and platen friction 0.2 are explicit assumptions, not values supplied in the cited experimental table.",
+      "The source quasi-static strain rate is 6e-4 /s. The explicit job uses smooth accelerated loading; kinetic-energy and slower-rate sensitivity screens test that approximation.",
+      "The initial-elastic isotropic material uses the source modelling modulus of 112 GPa, itself a literature calibrated parameter. This is not an independently calibrated constitutive validation.",
+      "The source estimates moduli from accepted linear windows up to peak stress; this comparison uses a predeclared 0.05%-0.2% Green-Lagrange strain window.",
+      "Self-contact is disabled for this small-strain elastic comparison. No crushing, fracture or self-contact performance is inferred."
+    ],
+    "cases": [
+      {
+        "id": "llnl_sample_01",
+        "published_sample": 1,
+        "reported_nominal_relative_density": 0.031,
+        "sheet_thickness_mm": 0.3,
+        "reference_modulus_mpa": 400.0,
+        "readout_uncertainty_mpa": 100,
+        "reference_kind": "digitised_experimental_marker_not_raw_data",
+        "marker_xy_px": [
+          161.509,
+          432.463
+        ],
+        "request_file": "llnl_sample_01.json"
+      },
+      {
+        "id": "llnl_sample_07",
+        "published_sample": 7,
+        "reported_nominal_relative_density": 0.075,
+        "sheet_thickness_mm": 0.793,
+        "reference_modulus_mpa": 1080.0,
+        "readout_uncertainty_mpa": 100,
+        "reference_kind": "digitised_experimental_marker_not_raw_data",
+        "marker_xy_px": [
+          204.838,
+          425.051
+        ],
+        "request_file": "llnl_sample_07.json"
+      },
+      {
+        "id": "llnl_sample_10",
+        "published_sample": 10,
+        "reported_nominal_relative_density": 0.15,
+        "sheet_thickness_mm": 1.6986,
+        "reference_modulus_mpa": 2850.0,
+        "readout_uncertainty_mpa": 100,
+        "reference_kind": "digitised_experimental_marker_not_raw_data",
+        "marker_xy_px": [
+          283.547,
+          405.385
+        ],
+        "request_file": "llnl_sample_10.json"
+      },
+      {
+        "id": "llnl_sample_13",
+        "published_sample": 13,
+        "reported_nominal_relative_density": 0.3,
+        "sheet_thickness_mm": 3.6386,
+        "reference_modulus_mpa": 8720.0,
+        "readout_uncertainty_mpa": 100,
+        "reference_kind": "digitised_experimental_marker_not_raw_data",
+        "marker_xy_px": [
+          452.051,
+          340.162
+        ],
+        "request_file": "llnl_sample_13.json"
+      }
+    ]
+  },
+  "solver_threads": 1,
+  "planned_jobs": 7,
+  "jobs": [
+    {
+      "id": "llnl_sample_01",
+      "role": "literature_comparison",
+      "published_sample": 1,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 123.95556333398041,
+        "intercept_mpa": 0.0056795618828963425,
+        "r_squared": 0.999834390847659,
+        "fitted_samples": 230,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 0.0017136438458278472,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.009990045,
+        "reference_modulus_mpa": 400.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.690111091665049,
+        "absolute_relative_error": 0.690111091665049,
+        "within_declared_literature_screen": false,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.02342354801557766,
+        "reported_nominal_relative_density": 0.031,
+        "nodes": 816,
+        "triangles": 1408,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 816,
+              "triangle_count": 1408,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 232,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6990364150077579,
+              "minimum_triangle_area_mm2": 0.5978994251896631,
+              "minimum_triangle_quality": 0.3459091385751656,
+              "median_triangle_quality": 0.903610404671803,
+              "surface_area_mm2": 4997.0235766565675,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00016068407380369292,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 3.751021202963235e-09,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.002931588011325811,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    },
+    {
+      "id": "llnl_sample_07",
+      "role": "literature_comparison",
+      "published_sample": 7,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 772.5196474062612,
+        "intercept_mpa": 0.010138508451920708,
+        "r_squared": 0.9999860312663555,
+        "fitted_samples": 231,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 0.0003903868893485088,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.009990008,
+        "reference_modulus_mpa": 1080.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.2847040301793877,
+        "absolute_relative_error": 0.2847040301793877,
+        "within_declared_literature_screen": false,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.06191624525451029,
+        "reported_nominal_relative_density": 0.075,
+        "nodes": 816,
+        "triangles": 1408,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 816,
+              "triangle_count": 1408,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 232,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6990364150077579,
+              "minimum_triangle_area_mm2": 0.5978994251896631,
+              "minimum_triangle_quality": 0.3459091385751656,
+              "median_triangle_quality": 0.903610404671803,
+              "surface_area_mm2": 4997.0235766565675,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00038424280443949426,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 5.417584256079954e-09,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.0006567754130473965,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    },
+    {
+      "id": "llnl_sample_10",
+      "role": "literature_comparison",
+      "published_sample": 10,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 2508.7212859450656,
+        "intercept_mpa": 0.009218887825906356,
+        "r_squared": 0.9999989198388,
+        "fitted_samples": 231,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 0.00018720345123325637,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.009990009,
+        "reference_modulus_mpa": 2850.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.11974691721225772,
+        "absolute_relative_error": 0.11974691721225772,
+        "within_declared_literature_screen": true,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.13262412886420072,
+        "reported_nominal_relative_density": 0.15,
+        "nodes": 816,
+        "triangles": 1408,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 816,
+              "triangle_count": 1408,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 232,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6990364150077579,
+              "minimum_triangle_area_mm2": 0.5978994251896631,
+              "minimum_triangle_quality": 0.3459091385751656,
+              "median_triangle_quality": 0.903610404671803,
+              "surface_area_mm2": 4997.0235766565675,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.0007009431207861189,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 6.071989758991833e-09,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.00031208303258637853,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    },
+    {
+      "id": "llnl_sample_13",
+      "role": "literature_comparison",
+      "published_sample": 13,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 7331.942911180457,
+        "intercept_mpa": 0.007397186326836651,
+        "r_squared": 0.9999999231752337,
+        "fitted_samples": 231,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 0.00011967845570196643,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.009990006,
+        "reference_modulus_mpa": 8720.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.15918085880958066,
+        "absolute_relative_error": 0.15918085880958066,
+        "within_declared_literature_screen": true,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.2840964060316029,
+        "reported_nominal_relative_density": 0.3,
+        "nodes": 816,
+        "triangles": 1408,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 816,
+              "triangle_count": 1408,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 232,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6990364150077579,
+              "minimum_triangle_area_mm2": 0.5978994251896631,
+              "minimum_triangle_quality": 0.3459091385751656,
+              "median_triangle_quality": 0.903610404671803,
+              "surface_area_mm2": 4997.0235766565675,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.0016557497346977154,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 5.8514199216490905e-09,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.0001996555565463771,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    },
+    {
+      "id": "llnl_sample_07_mesh",
+      "role": "sensitivity_mesh",
+      "published_sample": 7,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 755.3326670345276,
+        "intercept_mpa": 0.009990397204484051,
+        "r_squared": 0.9999884905189124,
+        "fitted_samples": 231,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 0.00040910337614796403,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.009990023,
+        "reference_modulus_mpa": 1080.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.3006179008939559,
+        "absolute_relative_error": 0.3006179008939559,
+        "within_declared_literature_screen": false,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.06164136613197808,
+        "reported_nominal_relative_density": 0.075,
+        "nodes": 1404,
+        "triangles": 2512,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 1404,
+              "triangle_count": 2512,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 304,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.5392130209899236,
+              "minimum_triangle_area_mm2": 0.17115677983945327,
+              "minimum_triangle_quality": 0.28822695997349107,
+              "median_triangle_quality": 0.9123607370870517,
+              "surface_area_mm2": 4974.839132971749,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.0002557900509535472,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 1.976452363175857e-07,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.000672727496649228,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    },
+    {
+      "id": "llnl_sample_07_time_step",
+      "role": "sensitivity_time_step",
+      "published_sample": 7,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 772.5184990775847,
+        "intercept_mpa": 0.010135012492070624,
+        "r_squared": 0.9999860297901589,
+        "fitted_samples": 231,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 0.00039039034194920756,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.009990008,
+        "reference_modulus_mpa": 1080.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.2847050934466808,
+        "absolute_relative_error": 0.2847050934466808,
+        "within_declared_literature_screen": false,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.06191624525451029,
+        "reported_nominal_relative_density": 0.075,
+        "nodes": 816,
+        "triangles": 1408,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 816,
+              "triangle_count": 1408,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 232,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6990364150077579,
+              "minimum_triangle_area_mm2": 0.5978994251896631,
+              "minimum_triangle_quality": 0.3459091385751656,
+              "median_triangle_quality": 0.903610404671803,
+              "surface_area_mm2": 4997.0235766565675,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00037998296679393496,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 5.407472634900721e-09,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.0006567987030158291,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    },
+    {
+      "id": "llnl_sample_07_rate",
+      "role": "sensitivity_rate",
+      "published_sample": 7,
+      "status": "completed",
+      "comparison": {
+        "elastic_modulus_mpa": 772.5778861869538,
+        "intercept_mpa": 0.010041171826251888,
+        "r_squared": 0.9999860489449831,
+        "fitted_samples": 231,
+        "fit_green_lagrange_strain": [
+          0.0005,
+          0.002
+        ],
+        "maximum_specimen_kinetic_to_internal_in_fit": 9.759413059241073e-05,
+        "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+        "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+        "maximum_recorded_strain": 0.0029954999999999843,
+        "recorded_end_time_s": 0.01998002,
+        "reference_modulus_mpa": 1080.0,
+        "readout_uncertainty_mpa": 100,
+        "signed_relative_error": -0.28465010538245017,
+        "absolute_relative_error": 0.28465010538245017,
+        "within_declared_literature_screen": false,
+        "quasi_static_energy_screen_passed": true,
+        "fit_linearity_screen_passed": true,
+        "estimated_shell_relative_density": 0.06191624525451029,
+        "reported_nominal_relative_density": 0.075,
+        "nodes": 816,
+        "triangles": 1408,
+        "pipeline_numerical_status": "checks_incomplete",
+        "pipeline_checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 816,
+              "triangle_count": 1408,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 232,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6990364150077579,
+              "minimum_triangle_area_mm2": 0.5978994251896631,
+              "minimum_triangle_quality": 0.3459091385751656,
+              "median_triangle_quality": 0.903610404671803,
+              "surface_area_mm2": 4997.0235766565675,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 1.6653345369377348e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00037777618884373657,
+            "status": "passed",
+            "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 6.576551676393707e-09,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "monotonic_loading",
+            "value": null,
+            "status": "passed",
+            "detail": "Compression analysis assumes a monotonic loading path"
+          },
+          {
+            "name": "quasi_static_max_kinetic_internal_ratio",
+            "value": 0.00016423053015499636,
+            "status": "passed",
+            "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE \u2264 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+          }
+        ],
+        "experimental_validation": false,
+        "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+      }
+    }
+  ],
+  "experimental_validation": false,
+  "software": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.15",
+    "source_sha256": {
+      "local_sim/__init__.py": "96085d367dbe8cbaf3f38b06888dcc6c4789cd862de28bd83a83d0f7a38772de",
+      "local_sim/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "local_sim/agent.py": "f5c46d6a3e6b831f3c979d896674d48fd710fd8aadda49dbf5823524578c2034",
+      "local_sim/agent_analysis.py": "119eb51aa95fde7c713c82278b4f4557a781c669d829e7f958e24fa470fdd0ba",
+      "local_sim/agent_execution.py": "14752e5fea6145dbf9ca7901b2d13da3bbd10c3c9c08c390790077624eacf3b1",
+      "local_sim/agent_imports.py": "2bc7845dd3ae1cc39e4e5ac926a357bd43e5914397a992f7425dccb286dbd15d",
+      "local_sim/agent_llm.py": "57e60a5cdc40606f4aa55b115c3bce62ef2eb3c729ae955bd36ef95ba5815b22",
+      "local_sim/agent_research.py": "9381d086eb7bf6ca5e4cc0a8c9a856f19d327205c31e1438b442e4ded83d02f0",
+      "local_sim/agent_storage.py": "29f3838d5eca7d551a4aad27c857846b428ed0c794810d305fefc6a863c03f09",
+      "local_sim/benchmarks.py": "24207e0b9ec4ebabed3af91d3e57fc19ddaca95ed040858ed90039189fefb5ac",
+      "local_sim/campaigns.py": "a28377adfd8584aff32992ef15513948ebd64f45569299e6bda134f3e1546c7f",
+      "local_sim/cancellation.py": "7d08ce1fb249e155335f57ee85b2ec3595beafee20df2c391c7e9c747935542e",
+      "local_sim/cli.py": "6d14ebc9d840190cc77440835696dff7c7af0734a5b5ed3b1fc71e188654fd8e",
+      "local_sim/config.py": "07e0d3e3555827f90781511dc951591bf5a17a258f3c4850fb6f4075e285da2d",
+      "local_sim/conversion.py": "a903d6e8b13887cbd88d9773021aaae8574da69b751127a0499c941fbadbb3a2",
+      "local_sim/deck.py": "c8cd5a820aeaee2aa233ed745e5db67f09ae2ac2321ff53bfcb8c78a18decdb1",
+      "local_sim/extract.py": "676852809b9d81abee52a3dd176f92e4fe994d7996456a0d86f60dd0618e0d59",
+      "local_sim/fileio.py": "9f29b556d18f437ba3bfa88287ffa5d0fa500e610e92dc06e3adc0fb88a4d5c1",
+      "local_sim/geometry.py": "775a8600a238edae3f1f1dff46f79a70a6328a108a7bfe4f8408018eab7e4b3b",
+      "local_sim/literature_validation.py": "abf356558e47d5d13c1c677fc9c70495c25213f2772f105ada74801dc4d8ff77",
+      "local_sim/materials.py": "b694357d59ac757d1e2288670b5a134c4bc97c1dc7a849265708d038cf88bdd1",
+      "local_sim/monitoring.py": "375962756d000c465bf9ec33524232684f52ec54c2995202cad92c41a7410f32",
+      "local_sim/optimisation.py": "970805dafccbecaa75b5186158a0250f9ccb88f4ce8120ca7793d296a3c7be1c",
+      "local_sim/pipeline.py": "fbd0720ab896b1c55b809a63fca743ccac7dd7a8888746a5e753ede9d2c4e390",
+      "local_sim/preflight.py": "3372cc4a534c4f1eec1197b3a015a222462f6769dc6d3859f7597c9116cbe45d",
+      "local_sim/reference_suite.py": "f1204b521ff750669b82791b8211debc470002dc7fb08fd7a517282def16203b",
+      "local_sim/report.py": "3b4fdc87b203e76da4c8497f2e7b434171b643249769ec9bf6ca652059409360",
+      "local_sim/results.py": "d157f240441e84177e9cbdd222fb9771288c74deb8a3b16f966073fcc468f6f9",
+      "local_sim/solver.py": "8f101f9a046937cc71cfdcf67233d982c34869ff8d4065d1a05f9dabc365c7af",
+      "local_sim/verification.py": "3223d7eea159faddc2489919c490d75e34fca27baa2bbc2c3fb61dbf3483e210",
+      "local_sim/web.py": "10d54ee956aa8b735a5267344a761fbea4615fea5e16806b5ff255f2ea867506",
+      "scripts/run_validation_study.py": "952201f5e33379e0e79cdbde7d9e86f6da99989c97c4f9ecc480488f2ddca1df"
+    }
+  },
+  "sensitivity_checks": [
+    {
+      "kind": "mesh",
+      "anchor_id": "llnl_sample_07",
+      "candidate_id": "llnl_sample_07_mesh",
+      "relative_change": -0.022247952436470708,
+      "limit": 0.1,
+      "passed": true
+    },
+    {
+      "kind": "time_step",
+      "anchor_id": "llnl_sample_07",
+      "candidate_id": "llnl_sample_07_time_step",
+      "relative_change": -1.4864718074214522e-06,
+      "limit": 0.05,
+      "passed": true
+    },
+    {
+      "kind": "rate",
+      "anchor_id": "llnl_sample_07",
+      "candidate_id": "llnl_sample_07_rate",
+      "relative_change": 7.538808998330815e-05,
+      "limit": 0.05,
+      "passed": true
+    }
+  ],
+  "finished_utc": "2026-10-16T02:08:07.933860+00:00",
+  "all_native_jobs_completed": true
+}

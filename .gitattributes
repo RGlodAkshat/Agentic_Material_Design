@@ -20,3 +20,5 @@
 # Preserve native fixed-width padding and original archive formatting.
 results/** -whitespace
 legacy/** -whitespace
+# Validation downloads are SHA-256 verified; preserve their exact native bytes.
+results/validation_20261016/** -text

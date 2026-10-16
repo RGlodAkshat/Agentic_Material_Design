@@ -13,6 +13,8 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 $PythonExe = Join-Path $RepoRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path $PythonExe)) { throw 'Run scripts/setup_windows.ps1 first to create the Python environment.' }
+& $PythonExe -X utf8 (Join-Path $PSScriptRoot 'ensure_local_llm.py')
+# An unavailable optional model must not prevent access to saved runs or manual simulations.
 
 # Reuse an existing current website, or replace an idle pre-Agent server. Never
 # stop another application or interrupt a solver, campaign or model response.

@@ -190,6 +190,25 @@ class WebServerTests(unittest.TestCase):
                 self.assertIn(code, (403, 404))
         self.assertFalse(self.app.jobs.exists())
 
+    def test_rejected_post_with_delayed_body_returns_403_without_windows_reset(self):
+        payload = json.dumps({"request": self.tiny_case()}).encode()
+        connection = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=3)
+        try:
+            connection.putrequest("POST", "/api/jobs", skip_host=True)
+            connection.putheader("Host", "attacker.example")
+            connection.putheader("Content-Type", "application/json")
+            connection.putheader("Content-Length", str(len(payload)))
+            connection.endheaders()
+            # Model separate network packets: rejection occurs before body send.
+            time.sleep(.03)
+            connection.send(payload)
+            response = connection.getresponse()
+            self.assertEqual(response.status, 403)
+            self.assertIn("localhost requests only", json.loads(response.read())["error"]["message"])
+        finally:
+            connection.close()
+        self.assertFalse(self.app.jobs.exists())
+
     def test_real_async_preparation_produces_mesh_and_persists_without_fake_results(self):
         identifier, detail = self.prepare()
         self.assertFalse(detail["read_only"])

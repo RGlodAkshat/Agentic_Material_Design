@@ -7,6 +7,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 
 from local_sim.agent import AgentService
 from local_sim.agent_analysis import compare_runs, read_history
@@ -300,6 +301,72 @@ class AgentTests(unittest.TestCase):
         service = AgentService(self.app, self.store.root, provider=provider or FakeProvider())
         self.app._agent = service
         return service
+
+    def test_selected_run_is_read_before_first_answer_even_in_chat_without_model_tools(self):
+        key = self.app.submit(request(), "run")["id"]
+        self.wait(lambda: self.app.state(key), lambda item: item["worker_stopped"])
+        provider = FakeProvider()
+        service = self.service(provider)
+        turn = service.new_turn("Hi bro can you check this out and tell me tf happened in this test.", run_id=key, mode="chat")
+        done = self.wait(lambda: self.store.read("turns", turn["id"]), lambda item: item["worker_stopped"])
+        context = done["selected_run_context"]
+        self.assertEqual(done["status"], "completed")
+        self.assertEqual(done["model_calls"], 1)
+        self.assertEqual(done["tool_calls"], 1)  # Deterministic read, no model tool call.
+        self.assertEqual(context["run_id"], key)
+        self.assertEqual(context["load_status"], "loaded")
+        self.assertEqual(context["metrics"]["peak_contact_force_n"], 12.5)
+        self.assertEqual(context["metric_display"]["maximum_compression_mm"], "0.25 mm")
+        self.assertEqual(context["numerical_status"], "checks_incomplete")
+        self.assertFalse(context["experimental_validation"])
+        self.assertEqual(context["request"]["specimen"]["samples_per_cell"], 6)
+        self.assertNotIn("compression", context["resolved"])
+        message = provider.messages[0][-1]
+        self.assertEqual(message["role"], "user")
+        self.assertIn('"peak_contact_force_n": 12.5', message["parts"][0]["text"])
+        self.assertEqual(message["parts"][-1]["text"], "Hi bro can you check this out and tell me tf happened in this test.")
+        self.assertTrue(any(event.get("automatic") and event.get("kind") == "observation" and event.get("run_id") == key for event in done["events"]))
+        self.assertEqual(len(self.tracked), 1)  # Reading never submits another solver.
+
+        # A fresh unattached question must not reuse this run's snapshot.
+        provider.replies.append({"text": "Hello.", "calls": [], "tokens": 1})
+        followup = service.new_turn("Hello", session_id=turn["session_id"])
+        done = self.wait(lambda: self.store.read("turns", followup["id"]), lambda item: item["worker_stopped"])
+        self.assertNotIn("selected_run_context", done)
+        self.assertEqual(done["tool_calls"], 0)
+        self.assertNotIn("SELECTED RUN EVIDENCE", json.dumps(provider.messages[-1]))
+
+    def test_selected_prepared_and_failed_runs_do_not_invent_results(self):
+        provider = FakeProvider([{"text": "No solver results yet.", "calls": [], "tokens": 1}] * 2)
+        service = self.service(provider)
+        for action, status in (("prepare", "prepared"), ("run", "failed")):
+            self.fail_first = action == "run"
+            self.tracked.clear()
+            key = self.app.submit(request(), action)["id"]
+            self.wait(lambda: self.app.state(key), lambda item: item["worker_stopped"])
+            turn = service.new_turn("What happened?", run_id=key)
+            done = self.wait(lambda: self.store.read("turns", turn["id"]), lambda item: item["worker_stopped"])
+            context = done["selected_run_context"]
+            self.assertEqual(context["load_status"], "loaded")
+            self.assertEqual(context["state"]["status"], status)
+            self.assertEqual(context["metrics"], {})
+            if status == "failed":
+                self.assertIn("A preserved failed case", json.dumps(context["state"]))
+            self.assertEqual(len(self.tracked), 1)
+
+    def test_selected_run_read_error_is_explicit_without_substituting_another_run(self):
+        key = self.app.submit(request(), "prepare")["id"]
+        self.wait(lambda: self.app.state(key), lambda item: item["worker_stopped"])
+        provider = FakeProvider()
+        service = self.service(provider)
+        with patch.object(self.app, "run_detail", side_effect=FileNotFoundError("Recorded results were removed")) as read:
+            turn = service.new_turn("Explain this test", run_id=key)
+            done = self.wait(lambda: self.store.read("turns", turn["id"]), lambda item: item["worker_stopped"])
+        self.assertEqual(done["selected_run_context"]["load_status"], "failed")
+        self.assertEqual(done["selected_run_context"]["run_id"], key)
+        self.assertIn("Recorded results were removed", provider.messages[0][-1]["parts"][0]["text"])
+        self.assertTrue(any(event["kind"] == "tool_error" for event in done["events"]))
+        read.assert_called_once_with(key)
 
     def test_chat_calls_tools_manually_and_memory_persists_across_sessions(self):
         provider = FakeProvider([function_reply("remember_note", {"note": "Prioritise impact resistance."}), {"text": "Preference saved.", "calls": [], "tokens": 10}])

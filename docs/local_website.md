@@ -297,6 +297,15 @@ requires appropriate numerical sensitivity and experimental calibration.
 
 ## Research Agent
 
+The dropdown also supports **Qwen3.5 4B · Local (Q4_K_M)** through Ollama.
+Its memory, file, evidence and simulation tools run on this machine, with no
+automatic cloud fallback. Web research is disabled for local Qwen. Follow
+[local installation and demo prompts](local_llm.md); the normal Windows launcher
+starts the local runtime when needed. Every chat loads the editable
+[mechanical interpretation guide](agent_mechanics.md). The following thinking
+level details apply to Gemini; local Auto/Fast disable extended thinking and
+local Reasoning enables it with a larger bounded output budget.
+
 The **LLM model** and **Thinking effort** selectors apply to the next chat or
 on-demand research request. Supported choices are Gemini 3.6 Flash, Gemini 3.8
 Flash, Gemini 3.1 Pro (`gemini-3.1-pro-preview`) and Gemini 3.5 Flash-Lite.
@@ -334,8 +343,8 @@ optimisation. It gives the model no general shell or unrestricted solver access.
 
 ### Chat, evidence and memory
 
-Install `requirements-llm.txt` and configure Vertex ADC using the README's Gemini
-instructions. The provider reads `.env` for each request, explicitly selects the
+For Gemini, install `requirements-llm.txt` and configure Vertex ADC using the README's Gemini
+instructions. For local chat, use `scripts/setup_local_llm.ps1`. The provider reads `.env` for each request, explicitly selects the
 inference project, and never uses a model/project fallback. Local file import and
 manually reviewed campaigns remain available if Gemini is unconfigured.
 
@@ -379,7 +388,13 @@ empty rows in the chat list. The browser remembers draft text, mode, attachments
 and selected run separately for each chat, as well as the last opened chat.
 The shared Markdown memory continues into new conversations. On phones the
 chat history opens as a drawer, with the composer remaining visible. Responses
-can be copied and their charts/source reports opened without leaving chat.
+can be copied. Requested history and comparison charts render directly above
+the explanation in the same chat, including while the reply is streaming.
+Existing saved chart messages use the same inline layout after refresh.
+Each card includes units, recorded min/max statistics, sample-count/source notes,
+and **Expand chart**, **Download SVG** and **Download data** controls. Legends and
+keyboard sample inspection remain interactive. Source reports are available
+without leaving chat.
 
 Memory is ordinary Markdown at `runs/web/_agent/memory.md`, editable in **Files
 & memory** or your editor. Previous versions are retained in `memory_history/`.
@@ -460,8 +475,9 @@ results. It cannot guarantee completion within that time.
 
 Tick the approval checkbox, then **Approve & run** or **Approve & prepare**.
 Approval binds the exact cases and budgets; duplicate approval cannot enqueue
-them again. The model has no approval or execution-control tool. One candidate
-runs at a time using the existing CPU solver's thread setting; waiting campaigns
+them again. In Chat mode, an explicitly selected **Run within limits** message
+can also approve one campaign through the server-checked execution envelope.
+The model cannot increase that message's caps. One candidate runs at a time using the existing CPU solver's thread setting; waiting campaigns
 do not cancel independent manual runs. Cases link to the ordinary Results screen,
 including its terminal, recorded curves and artifact downloads.
 
@@ -481,12 +497,54 @@ reconciled so a finished/previously submitted case is not repeated. An interrupt
 native case is retained as failed rather than restarted inside the same campaign.
 Inspect it and create a fresh reviewed campaign if a retry is appropriate.
 
+### Live studies inside chat
+
+The composer selects **Review before running** or **Run within limits**. Review
+is the default on page load and for API calls omitting `execution`. The selected
+settings are stored on the user message and its turn before any model tool runs.
+The compact tools are `run_simulations` (exact import/example/JSON source),
+`plan_optimisation` (baseline, one supported variable, explicit objective, target
+in native metric units and maximum evaluations), `start_campaign`, and
+`cancel_campaign`. Complex multi-variable drafts remain supported by
+`create_optimisation` and the manual builder.
+
+An execution-enabled message permits at most one campaign, bounded by all six
+message caps. A search may use fewer evaluations than the composer cap. Exact
+input revision checks, workload sampling and the single shared solver worker
+remain authoritative. Identical compact-tool retries reuse their saved draft;
+repeated starts do not create duplicate native submissions. Cancelling the model
+during preflight prevents admission. Cancelling an already launched simulation
+requires **Cancel study**, which stops only that campaign's worker and queue.
+Research and Run analysis cannot grant execution or control it through model tools.
+
+Cards appear as soon as a tool attaches a study, while the model may still be
+answering. They independently poll genuine campaign records and native progress,
+and reconnect when the conversation is reloaded. No additional model calls are
+spent waiting for the solver. Exact meshes and per-case measured results appear
+in expandable sections. Native log tails can follow the current run or a selected
+recorded run. Inputs, objective, target, constraints, quality policy, fixed design
+grid, all limits and stop reasons stay inspectable. Pause finishes the current
+case before waiting; Cancel stops current work and prevents subsequent cases.
+
+**Actions & observations** retains public model action updates and server tool
+outcomes. Raw provider thought parts and thought signatures are not displayed or
+saved as chat explanations. Progress and ETA are reported only when actual native
+output supports them. The engine percentage measures simulated physical time,
+not total wall time. A generic model request-limit answer no longer hides the
+last validation error or the attached campaign controls.
+
+Chat execution defaults are three cases, 120 seconds per case, 300 seconds total,
+5,000 nodes, 10,000 triangles and 121 frames. The advanced campaign builder retains
+its larger defaults; such a draft cannot silently exceed a message envelope.
+To change approved inputs or limits, make a new draft and approve it. Unfinished
+campaigns never resume themselves after a server restart.
+
 ### Architecture and local records
 
 ```mermaid
 flowchart LR
     UI[Agent workspace] --> API[Local HTTP API]
-    API --> Chat[Bounded Gemini tool loop]
+    API --> Chat[Bounded local Qwen or Gemini tool loop]
     Chat --> Evidence[Run artifacts and catalogue]
     Chat --> Records[Markdown memory and JSON records]
     Chat --> Draft[Campaign draft]
@@ -498,7 +556,7 @@ flowchart LR
 ```
 
 `local_sim/agent.py` owns conversations and the allowlisted tool dispatcher;
-`agent_llm.py` is the optional Vertex adapter. `agent_storage.py` handles atomic
+`agent_execution.py` captures message permissions and adapts compact run/import/optimisation tools to the real campaign worker; `agent_llm.py` is the optional Vertex adapter and model catalogue. `local_llm.py` routes explicit selections and adapts loopback Ollama tool calls; it never silently falls back to cloud. `docs/agent_mechanics.md` supplies an automatically loaded interpretation reference. `agent_storage.py` handles atomic
 JSON records/versioned memory; `agent_imports.py` parses files;
 `agent_analysis.py` reads numerical evidence; `campaigns.py` owns approval,
 budgets, scheduling and recovery. The existing `web.py`, pipeline, monitoring
@@ -509,8 +567,9 @@ Agent state lives under the selected job root's `_agent/`: `sessions/`, `turns/`
 `imports/`, `campaigns/`, `memory.md` and `memory_history/`. Ordinary solver jobs
 keep their existing `<run-id>/run/` artifacts. `runs/` and `.env` remain excluded
 from Git. A separate `--jobs-root` creates an independent memory/archive.
-Selected chat context is sent to your configured Vertex project; simulation
-execution and archived records remain on this machine.
+With local Qwen, chat context stays on this machine. Selecting Gemini sends
+selected context to the configured Vertex project. Simulation execution and
+archived records remain on this machine.
 
 ### Test chat, imports and exact batches
 
@@ -761,7 +820,7 @@ failed; they are not resumed or labelled as successful results. Curated
 | `GET /api/agent/research`, `/research/<id>` | Retained literature reports and actual source/support metadata |
 | `POST /api/agent/optimisations` | Create `{title, specification, budgets}` as a bounded optimisation draft; ordinary campaign controls approve and execute it |
 | `GET /api/agent/bootstrap` | Agent configuration, session/import/campaign summaries and memory |
-| `POST /api/agent/chat` | Start a contextual bounded response with `mode: chat/research/analysis`, optional `session_id`, `run_id`, `import_ids` and `llm`; poll `GET /api/agent/turns/<id>` |
+| `POST /api/agent/chat` | Start a contextual bounded response with `mode: chat/research/analysis`, optional `session_id`, `run_id`, `import_ids`, `llm` and `execution: {policy: review/run, budgets: {...}}`; poll `GET /api/agent/turns/<id>` |
 | `POST /api/agent/sessions/<id>/rename` | Rename with `{title}`; custom names survive subsequent messages |
 | `POST /api/agent/sessions/<id>/delete`, `/restore` | Undoable removal from the chat list; deletion refuses an active response and preserves independent evidence |
 | `POST /api/agent/turns/<id>/cancel` | Stop subsequent agent calls after the current request/tool returns |

@@ -184,6 +184,45 @@ class GeminiSDKSelectionTests(unittest.TestCase):
         self.assertIsNotNone(kwargs["config"].tools[0].google_search)
         self.assertFalse(kwargs["config"].tools[0].function_declarations)
 
+    def test_gemini_stream_keeps_public_text_usage_calls_and_signatures(self):
+        from google.genai import types
+        deltas = []
+        chunks = [
+            types.GenerateContentResponse(candidates=[types.Candidate(content=types.Content(role="model", parts=[
+                types.Part(text="Private thought", thought=True), types.Part(text="Measured ")]))]),
+            types.GenerateContentResponse(candidates=[types.Candidate(content=types.Content(role="model", parts=[
+                types.Part(text="force.")]))]),
+            types.GenerateContentResponse(candidates=[types.Candidate(content=types.Content(role="model", parts=[
+                types.Part(function_call=types.FunctionCall(name="read_run", args={"run_id": "baseline-gyroid"}, id="call-1"), thought_signature=b"signed")]),
+                finish_reason="STOP")], usage_metadata=types.GenerateContentResponseUsageMetadata(total_token_count=123))]
+        with patch.object(self.provider, "settings", return_value=self.settings), \
+             patch("google.genai.Client") as client_factory, \
+             patch("google.auth.default", return_value=(Mock(), None)), \
+             patch("google.auth.transport.requests.Request"):
+            client = client_factory.return_value.__enter__.return_value
+            client.models.generate_content_stream.return_value = iter(chunks)
+            result = self.provider.generate([], "Use evidence", [], on_text=deltas.append)
+        self.assertEqual(deltas, ["Measured ", "force."])
+        self.assertEqual(result["text"], "Measured force.")
+        self.assertEqual(result["tokens"], 123)
+        self.assertEqual(result["calls"], [{"name": "read_run", "args": {"run_id": "baseline-gyroid"}, "id": "call-1"}])
+        self.assertTrue(result["content"]["parts"][-1]["thought_signature"])
+        client.models.generate_content.assert_not_called()
+        self.assertTrue(client.models.generate_content_stream.call_args.kwargs["config"].automatic_function_calling.disable)
+
+    def test_cancelled_or_incomplete_gemini_stream_cannot_return_tools(self):
+        from google.genai import types
+        chunk = types.GenerateContentResponse(candidates=[types.Candidate(content=types.Content(role="model", parts=[
+            types.Part(function_call=types.FunctionCall(name="read_run", args={"run_id": "baseline-gyroid"}))]))])
+        for cancelled, message in ((lambda: False, "before completion"), (lambda: True, "cancelled")):
+            with patch.object(self.provider, "settings", return_value=self.settings), \
+                 patch("google.genai.Client") as client_factory, \
+                 patch("google.auth.default", return_value=(Mock(), None)), \
+                 patch("google.auth.transport.requests.Request"):
+                client_factory.return_value.__enter__.return_value.models.generate_content_stream.return_value = iter([chunk])
+                with self.assertRaisesRegex(RuntimeError, message):
+                    self.provider.generate([], "Use evidence", [], on_text=lambda _: None, cancelled=cancelled)
+
 
 if __name__ == "__main__":
     unittest.main()

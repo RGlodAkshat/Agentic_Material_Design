@@ -23,9 +23,10 @@ export function initChatUI(context){
     updateContext();updateMode();rememberSession(record?.id);closeChats();
   }
   function updateMode(){
+    if($('chat-mode').selectedOptions[0]?.disabled)$('chat-mode').value='chat';
     const mode=$('chat-mode').value;
+    document.dispatchEvent(new Event('agent-mode-updated'));
     $('chat-message').placeholder=mode==='research'?'Research a material, compare publications, or ask a follow-up...':mode==='analysis'?'Ask about this run’s inputs, curves, numerical checks, or logs...':'Ask about your materials, runs, or next experiment...';
-    $('composer-note').textContent=mode==='research'?'Research mode can search public sources. Selected context is sent to Gemini.':mode==='analysis'?'Uses your selected saved run. Campaigns still require your approval.':'Campaigns start only after your approval. Ctrl+Enter to send.';
   }
   function updateContext(){
     const box=$('composer-chips');box.replaceChildren();

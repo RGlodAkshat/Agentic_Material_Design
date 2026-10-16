@@ -2,6 +2,7 @@ const chapters = [
   {id: 'inputs', label: 'Inputs & workflow', kicker: 'CHAPTER 01 · DEFINE AND READ AN EXPERIMENT'},
   {id: 'mathematics', label: 'Mathematics', kicker: 'CHAPTER 02 · UNDERSTAND THE FORMULATION'},
   {id: 'implementation', label: 'Code & implementation', kicker: 'CHAPTER 03 · FOLLOW THE SOURCE CODE'},
+  {id: 'validation', label: 'Validation & evidence', kicker: 'CHAPTER 04 · CHECK THE EVIDENCE'},
 ];
 const $ = id => document.getElementById(id);
 const clean = text => String(text).normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();

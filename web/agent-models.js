@@ -12,10 +12,13 @@ export function getModelSelection(){
   return {model:$('agent-model').value,effort:$('agent-effort').value};
 }
 
+export function selectedModelAvailable(){return models.find(item=>item.id===$('agent-model').value)?.available!==false}
+
 export function llmLabel(selection){
-  if(!selection)return 'Gemini';
+  if(!selection)return 'Agent';
   const label=models.find(item=>item.id===selection.model)?.label||selection.model;
-  return label+' · '+(selection.effort==='auto'?'Auto effort':selection.effort[0].toUpperCase()+selection.effort.slice(1)+' effort');
+  const option=models.find(item=>item.id===selection.model);
+  return label+' · '+(option?.effort_labels?.[selection.effort]||(selection.effort==='auto'?'Auto effort':selection.effort[0].toUpperCase()+selection.effort.slice(1)+' effort'));
 }
 
 export function initModelSettings(provider){
@@ -33,9 +36,10 @@ export function initModelSettings(provider){
   try{saved=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}
   for(const item of models){
     const option=document.createElement('option');option.value=item.id;
-    option.textContent=item.label;option.title=item.default?'Configured default: '+item.label:item.description;modelSelect.append(option);
+    option.textContent=item.label+(item.available===false?' · Unavailable':'');option.title=item.available===false?item.availability_message:item.description;modelSelect.append(option);
   }
-  const chosen=models.find(item=>item.id===saved?.model)||models.find(item=>item.id===provider.model)||models[0];
+  const configured=models.find(item=>item.id===provider.model);
+  const chosen=configured?.provider==='ollama'&&saved?.default_model!==provider.model?configured:models.find(item=>item.id===saved?.model)||configured||models[0];
   modelSelect.value=chosen.id;
   updateEfforts(saved?.model===chosen.id?saved.effort:provider.effort||'auto');
   modelSelect.onchange=()=>{updateEfforts(effortSelect.value);save()};
@@ -44,17 +48,26 @@ export function initModelSettings(provider){
 
   function updateEfforts(preferred){
     const current=models.find(item=>item.id===modelSelect.value);effortSelect.replaceChildren();
-    for(const value of current.efforts){const option=document.createElement('option');option.value=value;option.textContent=effortLabels[value]||value;effortSelect.append(option)}
+    for(const value of current.efforts){const option=document.createElement('option');option.value=value;option.textContent=current.effort_labels?.[value]||effortLabels[value]||value;effortSelect.append(option)}
     effortSelect.value=current.efforts.includes(preferred)?preferred:'auto';
   }
   function describe(){
     const current=models.find(item=>item.id===modelSelect.value),selection=getModelSelection();
-    $('agent-model-note').textContent=current.description+' '+effortNotes[selection.effort]+' Applies to the next chat or research request; running responses keep their settings.';
-    modelSelect.title=current.description;effortSelect.title=effortNotes[selection.effort];
-    $('agent-provider').textContent=llmLabel(selection)+' · Vertex ADC';
+    const note=current.effort_notes?.[selection.effort]||effortNotes[selection.effort];
+    $('agent-model-note').textContent=(current.available===false?current.availability_message+' ':current.description+' ')+note+' Applies to the next message; running responses keep their settings.';
+    modelSelect.title=current.description;effortSelect.title=note;
+    $('agent-provider').textContent=llmLabel(selection)+(current.provider==='ollama'?' · On this computer':' · Vertex ADC');
+    $('agent-provider-dot').classList.toggle('available',current.available!==false);
+    const local=current.provider==='ollama';
+    const research=$('chat-mode').querySelector('option[value="research"]');
+    if(research)research.disabled=local;
+    if(local&&$('chat-mode').value==='research')$('chat-mode').value='chat';
+    const privacy=$('agent-privacy-note');
+    if(privacy)privacy.textContent=local?'Runs on this computer. Web research unavailable; attach files or saved runs.':'Selected context is sent to Gemini through Vertex ADC.';
+    document.dispatchEvent(new Event('agent-model-updated'));
   }
   function save(){
-    try{localStorage.setItem(storageKey,JSON.stringify(getModelSelection()))}catch{}
+    try{localStorage.setItem(storageKey,JSON.stringify({...getModelSelection(),default_model:provider.model}))}catch{}
     describe();
   }
 }

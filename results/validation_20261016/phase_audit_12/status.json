@@ -1,0 +1,10 @@
+{
+  "contract_version": 1,
+  "status": "failed",
+  "updated_at": "2026-10-16T01:49:07.993445+00:00",
+  "error": {
+    "type": "ValueError",
+    "message": "TPMS projection encountered a constrained stationary point"
+  },
+  "experimental_validation": false
+}

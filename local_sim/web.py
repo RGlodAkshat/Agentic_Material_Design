@@ -453,6 +453,43 @@ class Handler(BaseHTTPRequestHandler):
             traceback.print_exc()
         self._send({"error": {"type": type(error).__name__, "message": message}}, status=code)
 
+    def _turn_stream(self, key):
+        # Validate before committing SSE headers, including on reconnect.
+        agent = self.app.agent
+        agent.turn_snapshot(key)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache, no-transform")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+        previous, heartbeat = None, time.monotonic()
+        deadline = time.monotonic() + 1800
+        self.connection.settimeout(5)
+        try:
+            while time.monotonic() < deadline:
+                snapshot = agent.turn_snapshot(key)
+                # Full context remains available via the JSON endpoint. Avoid
+                # retransmitting its scientific snapshot on every text delta.
+                snapshot.pop("selected_run_context", None)
+                payload = json.dumps(snapshot, allow_nan=False)
+                if payload != previous:
+                    self.wfile.write(("event: turn\ndata: " + payload + "\n\n").encode("utf-8"))
+                    self.wfile.flush()
+                    previous, heartbeat = payload, time.monotonic()
+                elif time.monotonic() - heartbeat >= 10:
+                    self.wfile.write(b": heartbeat\n\n")
+                    self.wfile.flush()
+                    heartbeat = time.monotonic()
+                if snapshot["worker_stopped"]:
+                    break
+                time.sleep(.12)
+        except (OSError, TimeoutError):
+            # Closing a tab only detaches its stream; the user's worker survives.
+            pass
+        finally:
+            self.close_connection = True
+
     def do_GET(self):
         try:
             self._trusted()
@@ -461,7 +498,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._file(self.app.web / "index.html")
             if path == "/agent":
                 return self._file(self.app.web / "agent.html")
-            if path in ("/guide", "/guide/inputs", "/guide/mathematics", "/guide/implementation"):
+            if path in ("/guide", "/guide/inputs", "/guide/mathematics", "/guide/implementation", "/guide/validation"):
                 return self._file(self.app.web / "guide.html")
             if path.startswith("/assets/"):
                 target = (self.app.web / path[8:]).resolve()
@@ -474,7 +511,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send({"runs": self.app.list_runs(), "solver": self.app.solver_status()})
             if path == "/api/references":
                 return self._send(_json(self.app.root / "results/parameter_pipeline/reference_suite/suite.json", {"cases": [], "passed": None}))
+            if path == "/api/validation":
+                from .validation_evidence import read_index
+                return self._send(read_index(self.app.root))
+            if path.startswith("/api/validation/artifacts/"):
+                from .validation_evidence import evidence_path
+                target = evidence_path(self.app.root, path[len("/api/validation/artifacts/"):])
+                return self._file(target, attachment=target.suffix not in (".html", ".png", ".svg"))
             if path.startswith("/api/agent/"):
+                stream = re.fullmatch(r"/api/agent/turns/([a-f0-9]{12})/stream", path)
+                if stream:
+                    return self._turn_stream(stream[1])
                 return self._send(self.app.agent.get(path[len("/api/agent/"):]))
             match = re.fullmatch(r"/api/runs/([^/]+)(?:/(.*))?", path)
             if not match:
@@ -514,7 +561,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            self._trusted()
+            try:
+                self._trusted()
+            except PermissionError:
+                # HTTPConnection sends headers and body separately. Closing an
+                # HTTP/1.0 socket with unread request bytes can reset the Windows
+                # connection before its 403 reaches the client. Drain only a
+                # bounded declared payload; never parse or dispatch rejected data.
+                previous_timeout = self.connection.gettimeout()
+                try:
+                    size = int(self.headers.get("Content-Length", "0"))
+                    if 0 < size <= 1_048_576 and not self.headers.get("Transfer-Encoding"):
+                        self.connection.settimeout(1)
+                        self.rfile.read(size)
+                except (ValueError, OSError):
+                    pass
+                finally:
+                    self.connection.settimeout(previous_timeout)
+                raise
             body = self._body()
             path = urlsplit(self.path).path
             if path.startswith("/api/agent/"):

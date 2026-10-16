@@ -1,0 +1,5 @@
+case,published_sample,status,reference_modulus_mpa,readout_uncertainty_mpa,simulated_modulus_mpa,signed_error_percent,shell_relative_density,published_nominal_relative_density,experimental_validation
+llnl_sample_01,1,completed,400.0,100,123.95556333398041,-69.01110916650491,0.02342354801557766,0.031,False
+llnl_sample_07,7,completed,1080.0,100,772.5196474062612,-28.47040301793877,0.06191624525451029,0.075,False
+llnl_sample_10,10,completed,2850.0,100,2508.7212859450656,-11.974691721225772,0.13262412886420072,0.15,False
+llnl_sample_13,13,completed,8720.0,100,7331.942911180457,-15.918085880958067,0.2840964060316029,0.3,False

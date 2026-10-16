@@ -3,7 +3,10 @@
 The active application is a local finite-element research workspace. Its Python
 HTTP server serves static JavaScript/CSS, accepts parameterized cases, and runs
 OpenCourant in a single background worker. There is no frontend build, database,
-hosted backend, AI API or GPU compute dependency.
+hosted backend, AI API or GPU compute dependency for manual simulations. The
+optional Agent can use local Qwen through GPU-accelerated Ollama or Gemini
+through Vertex ADC. `local_sim/local_llm.py` routes explicit model selections;
+`agent.py` dispatches tools and loads `docs/agent_mechanics.md` as a reference.
 
 ## Follow a simulation through the code
 

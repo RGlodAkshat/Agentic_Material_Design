@@ -1,0 +1,110 @@
+{
+  "benchmark": "dkt18_slender_cantilever",
+  "passed": true,
+  "specification": {
+    "youngs_modulus_mpa": 2200.0,
+    "poissons_ratio": 0.3,
+    "density_kg_m3": 1150.0,
+    "length_mm": 12.0,
+    "width_mm": 0.6,
+    "thickness_mm": 0.15,
+    "tip_displacement_mm": 0.04,
+    "loading_duration_s": 0.03,
+    "hold_duration_s": 0.01,
+    "longitudinal_cells": 8,
+    "width_cells": 2,
+    "time_step_scale": 0.3
+  },
+  "metrics": {
+    "analytical_tip_stiffness_n_mm": 0.0006445312499999999,
+    "analytical_final_force_n": 2.5781249999999996e-05,
+    "measured_final_force_n": 2.6223486524064176e-05,
+    "measured_final_stiffness_n_mm": 0.0006555871631016044,
+    "analytical_work_j": 5.15625e-10,
+    "measured_internal_energy_j": 5.245761283422459e-10,
+    "force_relative_error": 0.017153416690974144,
+    "internal_energy_relative_error": 0.01735976405768902,
+    "energy_balance_relative_error": 2.1129696962154874e-07,
+    "final_tip_displacement_mm": 0.04
+  },
+  "checks": {
+    "force_relative_error": {
+      "value": 0.017153416690974144,
+      "limit": 0.05,
+      "passed": true
+    },
+    "internal_energy_relative_error": {
+      "value": 0.01735976405768902,
+      "limit": 0.05,
+      "passed": true
+    },
+    "energy_balance_relative_error": {
+      "value": 2.1129696962154874e-07,
+      "limit": 0.01,
+      "passed": true
+    },
+    "requested_end_time": {
+      "passed": true
+    },
+    "prescribed_tip_displacement": {
+      "passed": true
+    }
+  },
+  "scope": "Elastic DKT18 shell bending, rotational degrees of freedom, clamped boundary and reaction-force conversion",
+  "limitations": "Euler-Bernoulli beam limit approximates this narrow shell strip; no plasticity, contact or Gyroid convergence proof",
+  "experimental_validation": false,
+  "solver": {
+    "solver": "OpenCourant",
+    "release": "latest-20261011",
+    "installation": {
+      "release": "latest-20261011",
+      "architecture": "win64",
+      "url": "https://github.com/OpenCourant/OpenCourant/releases/download/latest-20261011/OpenCourant_win64.zip",
+      "sha256": "6d0ea8b43b68aa12f0a2787b339384a554978cbb65a5d3dbaf1e40598f02e7e6"
+    },
+    "target": "win64",
+    "threads": 1,
+    "runs": [
+      {
+        "tool": "starter",
+        "executable": "starter_win64.exe",
+        "executable_sha256": "606b8d9785bb79305ede5e1467fff6e07331678ae619fe9d4e118df6c5c1309e",
+        "elapsed_s": 0.44231800000125077,
+        "exit_code": 0
+      },
+      {
+        "tool": "engine",
+        "executable": "engine_win64_impi.exe",
+        "executable_sha256": "1ad10e75072e031e562660cb2567848c91248ff05aedaf071b45512b35438bc6",
+        "elapsed_s": 19.483741299998655,
+        "exit_code": 0
+      }
+    ],
+    "solver_completed": true,
+    "executed_input_sha256": {
+      "shell_cantilever_0000.rad": "3078d0a311190020cbdc45ebcd719ef2f28072d4d94e7bf984c440d1a73b2769",
+      "shell_cantilever_0001.rad": "f74ceb6e1e3c19faaa87dcccae0e511c8485af569b4a0e40b3cedf05e0ff2eb3"
+    },
+    "history_conversion": {
+      "status": "unmodified_native_converter",
+      "observed_suffix_bytes": [],
+      "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+      "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+      "diagnosis": "No observed defective suffix; native CSV bytes and numeric values are unchanged",
+      "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+      "warning": null,
+      "corrected_impulse_columns": [],
+      "normalized_label_columns": [],
+      "raw_csv": null,
+      "raw_csv_sha256": "5f6b0759933d42ec9cdc86ae0e59fa4d1375e20b96ce1da4ef0e3349a66e013c",
+      "normalized_csv_sha256": "5f6b0759933d42ec9cdc86ae0e59fa4d1375e20b96ce1da4ef0e3349a66e013c",
+      "titles_file": "shell_cantilever_0001.thy_TITLES",
+      "titles_sha256": "e58bb2e8adffa4a3a2087e166b9955d923868aa2426de25dc6ea60d2c9d67dae",
+      "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+    },
+    "starter_warning_ids": [],
+    "starter_warning_scope": "No Starter warning IDs recorded"
+  },
+  "raw_history": "shell_cantilever_0001.thy.csv",
+  "animation_frame_count": 11
+}

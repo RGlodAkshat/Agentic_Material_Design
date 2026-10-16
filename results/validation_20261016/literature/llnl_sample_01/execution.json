@@ -1,0 +1,54 @@
+{
+  "solver": "OpenCourant",
+  "release": "latest-20261011",
+  "installation": {
+    "release": "latest-20261011",
+    "architecture": "win64",
+    "url": "https://github.com/OpenCourant/OpenCourant/releases/download/latest-20261011/OpenCourant_win64.zip",
+    "sha256": "6d0ea8b43b68aa12f0a2787b339384a554978cbb65a5d3dbaf1e40598f02e7e6"
+  },
+  "target": "win64",
+  "threads": 1,
+  "runs": [
+    {
+      "tool": "starter",
+      "executable": "starter_win64.exe",
+      "executable_sha256": "606b8d9785bb79305ede5e1467fff6e07331678ae619fe9d4e118df6c5c1309e",
+      "elapsed_s": 0.4553191999948467,
+      "exit_code": 0
+    },
+    {
+      "tool": "engine",
+      "executable": "engine_win64_impi.exe",
+      "executable_sha256": "1ad10e75072e031e562660cb2567848c91248ff05aedaf071b45512b35438bc6",
+      "elapsed_s": 55.54414190000534,
+      "exit_code": 0
+    }
+  ],
+  "solver_completed": true,
+  "executed_input_sha256": {
+    "compression_0000.rad": "d7a5018038ace4013db4192d53409f1829a87fe11ac45e668fed64cc9ac5ffdd",
+    "compression_0001.rad": "3981bde5c913114cd78864363a3945aa6e870efd1ebebba30fbeaa414cf53251"
+  },
+  "history_conversion": {
+    "status": "unmodified_native_converter",
+    "observed_suffix_bytes": [],
+    "source_commit": "c58c805696f7364f0efe80b5dd1585f70670232e",
+    "source_url": "https://github.com/OpenCourant/Tools/blob/c58c805696f7364f0efe80b5dd1585f70670232e/output_converters/th_to_csv/src/th_to_csv.c",
+    "diagnosis": "No observed defective suffix; native CSV bytes and numeric values are unchanged",
+    "method": "float32 upstream central difference; one-sided endpoints; no fitting or unit scaling",
+    "warning": null,
+    "corrected_impulse_columns": [],
+    "normalized_label_columns": [],
+    "raw_csv": null,
+    "raw_csv_sha256": "482c37fade80f9a573bbde4b8be95b0c2f5df6b5b16d3984479148411a62265c",
+    "normalized_csv_sha256": "482c37fade80f9a573bbde4b8be95b0c2f5df6b5b16d3984479148411a62265c",
+    "titles_file": "compression_0001.thy_TITLES",
+    "titles_sha256": "19eac73baaa6cfe688b96d2b7da412f0078c186e4b961f08dead082605f1b4ff",
+    "precision_limit": "Differentiates printed native CSV values; six-digit export rounding can add derivative noise"
+  },
+  "starter_warning_ids": [
+    312
+  ],
+  "starter_warning_scope": "312 flags potentially incompatible nodal kinematic conditions. This fixture places all specimen nodes in two parallel rigid-plane groups; their separation stays positive in the prescribed test. The warning is retained, and all other warning IDs require review."
+}

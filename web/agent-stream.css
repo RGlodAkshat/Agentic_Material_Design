@@ -1,0 +1,11 @@
+/* Actual generated text, with subtle activity rather than a delayed typewriter. */
+.agent-live-work{animation:stream-appear .2s ease-out}
+.live-work-header{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:#547087}
+.live-work-header p{margin:0;font-size:12px}
+.live-work-dot{width:7px;height:7px;border-radius:50%;background:#477c8f;flex-shrink:0;animation:stream-breathe 1.4s ease-in-out infinite}
+.live-response{margin:17px 0 22px;overflow-wrap:anywhere}
+.is-writing .live-response::after{content:"";display:inline-block;width:6px;height:15px;margin-left:4px;border-radius:2px;background:#39778a;vertical-align:text-bottom;animation:stream-cursor 1s steps(2,end) infinite}
+@keyframes stream-appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes stream-breathe{50%{opacity:.4;box-shadow:0 0 0 4px #477c8f15}}
+@keyframes stream-cursor{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.agent-live-work,.live-work-dot,.is-writing .live-response::after{animation:none}}
