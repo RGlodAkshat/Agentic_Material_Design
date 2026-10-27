@@ -1,0 +1,29 @@
+{
+  "windows_suite": {
+    "tests": 263,
+    "result": "passed"
+  },
+  "linux_focused_suite": {
+    "tests": 51,
+    "result": "passed",
+    "skipped_optional_cloud_sdk": 4
+  },
+  "real_qwen": {
+    "session_id": "ba7c5f0fcbb4",
+    "prompts": 3,
+    "initial_waiting_count": 2,
+    "all_completed": true,
+    "prior_answer_context_verified": true,
+    "sequential_timestamps_verified": true,
+    "browser_errors": []
+  },
+  "source_sha256": {
+    "local_sim/agent.py": "eea55e9b7322d5ecc27241b3b08a67daf9d9dbbe2494c96780d6965b190d34f3",
+    "web/agent.js": "ca0d366a9c67971544b94ae4d00b05aba6d3315354b956511669059b56a766a5",
+    "web/agent-prompt-queue.js": "bdd5598e3d3412e9ad2c9de0b7b0afdb02eb7783439f22821c2d766a84635b01",
+    "web/agent-chat-ui.js": "1f192bdd4052f87815691c319659af9346a81a651eb7392adc335d8f940d5060",
+    "web/agent.html": "d54b9eb156e64aed414e499fd8829b915360f345e0451df59954e039b9c4610d",
+    "web/agent-focus.css": "2d6ff34d2f7bfe49da08fca99fafcf0f7bab06e6d78d6a199ef0c951a89f04bf",
+    "tests/test_agent_prompt_queue.py": "a67e919eebc1ea6842fd9ae509aab35780ee25acf859e67ba55224378b90f6d7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "web/agent.js": "86c5220c242d15932326349fd6fe2a52f02ac69cd6fa69b4be38652dcec5d2db",
+  "web/agent.html": "5fc0ade92e28a8e4cbde4a1eb94111af02c823fca7beb53b6a5a81ac1e705abe",
+  "web/agent-studies.js": "b27dcddfd24f8e50ad6250a8b77aefcbf302c23a34e4e27def3e33bd5fb7fe87",
+  "local_sim/agent_execution.py": "3313b79ca22cfd28f7c01358e0132bd6f4623677d7b1319867e35e40f3a5d87c",
+  "local_sim/campaigns.py": "5cabd99d7d111d23100a35c76981d48b0ff1f6a3e2afaf901b5462af9bae5708",
+  "local_sim/agent_study.py": "4655b28f58d96b58b78877ca1358d18a104c1de50ff10c1765ec75c7ce19f69e",
+  "tests/test_agent_study.py": "387e555d1da2e2aa1502894f19cd5b2c7dd1adad6bd7378b0a9157bf74329a06",
+  "tests/test_agent_execution.py": "a4a3f1da1455d39f641f39b0dd6a1234e80e1842b215d0e5184adabf9d9a5e6a",
+  "README.md": "4d5b1edbde4dc98365ba0d1952ca554fb8f3920e4a830c2baf2d91276760fe34"
+}

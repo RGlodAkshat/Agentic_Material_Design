@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "name": "Seven-run_PLA_TPMS_impact_-_vali_1bb5201e_trial_06",
+  "test_type": "impact",
+  "loading_axis": "z",
+  "specimen": {
+    "topology": "primitive",
+    "dimensions_mm": [
+      50.0,
+      50.0,
+      45.0
+    ],
+    "cells_per_axis": [
+      1,
+      1,
+      1
+    ],
+    "samples_per_cell": 6,
+    "phase_radians": [
+      0.2,
+      0.4,
+      0.8
+    ],
+    "sampling_grid_points": 343,
+    "shell_wall_thickness_mm": 1.5535520045
+  },
+  "material": {
+    "name": "PLA_ASSUMED_UNCALIBRATED",
+    "model": "elastoplastic",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "plastic_curve": [
+      [
+        0.0,
+        52.0
+      ],
+      [
+        0.02,
+        55.0
+      ],
+      [
+        1.0,
+        55.0
+      ]
+    ],
+    "id": "custom",
+    "calibration_status": "ASSUMED_UNCALIBRATED_NOT_EXPERIMENTALLY_VALIDATED",
+    "experimental_validation": false,
+    "source": "Project reference inputs; not an alloy certificate or measured printed-material curve"
+  },
+  "impact": {
+    "impactor_mass_kg": 1.0,
+    "initial_gap_mm": 0.5,
+    "duration_s": 0.006,
+    "drop_height_mm": 100.0,
+    "initial_velocity_mm_s": 1400.7141035914503,
+    "velocity_source": "equivalent_drop_height_gravity_off_during_solve"
+  },
+  "compression": {
+    "displacement_mm": 2.25,
+    "terminal_strain": 0.05,
+    "loading_duration_s": 0.04,
+    "hold_duration_s": 0.01,
+    "duration_s": 0.05,
+    "platen_mass_kg": 1.0
+  },
+  "contact": {
+    "platen_friction": 0.2,
+    "self_friction": 0.2,
+    "self_contact": true
+  },
+  "numerics": {
+    "shell_damping": 0.0001,
+    "contact_damping": 0.05
+  },
+  "time_step_scale": 0.3,
+  "history_intervals": 600,
+  "animation_intervals": 12,
+  "friction_coefficient": 0.2
+}

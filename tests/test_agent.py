@@ -150,15 +150,16 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(len(multiple["cases"]), 2)
         self.assertTrue(all(item["valid"] for item in multiple["validations"]))
 
-    def test_import_bounds_paths_and_oversized_batches(self):
+    def test_import_paths_and_byte_limit_without_fixed_case_ceiling(self):
         for filename in ("../bad.json", "C:\\bad.txt", ".env", "bad.exe"):
             with self.assertRaises(ValueError):
                 import_document(self.store, filename, "hello")
         with self.assertRaises(ValueError):
             import_document(self.store, "huge.txt", "a" * 262145)
-        imported = import_document(self.store, "too_many.json", json.dumps([request()] * 21))
-        self.assertEqual(imported["cases"], [])
-        self.assertIn("20", imported["notes"][0])
+        imported = import_document(self.store, "large_batch.json", json.dumps([request()] * 21))
+        self.assertEqual(len(imported["cases"]), 21)
+        self.assertEqual(imported["notes"], [])
+        self.assertTrue(all(item["valid"] for item in imported["validations"]))
         self.assertIsNone(self.app.active_job_id)
 
     def test_draft_and_preview_never_submit_and_approval_requires_exact_revision(self):
@@ -197,7 +198,7 @@ class AgentTests(unittest.TestCase):
         self.assertFalse(record["cases"][0]["result"]["experimental_validation"])
         with self.assertRaises(RuntimeError):
             manager.approve(key, record["revision"])
-        existing = self.app.submit(request("First"), "run", submission_key=f"campaign:{key}:0")
+        existing = self.app.submit(record["cases"][0]["request"], "run", submission_key=f"campaign:{key}:0")
         self.assertEqual(existing["id"], record["cases"][0]["run_id"])
         self.assertEqual(len(self.tracked), 2)
 
@@ -401,7 +402,7 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(self.store.list("campaigns")[0]["status"], "draft")
         self.assertEqual(self.tracked, [])
 
-    def test_chat_cancellation_confirms_worker_stopped_and_blocks_duplicate_turn(self):
+    def test_chat_cancellation_confirms_worker_stopped_and_pauses_followup(self):
         entered, release = threading.Event(), threading.Event()
         provider = FakeProvider()
         def blocking(*args, **kwargs):
@@ -412,8 +413,8 @@ class AgentTests(unittest.TestCase):
         service = self.service(provider)
         turn = service.new_turn("First message")
         self.assertTrue(entered.wait(1))
-        with self.assertRaises(RuntimeError):
-            service.new_turn("Second", session_id=turn["session_id"])
+        second = service.new_turn("Second", session_id=turn["session_id"])
+        self.assertEqual(second["status"], "waiting")
         cancelling = service.cancel_turn(turn["id"])
         self.assertEqual(cancelling["status"], "cancelling")
         self.assertFalse(cancelling["worker_stopped"])
@@ -421,6 +422,7 @@ class AgentTests(unittest.TestCase):
         finished = self.wait(lambda: self.store.read("turns", turn["id"]), lambda item: item["worker_stopped"])
         self.assertEqual(finished["status"], "cancelled")
         self.assertNotIn("Late answer", finished["text"])
+        self.assertEqual(service.turn_snapshot(second["id"])["status"], "queue_paused")
 
     def test_history_statistics_use_full_data_and_comparison_flags_incompatible_loading(self):
         key = self.app.submit(request(), "run")["id"]

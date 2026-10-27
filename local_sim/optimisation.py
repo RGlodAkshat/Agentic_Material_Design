@@ -6,7 +6,15 @@ import math
 from .agent_storage import digest
 from .config import resolve_case
 
-DESIGN_FIELDS = {"specimen.shell_wall_thickness_mm", "specimen.relative_density", "specimen.topology", "specimen.cells_per_axis", "material.id"}
+CELL_AXES = {f"specimen.cells_per_axis.{axis}" for axis in range(3)}
+DIMENSION_AXES = {f"specimen.dimensions_mm.{axis}" for axis in range(3)}
+DESIGN_FIELDS = {"specimen.shell_wall_thickness_mm", "specimen.relative_density", "specimen.topology", "specimen.cells_per_axis", "specimen.dimensions_mm", "material.id"} | CELL_AXES | DIMENSION_AXES
+DESIGN_LABELS = {"specimen.shell_wall_thickness_mm": "Shell thickness (mm)", "specimen.relative_density": "Target relative density",
+                 "specimen.topology": "Lattice topology", "specimen.cells_per_axis": "Unit-cell counts [X,Y,Z]", "material.id": "Catalogue material",
+                 "specimen.dimensions_mm": "Specimen dimensions [X,Y,Z] (mm)",
+                 **{f"specimen.cells_per_axis.{i}": f"Unit cells along {axis}" for i, axis in enumerate("XYZ")},
+                 **{f"specimen.dimensions_mm.{i}": f"Specimen size along {axis} (mm)" for i, axis in enumerate("XYZ")}}
+MAX_DESIGN_VARIABLES = 9
 METRICS = {
     "peak_contact_force_n": {"unit": "N", "label": "Peak contact force", "tests": ["impact", "compression"]},
     "maximum_compression_mm": {"unit": "mm", "label": "Maximum compression", "tests": ["impact", "compression"]},
@@ -21,7 +29,7 @@ METRICS = {
 def get_path(request, path):
     value = request
     for name in path.split("."):
-        value = value[name]
+        value = value[int(name)] if isinstance(value, list) else value[name]
     return value
 
 
@@ -29,8 +37,8 @@ def set_path(request, path, value):
     target = request
     names = path.split(".")
     for name in names[:-1]:
-        target = target.setdefault(name, {})
-    target[names[-1]] = deepcopy(value)
+        target = target[int(name)] if isinstance(target, list) else target.setdefault(name, {})
+    target[int(names[-1]) if isinstance(target, list) else names[-1]] = deepcopy(value)
 
 
 def finite(value):
@@ -64,8 +72,15 @@ def validate_spec(value):
     if "phase_radians" not in original.get("specimen", {}):
         baseline["specimen"].pop("phase_radians", None)
     variables = value.get("variables")
-    if not isinstance(variables, list) or not 1 <= len(variables) <= 4:
-        raise ValueError("Approve one to four design variables")
+    if not isinstance(variables, list) or not 1 <= len(variables) <= MAX_DESIGN_VARIABLES:
+        raise ValueError("Approve one to nine independent design variables: up to eight geometry controls and optional catalogue material")
+    paths = {v.get("path") for v in variables if isinstance(v, dict) and isinstance(v.get("path"), str)}
+    if {"specimen.shell_wall_thickness_mm", "specimen.relative_density"} <= paths:
+        raise ValueError("Thickness and target density are alternative wall definitions; choose one, not both")
+    if "specimen.cells_per_axis" in paths and paths & CELL_AXES:
+        raise ValueError("Choose either a full cells_per_axis vector or independent .0/.1/.2 axes, not overlapping controls")
+    if "specimen.dimensions_mm" in paths and paths & DIMENSION_AXES:
+        raise ValueError("Choose either a full dimensions_mm vector or independent .0/.1/.2 dimensions, not overlapping controls")
     if any(isinstance(item, dict) and item.get("path") == "material.id" for item in variables):
         material_id = original.get("material", {}).get("id", "pla_assumed")
         if material_id == "custom":
@@ -74,7 +89,7 @@ def validate_spec(value):
     seen, pool = set(), 1
     for variable in variables:
         if not isinstance(variable, dict) or set(variable) != {"path", "values"} or variable["path"] not in DESIGN_FIELDS:
-            raise ValueError("Vary only these design paths: " + ", ".join(sorted(DESIGN_FIELDS)) + "; loading, specimen dimensions and solver settings stay fixed")
+            raise ValueError("Vary only approved physical design paths: " + ", ".join(sorted(DESIGN_FIELDS)) + "; loading, sampling and solver settings cannot vary")
         path, values = variable["path"], variable["values"]
         if path in seen or not isinstance(values, list) or not 2 <= len(values) <= 20:
             raise ValueError("Each variable needs 2–20 distinct allowed values")
@@ -83,7 +98,11 @@ def validate_spec(value):
             raise ValueError("Duplicate allowed design values")
         if path == "specimen.cells_per_axis" and any(not isinstance(item, list) or len(item) != 3 for item in values):
             raise ValueError("Cell-count choices must be full X/Y/Z vectors, not scalar aliases")
-        if path not in {"specimen.topology", "material.id", "specimen.cells_per_axis"} and any(not finite(item) for item in values):
+        if path == "specimen.dimensions_mm" and any(not isinstance(item, list) or len(item) != 3 for item in values):
+            raise ValueError("Dimension choices must be full [X,Y,Z] vectors in mm")
+        if path in CELL_AXES and any(isinstance(item, bool) or not isinstance(item, int) or item < 1 for item in values):
+            raise ValueError("Independent cell counts must be positive integers: .0=X, .1=Y, .2=Z")
+        if path not in {"specimen.topology", "material.id", "specimen.cells_per_axis", "specimen.dimensions_mm"} and any(not finite(item) for item in values):
             raise ValueError("Numeric design variables require finite numeric values")
         try:
             seed = get_path(baseline, path)
@@ -135,8 +154,11 @@ def validate_spec(value):
 
 def valid_candidate(request, spec):
     for variable in spec["variables"]:
-        if get_path(request, variable["path"]) not in variable["values"]:
+        value = get_path(request, variable["path"])
+        if isinstance(value, bool) or (isinstance(value, list) and any(isinstance(v, bool) for v in value)) or value not in variable["values"]:
             raise ValueError("Candidate is outside approved design values")
+        if variable["path"] in CELL_AXES and not isinstance(value, int):
+            raise ValueError("Independent cell counts must remain positive integers")
     expected = candidate_request(spec, [get_path(request, item["path"]) for item in spec["variables"]], 0)
     expected["name"] = request["name"]
     if expected != request:

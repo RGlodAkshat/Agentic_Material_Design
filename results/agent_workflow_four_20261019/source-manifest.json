@@ -1,0 +1,6 @@
+{
+  "local_sim/agent.py": "46e4aa7186b9ff0856d8cb0b07d44f7c5dce1257f24e7ae52b243d3d6318801d",
+  "local_sim/agent_study.py": "66a14b096ac53691e3c6bb8fd9c18e2d53b4638328089a6327262b8e80a49fc4",
+  "tests/test_agent_study.py": "d11d51cbb2d7ea34e8259984659e7be4ff82dd2b85ecf541a28dc53b220827d1",
+  "web/agent.js": "72d342c5e88c00ab5500335ae4c7415486036132ae878b020496a4c43d3a3111"
+}

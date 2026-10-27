@@ -1,0 +1,58 @@
+[
+  {
+    "path": "specimen.shell_wall_thickness_mm",
+    "values": [
+      0.4,
+      0.5
+    ]
+  },
+  {
+    "path": "specimen.topology",
+    "values": [
+      "gyroid",
+      "diamond"
+    ]
+  },
+  {
+    "path": "specimen.cells_per_axis.0",
+    "values": [
+      1,
+      2
+    ]
+  },
+  {
+    "path": "specimen.cells_per_axis.1",
+    "values": [
+      1,
+      2
+    ]
+  },
+  {
+    "path": "specimen.cells_per_axis.2",
+    "values": [
+      1,
+      2
+    ]
+  },
+  {
+    "path": "specimen.dimensions_mm.0",
+    "values": [
+      18,
+      20
+    ]
+  },
+  {
+    "path": "specimen.dimensions_mm.1",
+    "values": [
+      18,
+      20
+    ]
+  },
+  {
+    "path": "specimen.dimensions_mm.2",
+    "values": [
+      18,
+      20
+    ]
+  }
+]

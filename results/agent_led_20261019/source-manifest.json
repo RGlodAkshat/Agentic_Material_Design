@@ -1,0 +1,23 @@
+{
+  "local_sim/agent_llm.py": "c87eb5d803ea32c7104149f6df1e10751122e1e618db990afe82b29b9ab1f941",
+  "tests/test_agent_models.py": "5669c47cfd29452f8c270eaa1ed911f7a846d434ba07df673eb9956068b5f7e6",
+  "web/agent-study-journal.css": "fd29871aea65ecdcc97fe0e1e190d4804ee0f3067b4d4fac77c6dd83eeb598c4",
+  "README.md": "725e5a589a822f943bcb7a01a531bdd7a37eb6842ee06aada02cccf6e7703f75",
+  "docs/local_website.md": "3f08049b6423a68fa1a1877fb011a0d96316e9f9c35619d5e68b9cc11fde3aad",
+  "docs/agent_mechanics.md": "c9a27fdb1fd118f8d1be269ca761ae5a90eaea158911d8a5ae6d6d5f22b42b7b",
+  "docs/agent_geometry.md": "6370e33d5e9bc0bbae67a0f15fab37d405043002000f0728f993e7bdcd4545b2",
+  "docs/agent_impact.md": "d96ec26d5fc7426bc3f4617cb26fc6518b1106645a5ec244c0b0025467f94eef",
+  "docs/agent_investigation.md": "0b558c5e6b769ce680b4439d4bca4a701dadc56b92ceab88750e9a3c4c0d26d0",
+  "local_sim/agent_study.py": "c231304176985a6f8c40d9bb4d22b69e307ed746b664c1293c625d6506eb6002",
+  "local_sim/agent.py": "cec2edb7ea3ffdc2eb1ba5d4c8f42339067d0eed0164ce8b8ac35219acfd8f94",
+  "local_sim/agent_execution.py": "26b323c29ed7cb07312951908854b0656e4f3ceece37cda51b55e6a44d107b61",
+  "local_sim/campaigns.py": "50fe80df913fc96b7b7642eb68bf917475a4ff859817bf5d740383b4f33016d6",
+  "local_sim/local_llm.py": "fc0f385c85ef5df206c2ad50ad2a8faccb9d56bdf872d59e5a5eb4f82cdd620e",
+  "local_sim/study_journal.py": "0e545a3e558785633f345b0787b2154de6c860fca1f776c0b4bd22fa0c19572a",
+  "web/agent-research-ui.js": "33be54973c40e60d6940303098b8228745caca06a93f647f3538d4898d182666",
+  "web/agent-study-journal.js": "4a747f46850a029e5edd9dee09e7e07dea3f0c78588f36ee0556f94f61507304",
+  "web/agent-studies.js": "e774500f6fc273cb0ad71716f7247f1b14a49ae06f70b7f16d2b66b3a397bbd8",
+  "web/agent.html": "b0243849a4a3a6384fcc6971083d988b168ac8788b6ca34fcb89d6fa52b4af76",
+  "tests/test_agent_study.py": "0ee407c860c0e5863210e1041dc78cc5f3e7cca334b9f7ff8fed2397c1564443",
+  "tests/test_agent_multi_parameter.py": "b2634d2abdca4977186abc7ddf00660121b8097f913b3a859902e6f7bb182d65"
+}

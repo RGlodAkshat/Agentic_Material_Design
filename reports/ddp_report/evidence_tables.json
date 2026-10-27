@@ -1,0 +1,1769 @@
+{
+  "scope": "Audit of preserved local artifacts only; no simulations or fresh server/LLM calls.",
+  "source_files": {
+    "experiment": "web/guides/experiment-1/snapshot.json",
+    "campaign": "web/guides/experiment-1/campaign-record.json",
+    "validation": "results/validation_20261016/validation.json",
+    "server_comparison": "results/server_comparison_20261018/comparison.json",
+    "server_benchmark": "results/server_comparison_20261018/benchmark.json"
+  },
+  "experiment": {
+    "campaign_id": "4cf3d7f4a412",
+    "session_id": "d3529c6f9a26",
+    "status": "paused",
+    "stop_reason": "Agent used its 12-action decision budget without choosing an experiment or finishing; paused without fallback; no replacement experiment was selected",
+    "planned": 13,
+    "submitted": 10,
+    "completed": 10,
+    "failed_mesh_validations": 3,
+    "elapsed_s": 5078.571507810964,
+    "engine_sum_s": 4592.936596516054,
+    "worker_sum_s": 4877.152310012025,
+    "model": {
+      "model": "qwen3.5:35b",
+      "effort": "auto"
+    },
+    "approved_budgets": {
+      "max_cases": 13,
+      "per_case_seconds": 0,
+      "total_seconds": 0,
+      "max_nodes": 30000,
+      "max_triangles": 60000,
+      "max_animation_frames": 0,
+      "max_disk_mb": 0,
+      "min_free_disk_mb": 0
+    },
+    "best_tested_iteration": 9,
+    "force_reduction_percent": 83.99199848888803,
+    "mass_reduction_percent": 80.5180065925619,
+    "phase_improvement_run5_to9_percent": 1.4279319709904925,
+    "rows": [
+      {
+        "iteration": 1,
+        "run_id": "827781da37b8",
+        "topology": "gyroid",
+        "cells_per_axis": [
+          3,
+          3,
+          3
+        ],
+        "thickness_mm": 1.5535520045,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 16554,
+        "triangles": 31644,
+        "peak_force_n": 5309.997,
+        "peak_force_time_ms": 0.7260135999999999,
+        "compression_mm": 0.3770728,
+        "mass_g": 45.22066,
+        "restitution": 0.9689087136988708,
+        "peak_internal_energy_j": 0.9480663,
+        "positive_loading_work_j": 0.9815633926094699,
+        "net_contact_work_j": 0.06041012089583853,
+        "engine_s": 1097.9196708169766,
+        "worker_s": 1154.718369595008,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 16554,
+              "triangle_count": 31644,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 1872,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.44269585233132785,
+              "minimum_triangle_area_mm2": 0.13250095042007393,
+              "minimum_triangle_quality": 0.401822882525363,
+              "median_triangle_quality": 0.9059945864009231,
+              "surface_area_mm2": 23474.122988364306,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 6.772360450213455e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00046706360856245725,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 3.501932301570048e-05,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0003746050038710216,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "5c15c273a2f51641d893128db7c1a14282cbbe05a467a5b4c95d1517b8d38604",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [],
+          "rationale": "Baseline chosen to establish a reference Gyroid impact response under the specified PLA assumptions and fixed impact/loading settings. This enables systematic comparison as we vary topology, cell counts, dimensions, thickness, and phases to explore lower peak forces while respecting compression and mass constraints.",
+          "expected_outcome": null
+        }
+      },
+      {
+        "iteration": 2,
+        "run_id": "83007b1e738a",
+        "topology": "diamond",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 1.0,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 6348,
+        "triangles": 11872,
+        "peak_force_n": 4228.133,
+        "peak_force_time_ms": 0.9240038,
+        "compression_mm": 0.46825459999999997,
+        "mass_g": 24.30079,
+        "restitution": 0.9761064714138648,
+        "peak_internal_energy_j": 0.9551465,
+        "positive_loading_work_j": 0.9817328573062799,
+        "net_contact_work_j": 0.047035958315543545,
+        "engine_s": 207.14967835799325,
+        "worker_s": 227.25201475503854,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 6348,
+              "triangle_count": 11872,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 1056,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.654105517841869,
+              "minimum_triangle_area_mm2": 0.34048346186684936,
+              "minimum_triangle_quality": 0.3628618594717451,
+              "median_triangle_quality": 0.9006698569856644,
+              "surface_area_mm2": 19597.40754213763,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 3.164135620181696e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.0005246378185523431,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 1.5559832968031604e-05,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0005467160956073446,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "7468b946fd7ada2c36642d2932bf8e763361b92debddc01014621b8c08bfbb6d",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.cells_per_axis.0",
+              "before": 3,
+              "after": 2
+            },
+            {
+              "path": "specimen.cells_per_axis.1",
+              "before": 3,
+              "after": 2
+            },
+            {
+              "path": "specimen.cells_per_axis.2",
+              "before": 3,
+              "after": 2
+            },
+            {
+              "path": "specimen.shell_wall_thickness_mm",
+              "before": 1.5535520045,
+              "after": 1.0
+            },
+            {
+              "path": "specimen.topology",
+              "before": "gyroid",
+              "after": "diamond"
+            }
+          ],
+          "rationale": "Switching to Diamond topology with fewer cells ([2,2,2]) and reduced thickness (1.0 mm) to significantly lower stiffness and peak force while maintaining mass under 50g.",
+          "expected_outcome": "Peak force should decrease substantially compared to Gyroid baseline due to lower relative density and different deformation mode of Diamond lattice."
+        }
+      },
+      {
+        "iteration": 3,
+        "run_id": "9b1e6cb59877",
+        "topology": "primitive",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 1.0,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 3944,
+        "triangles": 7360,
+        "peak_force_n": 1534.631,
+        "peak_force_time_ms": 1.742003,
+        "compression_mm": 1.211323,
+        "mass_g": 14.68278,
+        "restitution": 0.9393630676926197,
+        "peak_internal_energy_j": 0.9252377,
+        "positive_loading_work_j": 0.9812557428642599,
+        "net_contact_work_j": 0.11548610844889004,
+        "engine_s": 424.23925382096786,
+        "worker_s": 437.21935957705136,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 3944,
+              "triangle_count": 7360,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 592,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.4823316748279326,
+              "minimum_triangle_area_mm2": 0.10739531052418229,
+              "minimum_triangle_quality": 0.38930010500739354,
+              "median_triangle_quality": 0.8907727333398797,
+              "surface_area_mm2": 11840.955066915041,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 2.275957200481571e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00022353761467876703,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 5.362782990792528e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0002678474943472783,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "f566515ef2cad08e84cc120b124624b4ea679f58bf685976d711449d3a2a98a3",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.topology",
+              "before": "diamond",
+              "after": "primitive"
+            }
+          ],
+          "rationale": "To complete the topology comparison phase, I am testing the Primitive lattice with [2,2,2] cells and 1.0 mm thickness. This matches the low-density configuration of Run 2 but uses a different geometry. Primitive lattices often exhibit distinct deformation modes (e.g., bending vs stretching dominance) which may yield lower peak forces or different energy absorption characteristics.",
+          "expected_outcome": "Primitive topology will likely show a peak force comparable to or lower than Diamond, potentially offering the lowest force among the three topologies at this density. Compression should remain well below 2.5 mm given the low mass and stiffness."
+        }
+      },
+      {
+        "iteration": 4,
+        "run_id": "8e6cf091da0f",
+        "topology": "primitive",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 1.2,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 3944,
+        "triangles": 7360,
+        "peak_force_n": 1802.782,
+        "peak_force_time_ms": 1.492001,
+        "compression_mm": 1.050064,
+        "mass_g": 17.619339999999998,
+        "restitution": 0.9481435896264334,
+        "peak_internal_energy_j": 0.9290363,
+        "positive_loading_work_j": 0.9812968235110853,
+        "net_contact_work_j": 0.09923035273700193,
+        "engine_s": 475.77912048704457,
+        "worker_s": 489.0593086719746,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 3944,
+              "triangle_count": 7360,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 592,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.4823316748279326,
+              "minimum_triangle_area_mm2": 0.10739531052418229,
+              "minimum_triangle_quality": 0.38930010500739354,
+              "median_triangle_quality": 0.8907727333398797,
+              "surface_area_mm2": 11840.955066915041,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 2.275957200481571e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.0002646155963301163,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 6.872222323282739e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0002754888517169839,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "ba653b1507fcd2471ec9a36a6a3ab75c66c4da9b93475b77a02af65d53912b29",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.shell_wall_thickness_mm",
+              "before": 1.0,
+              "after": 1.2
+            }
+          ],
+          "rationale": "To explore the trade-off between stiffness and force reduction, I will increase the shell thickness from 1.0 mm to 1.2 mm on the same Primitive [2,2,2] geometry. This should increase stiffness (reducing compression) and potentially raise peak force, helping to map the response curve near the optimal region. If the force rises too sharply, we can revert or try a different thickness.",
+          "expected_outcome": "Peak force will likely increase compared to Run 3 due to higher stiffness, but should remain significantly lower than the Gyroid baseline. Compression is expected to decrease (improve) towards the 2.5 mm limit. Mass will increase slightly but stay well below 50 g."
+        }
+      },
+      {
+        "iteration": 5,
+        "run_id": "47cfc04dd0d8",
+        "topology": "primitive",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 0.6,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 3944,
+        "triangles": 7360,
+        "peak_force_n": 862.338,
+        "peak_force_time_ms": 1.9020160000000002,
+        "compression_mm": 1.829647,
+        "mass_g": 8.809669999999999,
+        "restitution": 0.8089288748452576,
+        "peak_internal_energy_j": 0.8995742,
+        "positive_loading_work_j": 0.9811671245506655,
+        "net_contact_work_j": 0.33918563361330506,
+        "engine_s": 290.6539108760189,
+        "worker_s": 304.6059621790191,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 3944,
+              "triangle_count": 7360,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 592,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.4823316748279326,
+              "minimum_triangle_area_mm2": 0.10739531052418229,
+              "minimum_triangle_quality": 0.38930010500739354,
+              "median_triangle_quality": 0.8907727333398797,
+              "surface_area_mm2": 11840.955066915041,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 2.275957200481571e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00013909512742096454,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 2.5463191363202725e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0002894567971859128,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "7493b1e742b5ae035007cf4bcbd217456009dc9a9de18a42fa29a0a83d36be99",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.shell_wall_thickness_mm",
+              "before": 1.2,
+              "after": 0.6
+            }
+          ],
+          "rationale": "To minimize peak force, I will test the minimum allowable shell thickness (0.6 mm) on the best-performing Primitive [2,2,2] topology. Lower thickness should reduce stiffness and peak force further, potentially increasing compression but likely keeping it under the 2.5 mm limit given the low mass.",
+          "expected_outcome": "Peak force will decrease below 1535 N (Run 3). Compression will increase above 1.21 mm but remain <= 2.5 mm. Mass will drop to ~14 g."
+        }
+      },
+      {
+        "iteration": 6,
+        "run_id": "57f5402d9744",
+        "topology": "primitive",
+        "cells_per_axis": [
+          3,
+          3,
+          3
+        ],
+        "thickness_mm": 0.6,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 12978,
+        "triangles": 24840,
+        "peak_force_n": 1591.489,
+        "peak_force_time_ms": 1.715011,
+        "compression_mm": 1.170936,
+        "mass_g": 13.21423,
+        "restitution": 0.9407744907240165,
+        "peak_internal_energy_j": 0.9278364,
+        "positive_loading_work_j": 0.9811616199020524,
+        "net_contact_work_j": 0.1128488302467976,
+        "engine_s": 1124.324626852991,
+        "worker_s": 1170.002729958971,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 12978,
+              "triangle_count": 24840,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 1332,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.321554105424276,
+              "minimum_triangle_area_mm2": 0.047731213468767096,
+              "minimum_triangle_quality": 0.3893002279970458,
+              "median_triangle_quality": 0.8926122692562717,
+              "surface_area_mm2": 17761.060993659554,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 6.5503158452884236e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00013691020387348378,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 4.84370304937379e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.00021465957965021112,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "8238a95aaaf95df2f66bdc29df7fec64d70d0c51fe00154cf853e6635c39a8c5",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.cells_per_axis.0",
+              "before": 2,
+              "after": 3
+            },
+            {
+              "path": "specimen.cells_per_axis.1",
+              "before": 2,
+              "after": 3
+            },
+            {
+              "path": "specimen.cells_per_axis.2",
+              "before": 2,
+              "after": 3
+            }
+          ],
+          "rationale": "To test if increasing cell density (lowering relative stiffness further) reduces peak force while maintaining compliance, I propose increasing cells to [3,3,3] on the Primitive topology with the same 0.6 mm thickness. The preview confirms node count (12,978) and triangle count (24,840) are within the hard limits (22k nodes, 43k triangles).",
+          "expected_outcome": "Peak force should decrease further below 862 N due to lower relative density. Compression may increase but is expected to remain under 2.5 mm given the low mass and previous trend. Mass will increase slightly compared to Run 5 but stay well below 50 g."
+        }
+      },
+      {
+        "iteration": 7,
+        "run_id": "692065afc40b",
+        "topology": "diamond",
+        "cells_per_axis": [
+          3,
+          3,
+          3
+        ],
+        "thickness_mm": 0.6,
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "nodes": 20808,
+        "triangles": 40068,
+        "peak_force_n": 4115.493,
+        "peak_force_time_ms": 0.920034,
+        "compression_mm": 0.48656299999999997,
+        "mass_g": 21.867710000000002,
+        "restitution": 0.9806027497404896,
+        "peak_internal_energy_j": 0.9603882,
+        "positive_loading_work_j": 0.9814745198565099,
+        "net_contact_work_j": 0.03817820952975228,
+        "engine_s": 669.6456227370072,
+        "worker_s": 748.2627007958945,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 20808,
+              "triangle_count": 40068,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 2376,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.43607099239556335,
+              "minimum_triangle_area_mm2": 0.15132591908969412,
+              "minimum_triangle_quality": 0.36286149513766075,
+              "median_triangle_quality": 0.9030920499732618,
+              "surface_area_mm2": 29392.083754471758,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 7.382983113757291e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00033073037716610266,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 1.2189373005624184e-05,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.00036268965086378374,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "85476ede267a7466a9a26acd7bc8a91c18b50a17a7e402fc458f01273fd5a2ee",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.topology",
+              "before": "primitive",
+              "after": "diamond"
+            }
+          ],
+          "rationale": "To compare topologies at similar complexity and low thickness, I propose testing Diamond topology with [3,3,3] cells and 0.6 mm thickness. This allows a direct comparison of Primitive vs. Diamond performance at the same cell count and thickness, while staying within mesh limits (20,808 nodes, 40,068 triangles). If Diamond performs better than Primitive [3,3,3], it might also outperform Primitive [2,2,2] or offer a different trade-off.",
+          "expected_outcome": "Peak force may be lower than 1591 N (Run 6) if Diamond topology is more compliant at this density. Compression should remain below 2.5 mm given the low mass and previous trends. Mass expected around 13-14 g."
+        }
+      },
+      {
+        "iteration": 8,
+        "run_id": "8929674e403d",
+        "topology": "primitive",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 0.6,
+        "phase_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nodes": 3936,
+        "triangles": 7360,
+        "peak_force_n": 1107.11,
+        "peak_force_time_ms": 2.2290270000000003,
+        "compression_mm": 1.6276199999999998,
+        "mass_g": 8.807347,
+        "restitution": 0.9360297676756283,
+        "peak_internal_energy_j": 0.9408053,
+        "positive_loading_work_j": 0.9813164351000908,
+        "net_contact_work_j": 0.121902290823621,
+        "engine_s": 79.15379100199789,
+        "worker_s": 93.51222418795805,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 3936,
+              "triangle_count": 7360,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 576,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.9221037451568996,
+              "minimum_triangle_area_mm2": 0.5839240392292566,
+              "minimum_triangle_quality": 0.5094591695349519,
+              "median_triangle_quality": 0.8800545368678622,
+              "surface_area_mm2": 11837.831248730097,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 2.3314683517128287e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00019681732925577305,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 5.077757321307608e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0016987990403616346,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "9a0b5f6a7f7c5ddd05cb8bb2b2520675a3561b0879191b52c69c604cf118f380",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.cells_per_axis.0",
+              "before": 3,
+              "after": 2
+            },
+            {
+              "path": "specimen.cells_per_axis.1",
+              "before": 3,
+              "after": 2
+            },
+            {
+              "path": "specimen.cells_per_axis.2",
+              "before": 3,
+              "after": 2
+            },
+            {
+              "path": "specimen.phase_radians",
+              "before": [
+                0.2,
+                0.4,
+                1.0
+              ],
+              "after": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "path": "specimen.topology",
+              "before": "diamond",
+              "after": "primitive"
+            }
+          ],
+          "rationale": "To test if the specific phase offsets used in the baseline (and Runs 3-6) are optimal for the Primitive topology at minimum thickness, I will run a new experiment with the same geometry ([2,2,2], t=0.6) but with zero phase offsets [0,0,0]. This isolates the effect of phase alignment on the deformation mode and peak force. If the force is lower, we have found a better configuration; if higher or similar, we can conclude the baseline phases are near-optimal for this geometry.",
+          "expected_outcome": "Peak force will be compared to 862 N (Run 5). Compression should remain around 1.8 mm. Mass should remain ~8.8 g. The hypothesis is that phase alignment significantly affects the initial contact stiffness and buckling mode of the Primitive lattice."
+        }
+      },
+      {
+        "iteration": 9,
+        "run_id": "260c196c2ae3",
+        "topology": "primitive",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 0.6,
+        "phase_radians": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "nodes": 3936,
+        "triangles": 7264,
+        "peak_force_n": 850.0244,
+        "peak_force_time_ms": 1.98505,
+        "compression_mm": 1.861049,
+        "mass_g": 8.809885999999999,
+        "restitution": 0.7867002114635822,
+        "peak_internal_energy_j": 0.8932062,
+        "positive_loading_work_j": 0.981232678428857,
+        "net_contact_work_j": 0.37409071894660917,
+        "engine_s": 116.51029548805673,
+        "worker_s": 130.46594912,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 3936,
+              "triangle_count": 7264,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 672,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.6504087792568003,
+              "minimum_triangle_area_mm2": 0.42671581179220763,
+              "minimum_triangle_quality": 0.31854772828540406,
+              "median_triangle_quality": 0.8916190856424697,
+              "surface_area_mm2": 11841.244832500048,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 3.2751579226442118e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.00016776941896006853,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 2.7099520804938436e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.00048561516731004663,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "d4a0ef43190c6ac3e15a55372e31bfbb98fd943f691d47f3a5d35003fbf4efe2",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.phase_radians",
+              "before": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "after": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "rationale": "Testing phase offsets [1.0, 1.0, 1.0] on the best-performing geometry (Primitive, [2,2,2], t=0.6mm) to see if a different alignment reduces peak force further than the current best of 862 N.",
+          "expected_outcome": "Peak force may be lower than 1107 N and potentially lower than 862 N if this phase set promotes earlier buckling or a more compliant contact mode. Compression expected to remain < 2.5 mm."
+        }
+      },
+      {
+        "iteration": 10,
+        "run_id": "2a2f34646fa3",
+        "topology": "primitive",
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "thickness_mm": 0.6,
+        "phase_radians": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "nodes": 3936,
+        "triangles": 7360,
+        "peak_force_n": 1078.913,
+        "peak_force_time_ms": 2.292016,
+        "compression_mm": 1.673978,
+        "mass_g": 8.811843999999999,
+        "restitution": 0.9339022812651263,
+        "peak_internal_energy_j": 0.9315175000000001,
+        "positive_loading_work_j": 0.9812602255865455,
+        "net_contact_work_j": 0.12568264502759371,
+        "engine_s": 107.56062607700005,
+        "worker_s": 122.05369117110968,
+        "threads": 16,
+        "feasible": true,
+        "checks": [
+          {
+            "name": "solver_completed",
+            "value": null,
+            "status": "passed",
+            "detail": "Successful solver termination is required"
+          },
+          {
+            "name": "geometry_quality",
+            "value": {
+              "node_count": 3936,
+              "triangle_count": 7360,
+              "connected_components": 1,
+              "loading_face_spanning_components": 1,
+              "boundary_edge_count": 576,
+              "nonmanifold_edge_count": 0,
+              "minimum_edge_mm": 0.7729519767284693,
+              "minimum_triangle_area_mm2": 0.3385197480163577,
+              "minimum_triangle_quality": 0.43665321731678763,
+              "median_triangle_quality": 0.8935513786192629,
+              "surface_area_mm2": 11843.876031663467,
+              "bounds_mm": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  50.0,
+                  50.0,
+                  50.0
+                ]
+              ],
+              "maximum_implicit_field_residual": 2.609024107869118e-15,
+              "passed": true
+            },
+            "status": "passed",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "convergence",
+            "value": null,
+            "status": "unavailable",
+            "detail": "Requires recorded independent verification"
+          },
+          {
+            "name": "energy_balance_relative_error",
+            "value": 0.0001759304791029406,
+            "status": "passed",
+            "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+          },
+          {
+            "name": "artificial_to_peak_internal_energy",
+            "value": 4.0857063876953455e-06,
+            "status": "passed",
+            "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+          },
+          {
+            "name": "force_acceleration_nrmse",
+            "value": 0.0016689269031228036,
+            "status": "passed",
+            "detail": "m(g − dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+          }
+        ],
+        "numerical_status": "checks_incomplete",
+        "request_sha256": "a436c7c1202fdd258b338d4daeea25c91118adb5494da06bf5416a2b50d2434e",
+        "recorded_decision": {
+          "source": "llm",
+          "changes": [
+            {
+              "path": "specimen.phase_radians",
+              "before": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "after": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            }
+          ],
+          "rationale": "To further explore the sensitivity of the Primitive lattice to phase offsets, I will test a symmetric intermediate phase offset [0.5, 0.5, 0.5]. The previous runs showed that Phase=[0,0,0] was stiff (1107 N) and Phase=[1,1,1] was compliant (850 N). Testing the midpoint [0.5, 0.5, 0.5] may reveal if there is a non-linear response or an even more compliant configuration between these extremes. This continues the systematic exploration of phase space for the most promising geometry found so far.",
+          "expected_outcome": "Peak force is expected to be comparable to or lower than 850 N, potentially revealing an optimal phase alignment. Compression should remain within the 2.5 mm limit given the low mass and previous trends. Mass will remain ~8.8 g."
+        }
+      }
+    ],
+    "history_checks": [
+      {
+        "iteration": 1,
+        "recorded_rows": 6000,
+        "csv_force_peak_n": 5309.997,
+        "csv_compression_max_mm": 0.3770728
+      },
+      {
+        "iteration": 9,
+        "recorded_rows": 6000,
+        "csv_force_peak_n": 850.0244,
+        "csv_compression_max_mm": 1.861049
+      }
+    ],
+    "published_artifact_hashes_match": {
+      "run-01-history.csv": true,
+      "run-01-engine.log": true,
+      "run-01-summary.json": true,
+      "run-01-request.json": true,
+      "run-09-history.csv": true,
+      "run-09-engine.log": true,
+      "run-09-summary.json": true,
+      "run-09-request.json": true,
+      "force-time.svg": true,
+      "force-compression.svg": true,
+      "campaign-record.json": true
+    },
+    "baseline_request": {
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_01",
+      "test_type": "impact",
+      "loading_axis": "z",
+      "contact": {
+        "platen_friction": 0.2,
+        "self_friction": 0.2,
+        "self_contact": true
+      },
+      "numerics": {
+        "shell_damping": 0.0001,
+        "contact_damping": 0.05
+      },
+      "time_step_scale": 0.3,
+      "history_intervals": 6000,
+      "animation_intervals": 60,
+      "schema_version": 2,
+      "specimen": {
+        "topology": "gyroid",
+        "dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "cells_per_axis": [
+          3,
+          3,
+          3
+        ],
+        "phase_radians": [
+          0.2,
+          0.4,
+          1.0
+        ],
+        "samples_per_cell": 11,
+        "shell_wall_thickness_mm": 1.5535520045
+      },
+      "material": {
+        "name": "PLA_ASSUMED_UNCALIBRATED",
+        "model": "elastoplastic",
+        "density_kg_m3": 1240.0,
+        "youngs_modulus_mpa": 3000.0,
+        "poissons_ratio": 0.36,
+        "plastic_curve": [
+          [
+            0.0,
+            52.0
+          ],
+          [
+            0.02,
+            55.0
+          ],
+          [
+            1.0,
+            55.0
+          ]
+        ],
+        "id": "custom"
+      },
+      "impact": {
+        "impactor_mass_kg": 1.0,
+        "initial_gap_mm": 0.5,
+        "duration_s": 0.006,
+        "drop_height_mm": 100.0
+      },
+      "compression": {
+        "displacement_mm": 2.5,
+        "duration_s": 0.04,
+        "hold_duration_s": 0.01,
+        "platen_mass_kg": 1.0
+      }
+    }
+  },
+  "literature": {
+    "source": {
+      "authors": "Zimmerman et al.",
+      "title": "Investigating property-porosity relationships for micro-architected lattice structures",
+      "doi": "10.1038/s41598-026-35262-6",
+      "url": "https://www.nature.com/articles/s41598-026-35262-6",
+      "geometry_locator": "Table 1: samples 1, 7, 10, 13; 40 mm single-cell cubes",
+      "measurement_locator": "Figure 5a: orange experimental markers",
+      "material_locator": "Supplementary Table S1: elastic modulus 112 GPa",
+      "supplement_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-026-35262-6/MediaObjects/41598_2026_35262_MOESM1_ESM.pdf",
+      "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-026-35262-6/MediaObjects/41598_2026_35262_Fig5_HTML.png",
+      "image_sha256": "2c88af3e737d15bfce81d6ac5c12815fe33fb335f3c396fe676d9724551145a8",
+      "accessed": "2026-10-16",
+      "image_dimensions_px": [
+        1737,
+        1153
+      ],
+      "digitisation": {
+        "method": "Centroids of orange marker interiors in Figure 5a; axes calibrated from the 0 and 10 GPa grid lines. Rounded to 0.01 GPa; +/-0.10 GPa readout allowance, not experimental confidence intervals.",
+        "pixel_x_zero": 136,
+        "pixel_x_per_mm": 87,
+        "pixel_y_zero": 437,
+        "pixel_y_per_gpa": -11.1,
+        "warning": "Overlapping low-thickness markers and absence of raw data limit precision. The paper text also describes the lowest-density modulus as approximately 0.35 GPa; it lies within the stated readout interval."
+      }
+    },
+    "protocol": {
+      "fit_green_lagrange_strain": [
+        0.0005,
+        0.002
+      ],
+      "fit_scope": "Initial elastic apparent modulus only. No peak strength, crushing, fracture, impact or repeated-load validation.",
+      "literature_screen_relative_error": 0.2,
+      "screen_note": "A declared engineering comparison screen, not an experimental uncertainty or certification criterion.",
+      "kinetic_to_internal_limit": 0.05,
+      "mesh_change_limit": 0.1,
+      "rate_change_limit": 0.05,
+      "time_step_change_limit": 0.05,
+      "per_job_timeout_seconds": 300,
+      "planned_base_jobs": 4,
+      "sensitivity_anchor": "llnl_sample_07"
+    },
+    "fidelity_gaps": [
+      "The source STL files and exact gyroid phase are unavailable. The production generator uses its documented fixed phase; geometry identity is not established.",
+      "Published sheet thickness is preserved. Thin-shell A*t/V density is reported alongside nominal experimental density; the two are not silently forced to agree.",
+      "Experiments include manufactured face plates; this production model uses guided rigid nodal contact planes and does not reproduce bonded face plates.",
+      "Poisson ratio 0.34, density 4430 kg/m^3 and platen friction 0.2 are explicit assumptions, not values supplied in the cited experimental table.",
+      "The source quasi-static strain rate is 6e-4 /s. The explicit job uses smooth accelerated loading; kinetic-energy and slower-rate sensitivity screens test that approximation.",
+      "The initial-elastic isotropic material uses the source modelling modulus of 112 GPa, itself a literature calibrated parameter. This is not an independently calibrated constitutive validation.",
+      "The source estimates moduli from accepted linear windows up to peak stress; this comparison uses a predeclared 0.05%-0.2% Green-Lagrange strain window.",
+      "Self-contact is disabled for this small-strain elastic comparison. No crushing, fracture or self-contact performance is inferred."
+    ],
+    "rows": [
+      {
+        "id": "llnl_sample_01",
+        "role": "literature_comparison",
+        "published_sample": 1,
+        "E_sim_gpa": 0.1239555633339804,
+        "E_ref_gpa": 0.4,
+        "signed_difference_percent": -69.01110916650491,
+        "passes_declared_20_percent_screen": false,
+        "nodes": 816,
+        "triangles": 1408,
+        "rho_relative_sim_percent": 2.3423548015577658,
+        "rho_relative_ref_percent": 3.1,
+        "fit_r2": 0.999834390847659,
+        "max_KE_IE_fit_percent": 0.17136438458278472
+      },
+      {
+        "id": "llnl_sample_07",
+        "role": "literature_comparison",
+        "published_sample": 7,
+        "E_sim_gpa": 0.7725196474062612,
+        "E_ref_gpa": 1.08,
+        "signed_difference_percent": -28.47040301793877,
+        "passes_declared_20_percent_screen": false,
+        "nodes": 816,
+        "triangles": 1408,
+        "rho_relative_sim_percent": 6.191624525451029,
+        "rho_relative_ref_percent": 7.5,
+        "fit_r2": 0.9999860312663555,
+        "max_KE_IE_fit_percent": 0.03903868893485088
+      },
+      {
+        "id": "llnl_sample_10",
+        "role": "literature_comparison",
+        "published_sample": 10,
+        "E_sim_gpa": 2.5087212859450654,
+        "E_ref_gpa": 2.85,
+        "signed_difference_percent": -11.974691721225772,
+        "passes_declared_20_percent_screen": true,
+        "nodes": 816,
+        "triangles": 1408,
+        "rho_relative_sim_percent": 13.262412886420073,
+        "rho_relative_ref_percent": 15.0,
+        "fit_r2": 0.9999989198388,
+        "max_KE_IE_fit_percent": 0.018720345123325637
+      },
+      {
+        "id": "llnl_sample_13",
+        "role": "literature_comparison",
+        "published_sample": 13,
+        "E_sim_gpa": 7.331942911180456,
+        "E_ref_gpa": 8.72,
+        "signed_difference_percent": -15.918085880958067,
+        "passes_declared_20_percent_screen": true,
+        "nodes": 816,
+        "triangles": 1408,
+        "rho_relative_sim_percent": 28.40964060316029,
+        "rho_relative_ref_percent": 30.0,
+        "fit_r2": 0.9999999231752337,
+        "max_KE_IE_fit_percent": 0.011967845570196643
+      },
+      {
+        "id": "llnl_sample_07_mesh",
+        "role": "sensitivity_mesh",
+        "published_sample": 7,
+        "E_sim_gpa": 0.7553326670345276,
+        "E_ref_gpa": 1.08,
+        "signed_difference_percent": -30.06179008939559,
+        "passes_declared_20_percent_screen": false,
+        "nodes": 1404,
+        "triangles": 2512,
+        "rho_relative_sim_percent": 6.164136613197808,
+        "rho_relative_ref_percent": 7.5,
+        "fit_r2": 0.9999884905189124,
+        "max_KE_IE_fit_percent": 0.040910337614796406
+      },
+      {
+        "id": "llnl_sample_07_time_step",
+        "role": "sensitivity_time_step",
+        "published_sample": 7,
+        "E_sim_gpa": 0.7725184990775847,
+        "E_ref_gpa": 1.08,
+        "signed_difference_percent": -28.47050934466808,
+        "passes_declared_20_percent_screen": false,
+        "nodes": 816,
+        "triangles": 1408,
+        "rho_relative_sim_percent": 6.191624525451029,
+        "rho_relative_ref_percent": 7.5,
+        "fit_r2": 0.9999860297901589,
+        "max_KE_IE_fit_percent": 0.03903903419492075
+      },
+      {
+        "id": "llnl_sample_07_rate",
+        "role": "sensitivity_rate",
+        "published_sample": 7,
+        "E_sim_gpa": 0.7725778861869539,
+        "E_ref_gpa": 1.08,
+        "signed_difference_percent": -28.465010538245018,
+        "passes_declared_20_percent_screen": false,
+        "nodes": 816,
+        "triangles": 1408,
+        "rho_relative_sim_percent": 6.191624525451029,
+        "rho_relative_ref_percent": 7.5,
+        "fit_r2": 0.9999860489449831,
+        "max_KE_IE_fit_percent": 0.009759413059241074
+      }
+    ],
+    "sensitivity_checks": [
+      {
+        "kind": "mesh",
+        "anchor_id": "llnl_sample_07",
+        "candidate_id": "llnl_sample_07_mesh",
+        "relative_change": -0.022247952436470708,
+        "limit": 0.1,
+        "passed": true
+      },
+      {
+        "kind": "time_step",
+        "anchor_id": "llnl_sample_07",
+        "candidate_id": "llnl_sample_07_time_step",
+        "relative_change": -1.4864718074214522e-06,
+        "limit": 0.05,
+        "passed": true
+      },
+      {
+        "kind": "rate",
+        "anchor_id": "llnl_sample_07",
+        "candidate_id": "llnl_sample_07_rate",
+        "relative_change": 7.538808998330815e-05,
+        "limit": 0.05,
+        "passed": true
+      }
+    ],
+    "experimental_validation": false
+  },
+  "mechanics_references": [
+    {
+      "id": "compression_soft_8mm",
+      "specification": {
+        "youngs_modulus_mpa": 1100.0,
+        "poissons_ratio": 0.3,
+        "density_kg_m3": 1050.0,
+        "cube_length_mm": 8.0,
+        "compression_mm": 0.04,
+        "loading_duration_s": 0.012,
+        "hold_duration_s": 0.003,
+        "platen_mass_kg": 1.0,
+        "time_step_scale": 0.2
+      },
+      "passed": true,
+      "reference_force_n": 352.0,
+      "measured_force_n": 352.000251,
+      "metrics": {
+        "analytical_stiffness_n_mm": 8800.0,
+        "measured_stiffness_n_mm": 8799.920636501545,
+        "analytical_final_force_n": 352.0,
+        "measured_final_force_n": 352.000251,
+        "analytical_work_j": 0.00704,
+        "measured_contact_work_j": 0.007041131975370122,
+        "measured_internal_energy_j": 0.007040006999999999,
+        "final_displacement_mm": 0.04,
+        "stiffness_relative_error": 9.018579369857171e-06,
+        "force_relative_error": 7.130681818345863e-07,
+        "contact_work_relative_error": 0.00016079195598317497,
+        "internal_energy_relative_error": 9.943181815685875e-07,
+        "energy_balance_relative_error": 0.00047827940340919507
+      },
+      "absolute_force_difference_percent": 7.130681818345863e-05
+    },
+    {
+      "id": "compression_stiff_12mm",
+      "specification": {
+        "youngs_modulus_mpa": 2600.0,
+        "poissons_ratio": 0.34,
+        "density_kg_m3": 1180.0,
+        "cube_length_mm": 12.0,
+        "compression_mm": 0.06,
+        "loading_duration_s": 0.012,
+        "hold_duration_s": 0.003,
+        "platen_mass_kg": 1.0,
+        "time_step_scale": 0.2
+      },
+      "passed": true,
+      "reference_force_n": 1872.0,
+      "measured_force_n": 1872.0004500000005,
+      "metrics": {
+        "analytical_stiffness_n_mm": 31200.0,
+        "measured_stiffness_n_mm": 31199.759472281316,
+        "analytical_final_force_n": 1872.0,
+        "measured_final_force_n": 1872.0004500000005,
+        "analytical_work_j": 0.056159999999999995,
+        "measured_contact_work_j": 0.05616873355323981,
+        "measured_internal_energy_j": 0.05616005000000001,
+        "final_displacement_mm": 0.06,
+        "stiffness_relative_error": 7.709221752749684e-06,
+        "force_relative_error": 2.403846155463185e-07,
+        "contact_work_relative_error": 0.0001555119878884348,
+        "internal_energy_relative_error": 8.903133905668881e-07,
+        "energy_balance_relative_error": 0.0011827178757121389
+      },
+      "absolute_force_difference_percent": 2.403846155463185e-05
+    },
+    {
+      "id": "impact_6mm_075kg",
+      "specification": {
+        "youngs_modulus_mpa": 1800.0,
+        "poissons_ratio": 0.32,
+        "density_kg_m3": 1150.0,
+        "cube_length_mm": 6.0,
+        "platen_mass_kg": 0.75,
+        "time_step_scale": 0.1,
+        "initial_velocity_mm_s": 80.0,
+        "initial_gap_mm": 0.003,
+        "duration_s": 0.0016
+      },
+      "passed": true,
+      "reference_force_n": 227.68399153212331,
+      "measured_force_n": 228.3679,
+      "metrics": {
+        "analytical_peak_force_n": 227.68399153212331,
+        "measured_peak_force_n": 228.3679,
+        "analytical_maximum_compression_mm": 0.021081851067789197,
+        "measured_maximum_compression_mm": 0.02110514,
+        "analytical_contact_duration_s": 0.0008278823554830084,
+        "analytical_duration_above_1_percent_peak_s": 0.0008226118048710618,
+        "measured_duration_above_1_percent_peak_s": 0.00082430879,
+        "analytical_contact_impulse_ns": 0.12,
+        "measured_contact_impulse_ns": 0.12015055836495832,
+        "measured_restitution_coefficient": 1.00217775,
+        "analytical_initial_energy_j": 0.0024000000000000002,
+        "measured_initial_global_kinetic_energy_j": 0.0024,
+        "measured_peak_internal_energy_j": 0.0024056639999999996,
+        "measured_final_impactor_kinetic_energy_j": 0.0024104645822281504,
+        "maximum_energy_balance_relative_error": 0.002401873374999712,
+        "maximum_external_work_fraction": 0.0022164999999999997,
+        "cube_to_impactor_mass_ratio": 0.00033120000000000003
+      },
+      "absolute_force_difference_percent": 0.3003761763286761
+    },
+    {
+      "id": "shell_bending_12mm",
+      "specification": {
+        "youngs_modulus_mpa": 2200.0,
+        "poissons_ratio": 0.3,
+        "density_kg_m3": 1150.0,
+        "length_mm": 12.0,
+        "width_mm": 0.6,
+        "thickness_mm": 0.15,
+        "tip_displacement_mm": 0.04,
+        "loading_duration_s": 0.03,
+        "hold_duration_s": 0.01,
+        "longitudinal_cells": 8,
+        "width_cells": 2,
+        "time_step_scale": 0.3
+      },
+      "passed": true,
+      "reference_force_n": 2.5781249999999996e-05,
+      "measured_force_n": 2.6223486524064176e-05,
+      "metrics": {
+        "analytical_tip_stiffness_n_mm": 0.0006445312499999999,
+        "analytical_final_force_n": 2.5781249999999996e-05,
+        "measured_final_force_n": 2.6223486524064176e-05,
+        "measured_final_stiffness_n_mm": 0.0006555871631016044,
+        "analytical_work_j": 5.15625e-10,
+        "measured_internal_energy_j": 5.245761283422459e-10,
+        "force_relative_error": 0.017153416690974144,
+        "internal_energy_relative_error": 0.01735976405768902,
+        "energy_balance_relative_error": 2.1129696962154874e-07,
+        "final_tip_displacement_mm": 0.04
+      },
+      "absolute_force_difference_percent": 1.7153416690974144
+    }
+  ],
+  "server_comparison": {
+    "comparison": {
+      "elastic_modulus_mpa": 725.7425105394428,
+      "intercept_mpa": 0.009377284497185752,
+      "r_squared": 0.9999863225454504,
+      "fitted_samples": 462,
+      "fit_green_lagrange_strain": [
+        0.0005,
+        0.002
+      ],
+      "maximum_specimen_kinetic_to_internal_in_fit": 0.0004183701656549704,
+      "stress_definition": "Recorded contact force / full specimen cross-sectional area",
+      "strain_definition": "0.5 * (1 - (1 - recorded_displacement / initial_height)^2)",
+      "maximum_recorded_strain": 0.0029954999999999843,
+      "recorded_end_time_s": 0.009995003,
+      "reference_modulus_mpa": 1080.0,
+      "readout_uncertainty_mpa": 100,
+      "signed_relative_error": -0.3280161939449603,
+      "absolute_relative_error": 0.3280161939449603,
+      "within_declared_literature_screen": false,
+      "quasi_static_energy_screen_passed": true,
+      "fit_linearity_screen_passed": true,
+      "estimated_shell_relative_density": 0.06133143317266159,
+      "reported_nominal_relative_density": 0.075,
+      "nodes": 11620,
+      "triangles": 22336,
+      "pipeline_numerical_status": "checks_incomplete",
+      "pipeline_checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 11620,
+            "triangle_count": 22336,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 912,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.19950858879836464,
+            "minimum_triangle_area_mm2": 0.035605705867558915,
+            "minimum_triangle_quality": 0.3407312612796845,
+            "median_triangle_quality": 0.9081998449578959,
+            "surface_area_mm2": 4949.825628058438,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                40.0,
+                40.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 2.4147350785597155e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 7.463284396145893e-05,
+          "status": "passed",
+          "detail": "max |stored − initial − external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 6.932261846429906e-07,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy ≤ 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "monotonic_loading",
+          "value": null,
+          "status": "passed",
+          "detail": "Compression analysis assumes a monotonic loading path"
+        },
+        {
+          "name": "quasi_static_max_kinetic_internal_ratio",
+          "value": 0.0007041467512135421,
+          "status": "passed",
+          "detail": "Specimen-part KE + global rotational energy (only specimen rotates in this guided-plane fixture); prescribed platen translational KE excluded; time-matched KE/IE ≤ 5%; startup below 1% peak IE excluded. Rate/contact convergence is also required"
+        }
+      ],
+      "experimental_validation": false,
+      "conclusion": "Conditional literature comparison; unresolved geometry, boundary and material provenance prevent an experimental validation claim"
+    },
+    "benchmark": {
+      "run_id": "ca01348dc50d",
+      "name": "llnl_sample_07_48s_8t_20261018",
+      "threads": 8,
+      "target": "linux64",
+      "solver_release": "latest-20261011",
+      "started_utc": "2026-10-18T18:12:42.981190+00:00",
+      "completed_utc": "2026-10-18T19:06:03.712344+00:00",
+      "preparation_s": 0.281353,
+      "starter_s": 0.31162878999020904,
+      "engine_s": 3182.3130011929898,
+      "history_conversion_s": 0.015978830051608384,
+      "animation_conversion_s": 1.9772754980949685,
+      "total_job_s": 3200.731154,
+      "native_steps_reported": 2443364,
+      "native_engine_wall_s": 1.45,
+      "native_cpu_user_s_printed": 25370.0,
+      "native_cpu_profile_s_printed": {
+        "CONTACT SORTING": 0.0,
+        "CONTACT FORCES": 6.883,
+        "ELEMENT FORCES": 16330.0,
+        "KINEMATIC COND": 1110.0,
+        "INTEGRATION": 2856.0,
+        "ASSEMBLING": 2029.0,
+        "OTHERS (including I/O)": 3039.0,
+        "TOTAL": 25370.0
+      },
+      "last_stable_time_step_s": 4.0927e-09,
+      "average_observed_cpu_percent": 799.9690799063386,
+      "resource_sample_count": 295,
+      "first_resource_sample_utc": "2026-10-18T18:16:33.823042+00:00",
+      "last_resource_sample_utc": "2026-10-18T19:05:36.896160+00:00",
+      "cumulative_process_cpu_s_at_last_sample": 25385.39,
+      "maximum_observed_rss_bytes": 117587968,
+      "resource_sampling_note": "Ten-second process samples begin after submission. CPU utilization and maximum RSS describe the observed window, not an exact full-run accounting or system-wide peak.",
+      "source_request_sha256": "4890486c03f10ec9aeb6c22155cbd90f10022f11a7207ecd24fccda0c9906540",
+      "artifact_sha256": {
+        "request.json": "4890486c03f10ec9aeb6c22155cbd90f10022f11a7207ecd24fccda0c9906540",
+        "case.json": "270e43e9ff5949d8f1501bdd1c9f1e717c5c115182a5eb969dbf0010b5a054b4",
+        "history.csv": "69cece4059fdd4e318f9cedbfc020244b7b22a8f4031b0ef5b00bdaea12cda5c",
+        "summary.json": "2c3d1a69116c8b9b3c14d196451a389c2c53a88c0ea74ad27304214cb123e875",
+        "execution.json": "c260cbfe35a2d4ae419c2581bd6674b8324ac256cab0051650acc77a8d271db6"
+      },
+      "timing_scope": "Preparation-state timestamp through completion-state timestamp; excludes browser preflight, queueing before preparation, SSH transfers and PDF generation.",
+      "execution_route": "Ordinary website Run simulation; no agent campaign timeout. The copied source-study protocol's 300-second runner budget belongs to the historical study, not this website job.",
+      "solver_executable_sha256": {
+        "starter": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+        "engine": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4"
+      },
+      "comparison_rules": "Keep resolved geometry/material/loading, mesh, time-step scale, histories, frames, solver binaries and code fixed. Change only thread count; include output conversion in the separate end-to-end timing. One run is not a scaling study.",
+      "other_processing_and_overhead_s": 15.831916688873662
+    },
+    "warning": "benchmark.native_engine_wall_s is erroneously first progress elapsed1.45s; use wrapper engine_s3182.313001 or final engine.log3182.26s. No thread-scaling comparison available."
+  }
+}

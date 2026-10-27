@@ -1,0 +1,119 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: impact  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     8
+ 19/10/2026
+ NC=       0 T= 0.0000E+00 DT= 9.2573E-08 ERR=  0.0% DM/M= 0.0000E+00
+     ANIMATION FILE: impactA001 WRITTEN
+ NC=    1000 T= 9.2573E-05 DT= 9.2573E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.35 s  REMAINING TIME=          7.26 s
+     ANIMATION FILE: impactA002 WRITTEN
+ NC=    2000 T= 1.8515E-04 DT= 9.2573E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          0.69 s  REMAINING TIME=          6.75 s
+ NC=    3000 T= 2.7771E-04 DT= 9.2557E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          1.03 s  REMAINING TIME=          6.36 s
+     ANIMATION FILE: impactA003 WRITTEN
+ NC=    4000 T= 3.7025E-04 DT= 9.2531E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          1.36 s  REMAINING TIME=          6.00 s
+ NC=    5000 T= 4.6278E-04 DT= 9.2499E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          1.70 s  REMAINING TIME=          5.64 s
+     ANIMATION FILE: impactA004 WRITTEN
+ NC=    6000 T= 5.5528E-04 DT= 9.2491E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          2.04 s  REMAINING TIME=          5.30 s
+ NC=    7000 T= 6.4777E-04 DT= 9.2482E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          2.37 s  REMAINING TIME=          4.95 s
+     ANIMATION FILE: impactA005 WRITTEN
+ NC=    8000 T= 7.4025E-04 DT= 9.2474E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          2.71 s  REMAINING TIME=          4.61 s
+ NC=    9000 T= 8.3273E-04 DT= 9.2483E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          3.05 s  REMAINING TIME=          4.27 s
+     ANIMATION FILE: impactA006 WRITTEN
+ NC=   10000 T= 9.2521E-04 DT= 9.2500E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          3.37 s  REMAINING TIME=          3.92 s
+     ANIMATION FILE: impactA007 WRITTEN
+ NC=   11000 T= 1.0177E-03 DT= 9.2530E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          3.71 s  REMAINING TIME=          3.58 s
+ NC=   12000 T= 1.1102E-03 DT= 9.2495E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          4.05 s  REMAINING TIME=          3.25 s
+     ANIMATION FILE: impactA008 WRITTEN
+ NC=   13000 T= 1.2027E-03 DT= 9.2526E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          4.40 s  REMAINING TIME=          2.91 s
+ NC=   14000 T= 1.2953E-03 DT= 9.2556E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          4.74 s  REMAINING TIME=          2.58 s
+     ANIMATION FILE: impactA009 WRITTEN
+ NC=   15000 T= 1.3879E-03 DT= 9.2566E-08 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=          5.08 s  REMAINING TIME=          2.24 s
+ NC=   16000 T= 1.4804E-03 DT= 9.2573E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          5.42 s  REMAINING TIME=          1.90 s
+     ANIMATION FILE: impactA010 WRITTEN
+ NC=   17000 T= 1.5730E-03 DT= 9.2572E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          5.77 s  REMAINING TIME=          1.57 s
+ NC=   18000 T= 1.6656E-03 DT= 9.2573E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          6.11 s  REMAINING TIME=          1.23 s
+     ANIMATION FILE: impactA011 WRITTEN
+ NC=   19000 T= 1.7581E-03 DT= 9.2573E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          6.45 s  REMAINING TIME=          0.89 s
+     ANIMATION FILE: impactA012 WRITTEN
+ NC=   20000 T= 1.8507E-03 DT= 9.2573E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          6.80 s  REMAINING TIME=          0.55 s
+ NC=   21000 T= 1.9433E-03 DT= 9.2573E-08 ERR=  0.1% DM/M= 0.0000E+00
+ ELAPSED TIME=          7.14 s  REMAINING TIME=          0.21 s
+     RESTART FILES: impact_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: impactA013 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .1686E+02 .8192E+01 .1169E+02 .8637E+01 .2463E+00 .5867E+01 .5806E+02
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .6054E-01     0.10 % 
+ ELEMENT FORCES..............: .1686E+02    29.03 % 
+ KINEMATIC COND..............: .8192E+01    14.11 % 
+ INTEGRATION.................: .1169E+02    20.13 % 
+ ASSEMBLING..................: .5867E+01    10.10 % 
+ OTHERS (including I/O)......: .1540E+02    26.53 % 
+ TOTAL.......................: .5806E+02   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       67 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       67 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       67 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       67 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          1 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB
+ RESTART FILE SIZE .........................:          1 MB
+  
+ ELAPSED TIME     =          7.35 s
+                          0:00:07
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :   21614

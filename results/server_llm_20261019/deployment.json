@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.5:35b",
+  "model_digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+  "ollama_version": "0.40.6",
+  "ollama_archive_sha256": "c164ab8b1b28e2a247c29719b8e404c423c5b83ae64c3ab4e59d50c7ff7fc5e0",
+  "server_root": "/home/akshat/Agentic_Material_Design",
+  "website": "http://localhost:8876/agent",
+  "inference_endpoint": "http://127.0.0.1:11434",
+  "gpu_index": 0,
+  "backend": "CUDA",
+  "configuration": "Server-only .env, no laptop credentials transferred",
+  "source_sha256": {
+    ".gitattributes": "592ee6ec44c969e72ad62ddfa00ab9b14d2b8dee7f81a1196560e5c992a46044",
+    ".env.example": "896cbce0f13442b826446f57086ed17768eea92efcd9d2b553c590af0ccb07e0",
+    "README.md": "d8de6a2a264f7ff350d5757f99df240889727565b55a377a4ce72dea89fa5b68",
+    "docs/server_setup.md": "9df0d5298ec095b695782495b89953d21dcf6e65a1e16c4613a529c8ae02d084",
+    "local_sim/agent_llm.py": "0f5fd1692612f548a8c5ebfed95b6176dd76570a46de2ccdebf0c4432dad14e2",
+    "local_sim/local_llm.py": "b455a4769de71fbc05e3c6878178a34a12f5ed31fc69ac9177be9e1ba6b11a32",
+    "local_sim/agent.py": "0155b25fba8531c728f49fd37f0865ad79912b7e2136a81bac175afc9ce8f359",
+    "web/agent-models.js": "f66b1de3cac52fa69f8224e87b44dbef4e28eb439ac7b3123a5d6c0fb4ffa0f6",
+    "tests/test_local_llm.py": "bac7b283ccc13d4178dcd8e16a9698cb01eda4fdf026b71fe78b40908ff04002",
+    "scripts/test_local_llm.py": "3a01c85e3838b52d48965da17bb65bb64aa2837692d724e4824320240e1b846f",
+    "scripts/start_server_llm.sh": "b8f809552159910ff3cd44e98fcb764bc9fa2281b866f559949c06ecbe62c876",
+    "scripts/setup_server_llm.sh": "e08a0abe18fadeb05c12ede24e29e5526ccf521f0936bb63a88ed62029b2d833"
+  }
+}

@@ -1,0 +1,2465 @@
+{
+  "schema_version": 1,
+  "experiment": 1,
+  "title": "PLA TPMS impact cushion \u2014 autonomous geometry investigation",
+  "snapshot_utc": "2026-10-19T14:13:21.101770+00:00",
+  "campaign_id": "4cf3d7f4a412",
+  "session_id": "d3529c6f9a26",
+  "study_status": "paused",
+  "stop_reason": "Agent used its 12-action decision budget without choosing an experiment or finishing; paused without fallback; no replacement experiment was selected",
+  "started_at": "2026-10-19T10:29:10.634509+00:00",
+  "last_updated": "2026-10-19T11:53:49.196481+00:00",
+  "requested_attempts": 13,
+  "submitted_attempts": 10,
+  "completed_solver_runs": 10,
+  "elapsed_seconds": 5078.571507810964,
+  "approved_budgets": {
+    "max_cases": 13,
+    "per_case_seconds": 0,
+    "total_seconds": 0,
+    "max_nodes": 30000,
+    "max_triangles": 60000,
+    "max_animation_frames": 0,
+    "max_disk_mb": 0,
+    "min_free_disk_mb": 0
+  },
+  "remaining_attempts": 3,
+  "validation_failures": [
+    {
+      "geometry": {
+        "topology": "primitive",
+        "dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "samples_per_cell": 11,
+        "phase_radians": [
+          0.8,
+          1.2,
+          0.9
+        ],
+        "sampling_grid_points": 12167,
+        "shell_wall_thickness_mm": 0.6
+      },
+      "diagnostic": {
+        "stage": "surface_projection_or_quality",
+        "message": "TPMS has 3 disconnected pieces; no pieces were removed",
+        "signature": "beebdc369ef7cbf8",
+        "surface_parameters": [
+          "topology",
+          "dimensions_mm",
+          "cells_per_axis",
+          "phase_radians",
+          "samples_per_cell"
+        ],
+        "facts": [
+          "The sampled midsurface is generated/projected before physical shell thickness is applied.",
+          "Changing only wall thickness, material, impact loading or damping cannot repair this midsurface projection failure.",
+          "Passing a count preview does not establish mesh quality. No force or displacement result exists for failed preparation."
+        ],
+        "investigation_options": [
+          "Inspect the geometry reference and previous failures sharing the same surface key.",
+          "Investigate phase offsets or another permitted geometric configuration, or return to a working topology.",
+          "Respect fixed sampling instructions; any refinement requires the scientific brief to permit it."
+        ],
+        "scope": "Diagnostic facts and avenues to investigate; no replacement configuration selected"
+      }
+    },
+    {
+      "geometry": {
+        "topology": "primitive",
+        "dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "samples_per_cell": 11,
+        "phase_radians": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "sampling_grid_points": 12167,
+        "shell_wall_thickness_mm": 0.6
+      },
+      "diagnostic": {
+        "stage": "surface_projection_or_quality",
+        "message": "TPMS has 8 disconnected pieces; no pieces were removed",
+        "signature": "73669efea91ecc40",
+        "surface_parameters": [
+          "topology",
+          "dimensions_mm",
+          "cells_per_axis",
+          "phase_radians",
+          "samples_per_cell"
+        ],
+        "facts": [
+          "The sampled midsurface is generated/projected before physical shell thickness is applied.",
+          "Changing only wall thickness, material, impact loading or damping cannot repair this midsurface projection failure.",
+          "Passing a count preview does not establish mesh quality. No force or displacement result exists for failed preparation."
+        ],
+        "investigation_options": [
+          "Inspect the geometry reference and previous failures sharing the same surface key.",
+          "Investigate phase offsets or another permitted geometric configuration, or return to a working topology.",
+          "Respect fixed sampling instructions; any refinement requires the scientific brief to permit it."
+        ],
+        "scope": "Diagnostic facts and avenues to investigate; no replacement configuration selected"
+      }
+    },
+    {
+      "geometry": {
+        "topology": "primitive",
+        "dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "cells_per_axis": [
+          2,
+          2,
+          2
+        ],
+        "samples_per_cell": 11,
+        "phase_radians": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "sampling_grid_points": 12167,
+        "shell_wall_thickness_mm": 0.6
+      },
+      "diagnostic": {
+        "stage": "surface_projection_or_quality",
+        "message": "TPMS has 8 disconnected pieces; no pieces were removed",
+        "signature": "73669efea91ecc40",
+        "surface_parameters": [
+          "topology",
+          "dimensions_mm",
+          "cells_per_axis",
+          "phase_radians",
+          "samples_per_cell"
+        ],
+        "facts": [
+          "The sampled midsurface is generated/projected before physical shell thickness is applied.",
+          "Changing only wall thickness, material, impact loading or damping cannot repair this midsurface projection failure.",
+          "Passing a count preview does not establish mesh quality. No force or displacement result exists for failed preparation."
+        ],
+        "investigation_options": [
+          "Inspect the geometry reference and previous failures sharing the same surface key.",
+          "Investigate phase offsets or another permitted geometric configuration, or return to a working topology.",
+          "Respect fixed sampling instructions; any refinement requires the scientific brief to permit it."
+        ],
+        "scope": "Diagnostic facts and avenues to investigate; no replacement configuration selected"
+      }
+    }
+  ],
+  "baseline_iteration": 1,
+  "preferred_tested_iteration": 9,
+  "selection_scope": "Lowest recorded peak force among completed runs satisfying compression <= 2.5 mm, mass <= .050 kg and no failed available checks. Missing convergence remains a limitation; not a controller decision or global optimum.",
+  "force_reduction_percent": 83.99199848888803,
+  "rows": [
+    {
+      "iteration": 1,
+      "run_id": "827781da37b8",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_01",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_01",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "gyroid",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            3,
+            3,
+            3
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 1.5535520045
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "5c15c273a2f51641d893128db7c1a14282cbbe05a467a5b4c95d1517b8d38604",
+      "mesh": {
+        "node_count": 16554,
+        "triangle_count": 31644
+      },
+      "geometry_quality": {
+        "node_count": 16554,
+        "triangle_count": 31644,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 1872,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.44269585233132785,
+        "minimum_triangle_area_mm2": 0.13250095042007393,
+        "minimum_triangle_quality": 0.401822882525363,
+        "median_triangle_quality": 0.9059945864009231,
+        "surface_area_mm2": 23474.122988364306,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 6.772360450213455e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 5309.997,
+        "peak_force_time_s": 0.0007260136,
+        "maximum_compression_mm": 0.3770728,
+        "contact_impulse_ns": 2.758993646017188,
+        "net_contact_work_j": 0.06041012089583853,
+        "positive_loading_work_j": 0.9815633926094699,
+        "final_platen_displacement_mm": -6.486507,
+        "peak_internal_energy_j": 0.9480663,
+        "restitution_coefficient_at_end": 0.9689087136988708,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.9209470614480001,
+        "impactor_kinetic_energy_loss_j": 0.06005279344999992,
+        "positive_loading_work_per_mass_j_kg": 21.70608485909633,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.04522066
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 16554,
+            "triangle_count": 31644,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 1872,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.44269585233132785,
+            "minimum_triangle_area_mm2": 0.13250095042007393,
+            "minimum_triangle_quality": 0.401822882525363,
+            "median_triangle_quality": 0.9059945864009231,
+            "surface_area_mm2": 23474.122988364306,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 6.772360450213455e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00046706360856245725,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 3.501932301570048e-05,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0003746050038710216,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 1097.9196708169766,
+        "execution_record_present": true
+      },
+      "worker_seconds": 1154.718369595008,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [],
+        "rationale": "Baseline chosen to establish a reference Gyroid impact response under the specified PLA assumptions and fixed impact/loading settings. This enables systematic comparison as we vary topology, cell counts, dimensions, thickness, and phases to explore lower peak forces while respecting compression and mass constraints.",
+        "expected_outcome": null
+      },
+      "departures": []
+    },
+    {
+      "iteration": 2,
+      "run_id": "83007b1e738a",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_02",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_02",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "diamond",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 1.0
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "7468b946fd7ada2c36642d2932bf8e763361b92debddc01014621b8c08bfbb6d",
+      "mesh": {
+        "node_count": 6348,
+        "triangle_count": 11872
+      },
+      "geometry_quality": {
+        "node_count": 6348,
+        "triangle_count": 11872,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 1056,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.654105517841869,
+        "minimum_triangle_area_mm2": 0.34048346186684936,
+        "minimum_triangle_quality": 0.3628618594717451,
+        "median_triangle_quality": 0.9006698569856644,
+        "surface_area_mm2": 19597.40754213763,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 3.164135620181696e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 4228.133,
+        "peak_force_time_s": 0.0009240038,
+        "maximum_compression_mm": 0.46825459999999997,
+        "contact_impulse_ns": 2.7690241019005075,
+        "net_contact_work_j": 0.047035958315543545,
+        "positive_loading_work_j": 0.9817328573062799,
+        "final_platen_displacement_mm": -6.260495,
+        "peak_internal_energy_j": 0.9551465,
+        "restitution_coefficient_at_end": 0.9761064714138648,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.9346808122580003,
+        "impactor_kinetic_energy_loss_j": 0.04631904263999975,
+        "positive_loading_work_per_mass_j_kg": 40.39922344383635,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.02430079
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 6348,
+            "triangle_count": 11872,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 1056,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.654105517841869,
+            "minimum_triangle_area_mm2": 0.34048346186684936,
+            "minimum_triangle_quality": 0.3628618594717451,
+            "median_triangle_quality": 0.9006698569856644,
+            "surface_area_mm2": 19597.40754213763,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 3.164135620181696e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.0005246378185523431,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 1.5559832968031604e-05,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0005467160956073446,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 207.14967835799325,
+        "execution_record_present": true
+      },
+      "worker_seconds": 227.25201475503854,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.cells_per_axis.0",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "path": "specimen.cells_per_axis.1",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "path": "specimen.cells_per_axis.2",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "path": "specimen.shell_wall_thickness_mm",
+            "before": 1.5535520045,
+            "after": 1.0
+          },
+          {
+            "path": "specimen.topology",
+            "before": "gyroid",
+            "after": "diamond"
+          }
+        ],
+        "rationale": "Switching to Diamond topology with fewer cells ([2,2,2]) and reduced thickness (1.0 mm) to significantly lower stiffness and peak force while maintaining mass under 50g.",
+        "expected_outcome": "Peak force should decrease substantially compared to Gyroid baseline due to lower relative density and different deformation mode of Diamond lattice."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 3,
+      "run_id": "9b1e6cb59877",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_03",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_03",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 1.0
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "f566515ef2cad08e84cc120b124624b4ea679f58bf685976d711449d3a2a98a3",
+      "mesh": {
+        "node_count": 3944,
+        "triangle_count": 7360
+      },
+      "geometry_quality": {
+        "node_count": 3944,
+        "triangle_count": 7360,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 592,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.4823316748279326,
+        "minimum_triangle_area_mm2": 0.10739531052418229,
+        "minimum_triangle_quality": 0.38930010500739354,
+        "median_triangle_quality": 0.8907727333398797,
+        "surface_area_mm2": 11840.955066915041,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 2.275957200481571e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 1534.631,
+        "peak_force_time_s": 0.001742003,
+        "maximum_compression_mm": 1.211323,
+        "contact_impulse_ns": 2.717053843824676,
+        "net_contact_work_j": 0.11548610844889004,
+        "positive_loading_work_j": 0.9812557428642599,
+        "final_platen_displacement_mm": -3.731719,
+        "peak_internal_energy_j": 0.9252377,
+        "restitution_coefficient_at_end": 0.9393630676926197,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.8656371884205001,
+        "impactor_kinetic_energy_loss_j": 0.11536266647749993,
+        "positive_loading_work_per_mass_j_kg": 66.83035887151662,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.01468278
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 3944,
+            "triangle_count": 7360,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 592,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.4823316748279326,
+            "minimum_triangle_area_mm2": 0.10739531052418229,
+            "minimum_triangle_quality": 0.38930010500739354,
+            "median_triangle_quality": 0.8907727333398797,
+            "surface_area_mm2": 11840.955066915041,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 2.275957200481571e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00022353761467876703,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 5.362782990792528e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0002678474943472783,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 424.23925382096786,
+        "execution_record_present": true
+      },
+      "worker_seconds": 437.21935957705136,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.topology",
+            "before": "diamond",
+            "after": "primitive"
+          }
+        ],
+        "rationale": "To complete the topology comparison phase, I am testing the Primitive lattice with [2,2,2] cells and 1.0 mm thickness. This matches the low-density configuration of Run 2 but uses a different geometry. Primitive lattices often exhibit distinct deformation modes (e.g., bending vs stretching dominance) which may yield lower peak forces or different energy absorption characteristics.",
+        "expected_outcome": "Primitive topology will likely show a peak force comparable to or lower than Diamond, potentially offering the lowest force among the three topologies at this density. Compression should remain well below 2.5 mm given the low mass and stiffness."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 4,
+      "run_id": "8e6cf091da0f",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_04",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_04",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 1.2
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "ba653b1507fcd2471ec9a36a6a3ab75c66c4da9b93475b77a02af65d53912b29",
+      "mesh": {
+        "node_count": 3944,
+        "triangle_count": 7360
+      },
+      "geometry_quality": {
+        "node_count": 3944,
+        "triangle_count": 7360,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 592,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.4823316748279326,
+        "minimum_triangle_area_mm2": 0.10739531052418229,
+        "minimum_triangle_quality": 0.38930010500739354,
+        "median_triangle_quality": 0.8907727333398797,
+        "surface_area_mm2": 11840.955066915041,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 2.275957200481571e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 1802.782,
+        "peak_force_time_s": 0.001492001,
+        "maximum_compression_mm": 1.050064,
+        "contact_impulse_ns": 2.7294673643233307,
+        "net_contact_work_j": 0.09923035273700193,
+        "positive_loading_work_j": 0.9812968235110853,
+        "final_platen_displacement_mm": -4.278434,
+        "peak_internal_energy_j": 0.9290363,
+        "restitution_coefficient_at_end": 0.9481435896264334,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.8818955870419998,
+        "impactor_kinetic_energy_loss_j": 0.09910426785600024,
+        "positive_loading_work_per_mass_j_kg": 55.69429729170095,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.017619339999999997
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 3944,
+            "triangle_count": 7360,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 592,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.4823316748279326,
+            "minimum_triangle_area_mm2": 0.10739531052418229,
+            "minimum_triangle_quality": 0.38930010500739354,
+            "median_triangle_quality": 0.8907727333398797,
+            "surface_area_mm2": 11840.955066915041,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 2.275957200481571e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.0002646155963301163,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 6.872222323282739e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0002754888517169839,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 475.77912048704457,
+        "execution_record_present": true
+      },
+      "worker_seconds": 489.0593086719746,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.shell_wall_thickness_mm",
+            "before": 1.0,
+            "after": 1.2
+          }
+        ],
+        "rationale": "To explore the trade-off between stiffness and force reduction, I will increase the shell thickness from 1.0 mm to 1.2 mm on the same Primitive [2,2,2] geometry. This should increase stiffness (reducing compression) and potentially raise peak force, helping to map the response curve near the optimal region. If the force rises too sharply, we can revert or try a different thickness.",
+        "expected_outcome": "Peak force will likely increase compared to Run 3 due to higher stiffness, but should remain significantly lower than the Gyroid baseline. Compression is expected to decrease (improve) towards the 2.5 mm limit. Mass will increase slightly but stay well below 50 g."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 5,
+      "run_id": "47cfc04dd0d8",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_05",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_05",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 0.6
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "7493b1e742b5ae035007cf4bcbd217456009dc9a9de18a42fa29a0a83d36be99",
+      "mesh": {
+        "node_count": 3944,
+        "triangle_count": 7360
+      },
+      "geometry_quality": {
+        "node_count": 3944,
+        "triangle_count": 7360,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 592,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.4823316748279326,
+        "minimum_triangle_area_mm2": 0.10739531052418229,
+        "minimum_triangle_quality": 0.38930010500739354,
+        "median_triangle_quality": 0.8907727333398797,
+        "surface_area_mm2": 11840.955066915041,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 2.275957200481571e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 862.338,
+        "peak_force_time_s": 0.001902016,
+        "maximum_compression_mm": 1.829647,
+        "contact_impulse_ns": 2.534106253199376,
+        "net_contact_work_j": 0.33918563361330506,
+        "positive_loading_work_j": 0.9811671245506655,
+        "final_platen_displacement_mm": -1.2170212999999999,
+        "peak_internal_energy_j": 0.8995742,
+        "restitution_coefficient_at_end": 0.8089288748452576,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.6419328770420001,
+        "impactor_kinetic_energy_loss_j": 0.33906697785599993,
+        "positive_loading_work_per_mass_j_kg": 111.37387224396906,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.008809669999999999
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 3944,
+            "triangle_count": 7360,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 592,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.4823316748279326,
+            "minimum_triangle_area_mm2": 0.10739531052418229,
+            "minimum_triangle_quality": 0.38930010500739354,
+            "median_triangle_quality": 0.8907727333398797,
+            "surface_area_mm2": 11840.955066915041,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 2.275957200481571e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00013909512742096454,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 2.5463191363202725e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0002894567971859128,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 290.6539108760189,
+        "execution_record_present": true
+      },
+      "worker_seconds": 304.6059621790191,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.shell_wall_thickness_mm",
+            "before": 1.2,
+            "after": 0.6
+          }
+        ],
+        "rationale": "To minimize peak force, I will test the minimum allowable shell thickness (0.6 mm) on the best-performing Primitive [2,2,2] topology. Lower thickness should reduce stiffness and peak force further, potentially increasing compression but likely keeping it under the 2.5 mm limit given the low mass.",
+        "expected_outcome": "Peak force will decrease below 1535 N (Run 3). Compression will increase above 1.21 mm but remain <= 2.5 mm. Mass will drop to ~14 g."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 6,
+      "run_id": "57f5402d9744",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_06",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_06",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            3,
+            3,
+            3
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 0.6
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "8238a95aaaf95df2f66bdc29df7fec64d70d0c51fe00154cf853e6635c39a8c5",
+      "mesh": {
+        "node_count": 12978,
+        "triangle_count": 24840
+      },
+      "geometry_quality": {
+        "node_count": 12978,
+        "triangle_count": 24840,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 1332,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.321554105424276,
+        "minimum_triangle_area_mm2": 0.047731213468767096,
+        "minimum_triangle_quality": 0.3893002279970458,
+        "median_triangle_quality": 0.8926122692562717,
+        "surface_area_mm2": 17761.060993659554,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 6.5503158452884236e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 1591.489,
+        "peak_force_time_s": 0.001715011,
+        "maximum_compression_mm": 1.170936,
+        "contact_impulse_ns": 2.7188065194717366,
+        "net_contact_work_j": 0.1128488302467976,
+        "positive_loading_work_j": 0.9811616199020524,
+        "final_platen_displacement_mm": -3.863973,
+        "peak_internal_energy_j": 0.9278364,
+        "restitution_coefficient_at_end": 0.9407744907240165,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.8682404377680002,
+        "impactor_kinetic_energy_loss_j": 0.11275941712999982,
+        "positive_loading_work_per_mass_j_kg": 74.25038507658414,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.01321423
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 12978,
+            "triangle_count": 24840,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 1332,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.321554105424276,
+            "minimum_triangle_area_mm2": 0.047731213468767096,
+            "minimum_triangle_quality": 0.3893002279970458,
+            "median_triangle_quality": 0.8926122692562717,
+            "surface_area_mm2": 17761.060993659554,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 6.5503158452884236e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00013691020387348378,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 4.84370304937379e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.00021465957965021112,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 1124.324626852991,
+        "execution_record_present": true
+      },
+      "worker_seconds": 1170.002729958971,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.cells_per_axis.0",
+            "before": 2,
+            "after": 3
+          },
+          {
+            "path": "specimen.cells_per_axis.1",
+            "before": 2,
+            "after": 3
+          },
+          {
+            "path": "specimen.cells_per_axis.2",
+            "before": 2,
+            "after": 3
+          }
+        ],
+        "rationale": "To test if increasing cell density (lowering relative stiffness further) reduces peak force while maintaining compliance, I propose increasing cells to [3,3,3] on the Primitive topology with the same 0.6 mm thickness. The preview confirms node count (12,978) and triangle count (24,840) are within the hard limits (22k nodes, 43k triangles).",
+        "expected_outcome": "Peak force should decrease further below 862 N due to lower relative density. Compression may increase but is expected to remain under 2.5 mm given the low mass and previous trend. Mass will increase slightly compared to Run 5 but stay well below 50 g."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 7,
+      "run_id": "692065afc40b",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_07",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_07",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "diamond",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            3,
+            3,
+            3
+          ],
+          "phase_radians": [
+            0.2,
+            0.4,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 0.6
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "85476ede267a7466a9a26acd7bc8a91c18b50a17a7e402fc458f01273fd5a2ee",
+      "mesh": {
+        "node_count": 20808,
+        "triangle_count": 40068
+      },
+      "geometry_quality": {
+        "node_count": 20808,
+        "triangle_count": 40068,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 2376,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.43607099239556335,
+        "minimum_triangle_area_mm2": 0.15132591908969412,
+        "minimum_triangle_quality": 0.36286149513766075,
+        "median_triangle_quality": 0.9030920499732618,
+        "surface_area_mm2": 29392.083754471758,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 7.382983113757291e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 4115.493,
+        "peak_force_time_s": 0.000920034,
+        "maximum_compression_mm": 0.48656299999999997,
+        "contact_impulse_ns": 2.7749054958647994,
+        "net_contact_work_j": 0.03817820952975228,
+        "positive_loading_work_j": 0.9814745198565099,
+        "final_platen_displacement_mm": -6.234787,
+        "peak_internal_energy_j": 0.9603882,
+        "restitution_coefficient_at_end": 0.9806027497404896,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.9433115599680001,
+        "impactor_kinetic_energy_loss_j": 0.03768829492999992,
+        "positive_loading_work_per_mass_j_kg": 44.882363347312285,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.021867710000000002
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 20808,
+            "triangle_count": 40068,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 2376,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.43607099239556335,
+            "minimum_triangle_area_mm2": 0.15132591908969412,
+            "minimum_triangle_quality": 0.36286149513766075,
+            "median_triangle_quality": 0.9030920499732618,
+            "surface_area_mm2": 29392.083754471758,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 7.382983113757291e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00033073037716610266,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 1.2189373005624184e-05,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.00036268965086378374,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 669.6456227370072,
+        "execution_record_present": true
+      },
+      "worker_seconds": 748.2627007958945,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.topology",
+            "before": "primitive",
+            "after": "diamond"
+          }
+        ],
+        "rationale": "To compare topologies at similar complexity and low thickness, I propose testing Diamond topology with [3,3,3] cells and 0.6 mm thickness. This allows a direct comparison of Primitive vs. Diamond performance at the same cell count and thickness, while staying within mesh limits (20,808 nodes, 40,068 triangles). If Diamond performs better than Primitive [3,3,3], it might also outperform Primitive [2,2,2] or offer a different trade-off.",
+        "expected_outcome": "Peak force may be lower than 1591 N (Run 6) if Diamond topology is more compliant at this density. Compression should remain below 2.5 mm given the low mass and previous trends. Mass expected around 13-14 g."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 8,
+      "run_id": "8929674e403d",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_08",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_08",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 0.6
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "9a0b5f6a7f7c5ddd05cb8bb2b2520675a3561b0879191b52c69c604cf118f380",
+      "mesh": {
+        "node_count": 3936,
+        "triangle_count": 7360
+      },
+      "geometry_quality": {
+        "node_count": 3936,
+        "triangle_count": 7360,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 576,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.9221037451568996,
+        "minimum_triangle_area_mm2": 0.5839240392292566,
+        "minimum_triangle_quality": 0.5094591695349519,
+        "median_triangle_quality": 0.8800545368678622,
+        "surface_area_mm2": 11837.831248730097,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 2.3314683517128287e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 1107.11,
+        "peak_force_time_s": 0.002229027,
+        "maximum_compression_mm": 1.6276199999999998,
+        "contact_impulse_ns": 2.712132682132817,
+        "net_contact_work_j": 0.121902290823621,
+        "positive_loading_work_j": 0.9813164351000908,
+        "final_platen_displacement_mm": -2.428205,
+        "peak_internal_energy_j": 0.9408053,
+        "restitution_coefficient_at_end": 0.9360297676756283,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.85950471605,
+        "impactor_kinetic_energy_loss_j": 0.121495138848,
+        "positive_loading_work_per_mass_j_kg": 111.42021501894723,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.008807347
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 3936,
+            "triangle_count": 7360,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 576,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.9221037451568996,
+            "minimum_triangle_area_mm2": 0.5839240392292566,
+            "minimum_triangle_quality": 0.5094591695349519,
+            "median_triangle_quality": 0.8800545368678622,
+            "surface_area_mm2": 11837.831248730097,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 2.3314683517128287e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00019681732925577305,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 5.077757321307608e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0016987990403616346,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 79.15379100199789,
+        "execution_record_present": true
+      },
+      "worker_seconds": 93.51222418795805,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.cells_per_axis.0",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "path": "specimen.cells_per_axis.1",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "path": "specimen.cells_per_axis.2",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "path": "specimen.phase_radians",
+            "before": [
+              0.2,
+              0.4,
+              1.0
+            ],
+            "after": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "path": "specimen.topology",
+            "before": "diamond",
+            "after": "primitive"
+          }
+        ],
+        "rationale": "To test if the specific phase offsets used in the baseline (and Runs 3-6) are optimal for the Primitive topology at minimum thickness, I will run a new experiment with the same geometry ([2,2,2], t=0.6) but with zero phase offsets [0,0,0]. This isolates the effect of phase alignment on the deformation mode and peak force. If the force is lower, we have found a better configuration; if higher or similar, we can conclude the baseline phases are near-optimal for this geometry.",
+        "expected_outcome": "Peak force will be compared to 862 N (Run 5). Compression should remain around 1.8 mm. Mass should remain ~8.8 g. The hypothesis is that phase alignment significantly affects the initial contact stiffness and buckling mode of the Primitive lattice."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 9,
+      "run_id": "260c196c2ae3",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_09",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_09",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 0.6
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "d4a0ef43190c6ac3e15a55372e31bfbb98fd943f691d47f3a5d35003fbf4efe2",
+      "mesh": {
+        "node_count": 3936,
+        "triangle_count": 7264
+      },
+      "geometry_quality": {
+        "node_count": 3936,
+        "triangle_count": 7264,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 672,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.6504087792568003,
+        "minimum_triangle_area_mm2": 0.42671581179220763,
+        "minimum_triangle_quality": 0.31854772828540406,
+        "median_triangle_quality": 0.8916190856424697,
+        "surface_area_mm2": 11841.244832500048,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 3.2751579226442118e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 850.0244,
+        "peak_force_time_s": 0.00198505,
+        "maximum_compression_mm": 1.861049,
+        "contact_impulse_ns": 2.502975231807562,
+        "net_contact_work_j": 0.37409071894660917,
+        "positive_loading_work_j": 0.981232678428857,
+        "final_platen_displacement_mm": -1.0592621,
+        "peak_internal_energy_j": 0.8932062,
+        "restitution_coefficient_at_end": 0.7867002114635822,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.607138085682,
+        "impactor_kinetic_energy_loss_j": 0.373861769216,
+        "positive_loading_work_per_mass_j_kg": 111.37858777319572,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.008809886
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 3936,
+            "triangle_count": 7264,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 672,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.6504087792568003,
+            "minimum_triangle_area_mm2": 0.42671581179220763,
+            "minimum_triangle_quality": 0.31854772828540406,
+            "median_triangle_quality": 0.8916190856424697,
+            "surface_area_mm2": 11841.244832500048,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 3.2751579226442118e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.00016776941896006853,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 2.7099520804938436e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.00048561516731004663,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 116.51029548805673,
+        "execution_record_present": true
+      },
+      "worker_seconds": 130.46594912,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.phase_radians",
+            "before": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "after": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "rationale": "Testing phase offsets [1.0, 1.0, 1.0] on the best-performing geometry (Primitive, [2,2,2], t=0.6mm) to see if a different alignment reduces peak force further than the current best of 862 N.",
+        "expected_outcome": "Peak force may be lower than 1107 N and potentially lower than 862 N if this phase set promotes earlier buckling or a more compliant contact mode. Compression expected to remain < 2.5 mm."
+      },
+      "departures": []
+    },
+    {
+      "iteration": 10,
+      "run_id": "2a2f34646fa3",
+      "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_10",
+      "status": "completed",
+      "request": {
+        "name": "PLA_TPMS_impact_cushion_thirteen_4cf3d7f4_trial_10",
+        "test_type": "impact",
+        "loading_axis": "z",
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": true
+        },
+        "numerics": {
+          "shell_damping": 0.0001,
+          "contact_damping": 0.05
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 6000,
+        "animation_intervals": 60,
+        "schema_version": 2,
+        "specimen": {
+          "topology": "primitive",
+          "dimensions_mm": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "cells_per_axis": [
+            2,
+            2,
+            2
+          ],
+          "phase_radians": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "samples_per_cell": 11,
+          "shell_wall_thickness_mm": 0.6
+        },
+        "material": {
+          "name": "PLA_ASSUMED_UNCALIBRATED",
+          "model": "elastoplastic",
+          "density_kg_m3": 1240.0,
+          "youngs_modulus_mpa": 3000.0,
+          "poissons_ratio": 0.36,
+          "plastic_curve": [
+            [
+              0.0,
+              52.0
+            ],
+            [
+              0.02,
+              55.0
+            ],
+            [
+              1.0,
+              55.0
+            ]
+          ],
+          "id": "custom"
+        },
+        "impact": {
+          "impactor_mass_kg": 1.0,
+          "initial_gap_mm": 0.5,
+          "duration_s": 0.006,
+          "drop_height_mm": 100.0
+        },
+        "compression": {
+          "displacement_mm": 2.5,
+          "duration_s": 0.04,
+          "hold_duration_s": 0.01,
+          "platen_mass_kg": 1.0
+        }
+      },
+      "request_sha256": "a436c7c1202fdd258b338d4daeea25c91118adb5494da06bf5416a2b50d2434e",
+      "mesh": {
+        "node_count": 3936,
+        "triangle_count": 7360
+      },
+      "geometry_quality": {
+        "node_count": 3936,
+        "triangle_count": 7360,
+        "connected_components": 1,
+        "loading_face_spanning_components": 1,
+        "boundary_edge_count": 576,
+        "nonmanifold_edge_count": 0,
+        "minimum_edge_mm": 0.7729519767284693,
+        "minimum_triangle_area_mm2": 0.3385197480163577,
+        "minimum_triangle_quality": 0.43665321731678763,
+        "median_triangle_quality": 0.8935513786192629,
+        "surface_area_mm2": 11843.876031663467,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            50.0
+          ]
+        ],
+        "maximum_implicit_field_residual": 2.609024107869118e-15,
+        "passed": true
+      },
+      "metrics": {
+        "peak_contact_force_n": 1078.913,
+        "peak_force_time_s": 0.002292016,
+        "maximum_compression_mm": 1.673978,
+        "contact_impulse_ns": 2.7091722343568927,
+        "net_contact_work_j": 0.12568264502759371,
+        "positive_loading_work_j": 0.9812602255865455,
+        "final_platen_displacement_mm": -2.2794119999999998,
+        "peak_internal_energy_j": 0.9315175000000001,
+        "restitution_coefficient_at_end": 0.9339022812651263,
+        "initial_impactor_kinetic_energy_j": 0.980999854898,
+        "final_impactor_kinetic_energy_j": 0.85560204845,
+        "impactor_kinetic_energy_loss_j": 0.12539780644800003,
+        "positive_loading_work_per_mass_j_kg": 111.35697039922913,
+        "compressive_modulus_mpa_2_to_5_percent": null,
+        "work_to_50_percent_j": null,
+        "work_to_50_percent_per_mass_j_kg": null,
+        "work_to_50_percent_per_volume_j_mm3": null,
+        "terminal_engineering_strain": null,
+        "peak_engineering_stress_mpa": null,
+        "initial_stiffness_n_mm_2_to_5_percent": null,
+        "work_to_current_strain_limit_j": null,
+        "work_to_current_strain_limit_per_mass_j_kg": null,
+        "work_to_current_strain_limit_per_volume_j_mm3": null,
+        "specimen_mass_kg": 0.008811844
+      },
+      "checks": [
+        {
+          "name": "solver_completed",
+          "value": null,
+          "status": "passed",
+          "detail": "Successful solver termination is required"
+        },
+        {
+          "name": "geometry_quality",
+          "value": {
+            "node_count": 3936,
+            "triangle_count": 7360,
+            "connected_components": 1,
+            "loading_face_spanning_components": 1,
+            "boundary_edge_count": 576,
+            "nonmanifold_edge_count": 0,
+            "minimum_edge_mm": 0.7729519767284693,
+            "minimum_triangle_area_mm2": 0.3385197480163577,
+            "minimum_triangle_quality": 0.43665321731678763,
+            "median_triangle_quality": 0.8935513786192629,
+            "surface_area_mm2": 11843.876031663467,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                50.0,
+                50.0
+              ]
+            ],
+            "maximum_implicit_field_residual": 2.609024107869118e-15,
+            "passed": true
+          },
+          "status": "passed",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "convergence",
+          "value": null,
+          "status": "unavailable",
+          "detail": "Requires recorded independent verification"
+        },
+        {
+          "name": "energy_balance_relative_error",
+          "value": 0.0001759304791029406,
+          "status": "passed",
+          "detail": "max |stored \u2212 initial \u2212 external work| / max(initial energy, supplied work); limit 5%; terms: accounted_balance_energy_j"
+        },
+        {
+          "name": "artificial_to_peak_internal_energy",
+          "value": 4.0857063876953455e-06,
+          "status": "passed",
+          "detail": "Conservative screen: max absolute global OR specimen-part artificial/hourglass energy / peak internal energy \u2264 5%; both outputs remain distinct; not a mesh convergence proof"
+        },
+        {
+          "name": "force_acceleration_nrmse",
+          "value": 0.0016689269031228036,
+          "status": "passed",
+          "detail": "m(g \u2212 dv/dt) versus contact resultant; excludes endpoints and <5% peak force; limit 15%; differentiation is sampling-sensitive"
+        }
+      ],
+      "numerical_status": "checks_incomplete",
+      "execution": {
+        "threads": 16,
+        "engine_seconds": 107.56062607700005,
+        "execution_record_present": true
+      },
+      "worker_seconds": 122.05369117110968,
+      "error": null,
+      "decision": {
+        "source": "llm",
+        "changes": [
+          {
+            "path": "specimen.phase_radians",
+            "before": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "after": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        ],
+        "rationale": "To further explore the sensitivity of the Primitive lattice to phase offsets, I will test a symmetric intermediate phase offset [0.5, 0.5, 0.5]. The previous runs showed that Phase=[0,0,0] was stiff (1107 N) and Phase=[1,1,1] was compliant (850 N). Testing the midpoint [0.5, 0.5, 0.5] may reveal if there is a non-linear response or an even more compliant configuration between these extremes. This continues the systematic exploration of phase space for the most promising geometry found so far.",
+        "expected_outcome": "Peak force is expected to be comparable to or lower than 850 N, potentially revealing an optimal phase alignment. Compression should remain within the 2.5 mm limit given the low mass and previous trends. Mass will remain ~8.8 g."
+      },
+      "departures": []
+    }
+  ],
+  "evidence_sha256": {
+    "run-01-history.csv": "3b36f4a08cdf539854096a38cb0803d554799f69306cd2e4ccbd88debf69f083",
+    "run-01-engine.log": "91ec5ed046cbc10a77948be26df543dd431b680b079e4bd808f48f75289c8f41",
+    "run-01-summary.json": "8ede8b791788500dcd7fe110261826cbf85ef268a823978d2937f575eb9a0e72",
+    "run-01-request.json": "798dec7b159aa84af6aeeceb53f83e9260f4e07eda11f341ecef904dde4d4b7f",
+    "run-09-history.csv": "30c5915017e93f85a36b153055a5a17ab9e5bb3d967a8f60f3599cd09d21a715",
+    "run-09-engine.log": "6acad332dbbed5e0628eaa15f2e3f2975f4ef8e6d517e7335ba0541d17eda95a",
+    "run-09-summary.json": "7f83fd7fee6a61e69a2b02aa142c2789c8d0070be58e8c62b7f8d89d000c0cfc",
+    "run-09-request.json": "e76ac48afcb0cd84e267b5cd172bc081bfa04fb3ee21fafe84eac1ab0e155c7a",
+    "force-time.svg": "c47ff5eda516b0311b7a978a2201fd84e0754ead3770b9051ff0374832c53130",
+    "force-compression.svg": "55481da07a8755d8945fa9859986ef98ebe0f1bcb94f7883250f8ab1025dc7e1",
+    "campaign-record.json": "db1592b2950ff138a917e512f874c73deb25c25cbd980f4cefa4f58d418c81dc"
+  },
+  "scope": "Frozen research record. This publication does not launch, resume, cancel or modify any study."
+}

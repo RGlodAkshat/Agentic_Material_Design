@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 from local_sim.agent import AgentService, declaration
 from local_sim.agent_analysis import run_evidence, field_unit, selected_run_context
-from local_sim.agent_llm import LOCAL_MODEL, resolve_model_selection
+from local_sim.agent_llm import LOCAL_MODEL, SERVER_LOCAL_MODEL, resolve_model_selection
 from local_sim.local_llm import AgentProvider, OllamaProvider, compact
 from local_sim.web import SimulationApp
 
@@ -25,6 +25,7 @@ class LocalProviderTests(unittest.TestCase):
         self.requests = []
         self.replies = []
         self.redirect = False
+        self.installed_models = [LOCAL_MODEL]
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -35,7 +36,8 @@ class LocalProviderTests(unittest.TestCase):
                 owner.requests.append(("GET", self.path, None))
                 self.send_response(200)
                 self.end_headers()
-                self.wfile.write(json.dumps({"models": [{"name": LOCAL_MODEL, "digest": "sha256:fixture", "size": 3300000000}]}).encode())
+                self.wfile.write(json.dumps({"models": [{"name": name, "digest": "sha256:fixture", "size": 3300000000}
+                                                       for name in owner.installed_models]}).encode())
 
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -82,6 +84,18 @@ class LocalProviderTests(unittest.TestCase):
         return {"message": {"content": text, "thinking": "PRIVATE_NOT_A_PUBLIC_UPDATE", "tool_calls": calls or []},
                 "done_reason": reason, "prompt_eval_count": 15, "eval_count": 4, "eval_duration": 200000000}
 
+    def test_structured_review_uses_json_schema_without_xml_tools_or_cloud(self):
+        schema={"type":"object","properties":{"next_option_id":{"type":"string"}},"required":["next_option_id"]}
+        self.replies=[self.reply(json.dumps({"next_option_id":"option_2"}))]
+        response=self.provider.generate_structured([],"Review recorded measurements",schema)
+        body=self.requests[-1][2]
+        self.assertEqual(body['format'],schema)
+        self.assertNotIn('tools',body)
+        self.assertFalse(body['stream'])
+        self.assertIn('JSON response schema',body['messages'][0]['content'])
+        self.assertEqual(response['structured'],{'next_option_id':'option_2'})
+        self.assertNotIn('PRIVATE',json.dumps(response))
+
     def test_tool_roundtrip_preserves_roles_names_and_arguments_without_thoughts(self):
         tools = [declaration("remember_note", "Save an explicit preference", {"note": {"type": "string"}}, ["note"])]
         self.replies = [self.reply("I will save your preference.", [{"function": {"name": "remember_note", "arguments": {"note": "Impact first"}}}]),
@@ -111,6 +125,39 @@ class LocalProviderTests(unittest.TestCase):
             self.assertEqual(body["think"], effort == "high")
         with self.assertRaises(ValueError):
             resolve_model_selection(LOCAL_MODEL, selection={"effort": "medium"})
+
+    def test_server_default_and_per_model_availability_match_installed_models(self):
+        self.installed_models = [SERVER_LOCAL_MODEL]
+        with patch.dict(os.environ, {"OLLAMA_MODEL": SERVER_LOCAL_MODEL, "OLLAMA_CONTEXT_LENGTH": "32768"}):
+            router = AgentProvider(self.root)
+            router.cloud = Mock()
+            router.cloud.status.return_value = {"configured": False, "message": "No cloud settings"}
+            status = router.status()
+            self.assertEqual(status["model"], SERVER_LOCAL_MODEL)
+            self.assertTrue(status["configured"])
+            options = {item["id"]: item for item in status["model_options"]}
+            self.assertTrue(options[SERVER_LOCAL_MODEL]["available"])
+            self.assertFalse(options[LOCAL_MODEL]["available"])
+            self.assertFalse(router.selection_status({"model": LOCAL_MODEL})["configured"])
+            self.replies = [self.reply("Server response")]
+            result = router.generate([], "Be brief", [], on_text=lambda _: None)
+            body = next(body for method, _, body in self.requests if method == "POST")
+            self.assertEqual(body["model"], SERVER_LOCAL_MODEL)
+            self.assertEqual(body["options"]["num_ctx"], 32768)
+            self.assertEqual(result["llm"]["model"], SERVER_LOCAL_MODEL)
+            with self.assertRaisesRegex(RuntimeError, "unavailable"):
+                router.research("Do not send this to cloud", selection={"model": SERVER_LOCAL_MODEL})
+            router.cloud.generate.assert_not_called()
+            router.cloud.research.assert_not_called()
+
+    def test_server_selection_can_override_laptop_default_without_cloud_routing(self):
+        self.replies = [self.reply("35B selected")]
+        result = self.provider.generate([], "Be brief", [], selection={"model": SERVER_LOCAL_MODEL, "effort": "high"})
+        self.assertEqual(self.requests[-1][2]["model"], SERVER_LOCAL_MODEL)
+        self.assertTrue(self.requests[-1][2]["think"])
+        self.assertEqual(result["llm"]["model"], SERVER_LOCAL_MODEL)
+        with patch.dict(os.environ, {"OLLAMA_MODEL": "unapproved-model"}), self.assertRaisesRegex(RuntimeError, "OLLAMA_MODEL"):
+            self.provider.settings()
 
     def test_empty_optional_sources_do_not_mask_the_selected_example(self):
         self.replies = [self.reply(calls=[{"function": {"name": "run_simulations", "arguments": {

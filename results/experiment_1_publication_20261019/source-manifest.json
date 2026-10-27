@@ -1,0 +1,23 @@
+{
+  "local_sim/web.py": "38cd82f2b8f006e1c59a735a2703d82392ce6cc7b12e4ccee6739b75293e643e",
+  "web/guides.js": "ee2b870dd79ab88f405ba8a4a4791c964e502850b1d55bb36744ab7f4c4f7307",
+  "web/guide.html": "d7ca69f513d2bf1159b604e072ce76177f1b0dd720245f06ef841deded65617d",
+  "web/experiments.css": "462a1c17dc3aa299391b7c47aeea7d0890ef18381000cba546284c37e9e13bd9",
+  "web/guides/experiments.js": "9cf8fa41dc363f53fdd89260488f700ff27df3e446520df100341a91bc1c45a4",
+  "scripts/publish_experiment_1.py": "143442c0bf3499f473e4754c65151b8a82e98cc3f7e90b71e1bb539c78883a54",
+  "tests/test_experiment_publication.py": "77eb345c8c2b74d1a776d2b4559ac9ac13c753bef1f0362a1125909d80544b60",
+  ".gitattributes": "52805c2a0c64452daa7f3c65827d7ae8fff871384b0dc8993a7957b493a00de3",
+  "README.md": "3c8b9f7b0ca5f80e7e200fb6927cd12b8a86362acf5636176d38c0d7bccdd976",
+  "web/guides/experiment-1/campaign-record.json": "db1592b2950ff138a917e512f874c73deb25c25cbd980f4cefa4f58d418c81dc",
+  "web/guides/experiment-1/force-compression.svg": "55481da07a8755d8945fa9859986ef98ebe0f1bcb94f7883250f8ab1025dc7e1",
+  "web/guides/experiment-1/force-time.svg": "c47ff5eda516b0311b7a978a2201fd84e0754ead3770b9051ff0374832c53130",
+  "web/guides/experiment-1/run-01-engine.log": "91ec5ed046cbc10a77948be26df543dd431b680b079e4bd808f48f75289c8f41",
+  "web/guides/experiment-1/run-01-history.csv": "3b36f4a08cdf539854096a38cb0803d554799f69306cd2e4ccbd88debf69f083",
+  "web/guides/experiment-1/run-01-request.json": "798dec7b159aa84af6aeeceb53f83e9260f4e07eda11f341ecef904dde4d4b7f",
+  "web/guides/experiment-1/run-01-summary.json": "8ede8b791788500dcd7fe110261826cbf85ef268a823978d2937f575eb9a0e72",
+  "web/guides/experiment-1/run-09-engine.log": "6acad332dbbed5e0628eaa15f2e3f2975f4ef8e6d517e7335ba0541d17eda95a",
+  "web/guides/experiment-1/run-09-history.csv": "30c5915017e93f85a36b153055a5a17ab9e5bb3d967a8f60f3599cd09d21a715",
+  "web/guides/experiment-1/run-09-request.json": "e76ac48afcb0cd84e267b5cd172bc081bfa04fb3ee21fafe84eac1ab0e155c7a",
+  "web/guides/experiment-1/run-09-summary.json": "7f83fd7fee6a61e69a2b02aa142c2789c8d0070be58e8c62b7f8d89d000c0cfc",
+  "web/guides/experiment-1/snapshot.json": "edb57fe4615fa7b2fc95f7fc67a0479b88f0b61da49bdf1391f1aa078b549a43"
+}

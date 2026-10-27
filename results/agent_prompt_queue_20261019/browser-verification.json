@@ -1,0 +1,15 @@
+{
+  "fifo_history": [
+    "First prompt",
+    "Reply 1",
+    "Second prompt",
+    "Reply 2",
+    "Fourth prompt",
+    "Reply 3"
+  ],
+  "remove_before_execution": true,
+  "survives_reload": true,
+  "stop_and_resume": true,
+  "mobile_overflow": false,
+  "browser_errors": []
+}

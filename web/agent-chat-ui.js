@@ -43,10 +43,10 @@ export function initChatUI(context){
     for(const item of sessions){
       const row=document.createElement('div');row.className='chat-row'+(state.session?.id===item.id?' active':'');
       const select=document.createElement('button');select.type='button';select.dataset.session=item.id;select.setAttribute('aria-current',state.session?.id===item.id?'page':'false');
-      select.innerHTML='<span class="chat-row-title">'+escape(item.title)+'</span><small>'+(item.active_turn_id?'<i class="chat-active-dot"></i>Responding':item.message_count+' messages')+'</small>';
+      select.innerHTML='<span class="chat-row-title">'+escape(item.title)+'</span><small>'+(item.active_turn_id?'<i class="chat-active-dot"></i>Responding':item.message_count+' messages')+(item.queued_count?' ? '+item.queued_count+' queued':'')+'</small>';
       select.onclick=()=>loadSession(item.id).catch(error=>feedback(error.message,true));
       const menu=document.createElement('button');menu.type='button';menu.className='agent-icon-button';menu.innerHTML=icon('more');menu.setAttribute('aria-label','Chat actions: '+item.title);menu.setAttribute('aria-haspopup','menu');menu.setAttribute('aria-expanded','false');menu.dataset.chatActions=item.id;
-      menu.onclick=event=>{event.stopPropagation();if(menuTarget?.id===item.id&&!$('chat-actions-menu').hidden){closeMenu();return}closeMenu();menuTarget=item;menuTrigger=menu;menu.setAttribute('aria-expanded','true');const node=$('chat-actions-menu');($('mobile-chats').open?$('mobile-chats'):document.body).append(node);node.hidden=false;const rect=menu.getBoundingClientRect();node.style.left=Math.max(8,Math.min(innerWidth-165,rect.right-155))+'px';node.style.top=Math.max(8,Math.min(innerHeight-node.offsetHeight-8,rect.bottom+4))+'px';$('delete-chat').disabled=Boolean(item.active_turn_id);$('delete-chat').title=item.active_turn_id?'Stop the response before deleting this chat':'';$('rename-chat').focus()};
+      menu.onclick=event=>{event.stopPropagation();if(menuTarget?.id===item.id&&!$('chat-actions-menu').hidden){closeMenu();return}closeMenu();menuTarget=item;menuTrigger=menu;menu.setAttribute('aria-expanded','true');const node=$('chat-actions-menu');($('mobile-chats').open?$('mobile-chats'):document.body).append(node);node.hidden=false;const rect=menu.getBoundingClientRect();node.style.left=Math.max(8,Math.min(innerWidth-165,rect.right-155))+'px';node.style.top=Math.max(8,Math.min(innerHeight-node.offsetHeight-8,rect.bottom+4))+'px';$('delete-chat').disabled=Boolean(item.active_turn_id||item.queued_count);$('delete-chat').title=item.active_turn_id||item.queued_count?'Stop the response and clear queued prompts before deleting this chat':'';$('rename-chat').focus()};
       row.append(select,menu);box.append(row);
     }
     if(!sessions.length){const note=document.createElement('p');note.className='agent-source-note';note.textContent=query?'No matching chats.':'Start a conversation. Your chats will appear here.';box.append(note)}
@@ -60,11 +60,12 @@ export function initChatUI(context){
   function openRun(){renderRunPicker();$('chat-run-dialog').showModal()}
   function closeChats(){if($('mobile-chats').open)$('mobile-chats').close()}
   function syncChrome(){
-    const height=document.querySelector('.academic-masthead').getBoundingClientRect().height+document.querySelector('.navigation').getBoundingClientRect().height;
+    const height=$('agent-site-header')?.getBoundingClientRect().height??document.querySelector('.academic-masthead').getBoundingClientRect().height+document.querySelector('.navigation').getBoundingClientRect().height;
     document.body.style.setProperty('--agent-chrome-height',height+'px');
     if(innerWidth>860)closeChats();
   }
   const observer=new ResizeObserver(syncChrome);observer.observe(document.querySelector('.academic-masthead'));observer.observe(document.querySelector('.navigation'));window.addEventListener('resize',syncChrome);syncChrome();
+  if($('agent-site-header'))observer.observe($('agent-site-header'));
   $('chat-search').oninput=renderSessions;
   $('chat-mode').onchange=()=>{updateMode();saveDraft();if($('chat-mode').value==='analysis'&&!$('chat-run').value)openRun()};
   $('chat-message').addEventListener('input',saveDraft);
@@ -89,5 +90,5 @@ export function initChatUI(context){
   window.addEventListener('beforeunload',saveDraft);
   return {renderSessions,updateContext,saveDraft,restoreDraft,rememberSession,lastSession:()=>read('selected'),closeChats,
     didSend(){write(draftKey(),null);$('chat-message').value=''},
-    setMode(mode){$('chat-mode').value=mode;updateMode();saveDraft();if(mode==='analysis'&&!$('chat-run').value)openRun();$('chat-message').focus()}};
+    setMode(mode,{focus=true}={}){$('chat-mode').value=mode;updateMode();saveDraft();if(mode==='analysis'&&!$('chat-run').value)openRun();if(focus)$('chat-message').focus()}};
 }

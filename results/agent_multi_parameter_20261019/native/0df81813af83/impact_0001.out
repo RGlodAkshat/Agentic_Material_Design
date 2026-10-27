@@ -1,0 +1,323 @@
+ impact_0001.out
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenCourant Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ NUMBER OF SPMD DOMAINS           1
+ NUMBER OF THREADS PER DOMAIN     8
+ NUMBER OF HMPP PROCESSES         8
+  
+ COMPUTATION HARDWARE DESCRIPTION
+  
+ HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY
+ alankar   AMD EPYC 9335 32-Core Processor (x86_64), 2202 MHz, 257436 MB RAM,  61035 MB swap
+  
+ STACKSIZE  . . . . . . . . . . . . . . . . . . . . 8 MB
+ THREAD STACKSIZE . . . . . . . . . . . . . . . . . 0 MB
+ 
+************************************************************************
+
+
+ impactD01                                                                       
+
+
+ FINAL TIME . . . . . . . . . . . . . . . . . . .  0.2000000E-02
+
+ TIME INTERVAL FOR TIME HISTORY PLOTS . . . . . .  0.4000000E-05
+
+ TIME STEP SCALE FACTOR . . . . . . . . . . . . .  0.3000000    
+
+ MINIMUM TIME STEP  . . . . . . . . . . . . . . .   0.000000    
+
+
+ BRICK TIME STEP SCALE FACTOR . . . . . . . . . .  0.3000000    
+ BRICK MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE BRICK)     1
+
+ QUAD TIME STEP SCALE FACTOR. . . . . . . . . . .  0.3000000    
+ QUAD MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    
+ MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE QUAD).     1
+
+ SHELL TIME STEP SCALE FACTOR . . . . . . . . . .  0.3000000    
+ SHELL MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE, 3:SMALL STRAIN)    2
+
+ TRUSS TIME STEP SCALE FACTOR . . . . . . . . . .  0.3000000    
+ TRUSS MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ BEAM TIME STEP SCALE FACTOR. . . . . . . . . . .  0.3000000    
+ BEAM MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ SPRING TIME STEP SCALE FACTOR. . . . . . . . . .  0.3000000    
+ SPRING MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ AIRBAG TIME STEP SCALE FACTOR. . . . . . . . . .  0.3000000    
+ AIRBAG MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP). . . . . . . . . . . . .     0
+
+ CONTACT TIME STEP SCALE FACTOR . . . . . . . . .  0.3000000    
+ CONTACT MINIMUM TIME STEP. . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG(1:STOP, 2:REMOVE NODE FROM INTERF)    0
+
+ PRINTOUT CYCLE FREQUENCY . . . . . . . . . . . . -1000
+
+ RESTART CYCLE FREQUENCY. . . . . . . . . . . . .   10000000
+
+ MAXIMUM RESTART WRITE BEFORE OVERWRITE . . . . .     0
+
+ INVERS: INPUT DECK VERSION . . . . . . . . . . .  2026
+ ITTYP : FLAG FOR TYPE OF T-FILE. . . . . . . . .     4
+
+ INITIAL TIME STEP. . . . . . . . . . . . . . . .   0.000000    
+ MAXIMUM TIME STEP. . . . . . . . . . . . . . . .  0.1000000E+21
+
+ PARALLEL ARITHMETIC ON
+ NUMBER OF INTERFACES TO BE ELIMINATED. . . . . .        0
+
+ NUMBER OF PARTS TO BE ELIMINATED . . . . . . . .        0
+
+ NUMBER OF SOLID  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF QUAD   ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SHELL  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF TRUSS  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF BEAM   ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SPRING ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SH_3N  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF  SPH PARTICLES BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF RIGID LINKS. . . . . . . . . . . . . .        0
+
+ NUMBER OF NEW BOUNDARY CONDITIONS. . . . . . . .        0
+
+
+ TIME FOR FIRST ANIMATION-FILE PLOT . . . . . . .   0.000000    
+ TIME INTERVAL FOR ANIMATION-FILE PLOTS . . . . .  0.1666667E-03
+ TIME TO STOP ANIMATION-FILE PLOTS. . . . . . . .  0.1000000E+21
+ SENSOR FOR ANIMATION-FILE PLOTS. . . . . . . . .          0
+ TIME INTERVAL FOR SENSOR ANIMATION-FILE PLOTS. .   0.000000    
+
+ VARIABLE SAVED ON ANIMATION FILES (1: YES) :
+      PLASTIC STRAIN. . . . . .     0
+      DENSITY     (SOLID ONLY).     0
+      SPECIFIC ENERGY . . . . .     0
+      HOURGLASS ENERGY. . . . .     0
+      TEMPERATURE (SOLID ONLY).     0
+      THICKNESS   (SHELL ONLY).     0
+      PRESSURE    (SOLID ONLY).     0
+      VON MISES . . . . . . . .     0
+      TURBULENT ENERGY (FLUID).     0
+      TURBULENT VISCOSITY(FLUID)    0
+      VORTICITY (FLUID) . . . .     0
+ NODAL VALUES SAVED ON ANIMATION FILES (1: YES) :
+      PRESSURE. . . . . . . . .     0
+      DENSITY . . . . . . . . .     0
+      TEMPERATURE . . . . . . .     0
+ VECTOR SAVED ON ANIMATION FILES (1: YES) :
+      VELOCITY VECTOR . . . . .     1
+      DISPLACEMENT VECTOR . . .     1
+      ACCELERATION VECTOR . . .     0
+      CONTACT FORCES. . . . . .     1
+      INTERNAL FORCES . . . . .     0
+      EXTERNAL FORCES . . . . .     0
+      SECTION RBY RWALL FORCES.     0
+      ROTATIONAL VELOCITY VECTOR    0
+      CONTACT PRESSURE (VECTORS)    0
+ SHELL TENSOR SAVED ON ANIMATION FILES (1: YES) :
+      MEMBRANE STRESS . . . . .     0
+      BENDING STRESS(MOMENT/T^2)    0
+      UPPER LAYER STRESS. . . .     0
+      LOWER LAYER STRESS. . . .     0
+      MEMBRANE STRAIN . . . . .     0
+      CURVATURE . . . . . . . .     0
+      UPPER LAYER STRAIN. . . .     0
+      LOWER LAYER STRAIN. . . .     0
+ NODAL MASS SAVED ON ANIMATION FILES (1: YES) :    0
+ KEEP DELETED ELEMENT (1: YES) :    0
+
+
+ 19/10/2026
+   CYCLE    TIME      TIME-STEP  ELEMENT          ERROR  I-ENERGY    K-ENERGY T  K-ENERGY R  EXT-WORK     MAS.ERR     TOTAL MASS  MASS ADDED
+       0   0.000      0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA001 WRITTEN
+    1000  0.2847E-04  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+    2000  0.5695E-04  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+    3000  0.8542E-04  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+    4000  0.1139E-03  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+    5000  0.1424E-03  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA002 WRITTEN
+    6000  0.1708E-03  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+    7000  0.1993E-03  0.2847E-07 SH_3N       3135   0.0%   0.000       9.810       0.000       0.000       0.000      0.1013E-03   0.000    
+    8000  0.2278E-03  0.2847E-07 SH_3N       3135   0.0%  0.1196E-01   9.793      0.1394E-02 -0.4450E-02   0.000      0.1013E-03   0.000    
+    9000  0.2563E-03  0.2846E-07 SH_3N       3135   0.0%  0.3287       9.463      0.3050E-02 -0.1531E-01   0.000      0.1013E-03   0.000    
+   10000  0.2847E-03  0.2843E-07 SH_3N       3135   0.0%   1.116       8.657      0.3561E-02 -0.3455E-01   0.000      0.1013E-03   0.000    
+   11000  0.3131E-03  0.2840E-07 SH_3N       3135   0.0%   2.332       7.420      0.3692E-02 -0.5674E-01   0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA003 WRITTEN
+   12000  0.3415E-03  0.2838E-07 SH_3N       3135   0.0%   3.825       5.904      0.3609E-02 -0.8012E-01   0.000      0.1013E-03   0.000    
+   13000  0.3699E-03  0.2836E-07 SH_3N       3135   0.0%   5.413       4.283      0.3738E-02 -0.1133       0.000      0.1013E-03   0.000    
+   14000  0.3982E-03  0.2834E-07 SH_3N       3135   0.0%   6.944       2.725      0.3723E-02 -0.1408       0.000      0.1013E-03   0.000    
+   15000  0.4266E-03  0.2832E-07 SH_3N       3135   0.0%   8.238       1.410      0.3656E-02 -0.1620       0.000      0.1013E-03   0.000    
+   16000  0.4549E-03  0.2831E-07 SH_3N       3135   0.0%   9.148      0.4793      0.3601E-02 -0.1831       0.000      0.1013E-03   0.000    
+   17000  0.4832E-03  0.2830E-07 SH_3N       3135   0.0%   9.584      0.3381E-01  0.3378E-02 -0.1931       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA004 WRITTEN
+   18000  0.5115E-03  0.2831E-07 SH_3N       3135   0.0%   9.491      0.1231      0.3409E-02 -0.1963       0.000      0.1013E-03   0.000    
+   19000  0.5398E-03  0.2831E-07 SH_3N       3135   0.0%   8.879      0.7342      0.3294E-02 -0.1970       0.000      0.1013E-03   0.000    
+   20000  0.5681E-03  0.2833E-07 SH_3N       3135   0.0%   7.817       1.794      0.3381E-02 -0.1982       0.000      0.1013E-03   0.000    
+   21000  0.5965E-03  0.2836E-07 SH_3N       3135   0.0%   6.425       3.182      0.3552E-02 -0.2019       0.000      0.1013E-03   0.000    
+   22000  0.6248E-03  0.2838E-07 SH_3N       3135   0.0%   4.861       4.737      0.3332E-02 -0.2104       0.000      0.1013E-03   0.000    
+   23000  0.6532E-03  0.2841E-07 SH_3N       3135   0.0%   3.296       6.289      0.3375E-02 -0.2229       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA005 WRITTEN
+   24000  0.6816E-03  0.2843E-07 SH_3N       3135   0.0%   1.900       7.668      0.3245E-02 -0.2401       0.000      0.1013E-03   0.000    
+   25000  0.7101E-03  0.2844E-07 SH_3N       3135   0.0%  0.8209       8.728      0.3222E-02 -0.2598       0.000      0.1013E-03   0.000    
+   26000  0.7385E-03  0.2846E-07 SH_3N       3135   0.0%  0.1712       9.361      0.3128E-02 -0.2773       0.000      0.1013E-03   0.000    
+   27000  0.7670E-03  0.2847E-07 SH_3N       3135   0.0%  0.1116E-01   9.513      0.3155E-02 -0.2852       0.000      0.1013E-03   0.000    
+   28000  0.7955E-03  0.2847E-07 SH_3N       3135   0.0%  0.1491E-01   9.509      0.3047E-02 -0.2852       0.000      0.1013E-03   0.000    
+   29000  0.8240E-03  0.2847E-07 SH_3N       3135   0.0%  0.8305E-02   9.516      0.3250E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA006 WRITTEN
+   30000  0.8524E-03  0.2847E-07 SH_3N       3135   0.0%  0.9080E-02   9.515      0.3055E-02 -0.2852       0.000      0.1013E-03   0.000    
+   31000  0.8809E-03  0.2847E-07 SH_3N       3135   0.0%  0.1468E-01   9.510      0.3149E-02 -0.2852       0.000      0.1013E-03   0.000    
+   32000  0.9094E-03  0.2847E-07 SH_3N       3135   0.0%  0.1100E-01   9.513      0.3188E-02 -0.2852       0.000      0.1013E-03   0.000    
+   33000  0.9379E-03  0.2847E-07 SH_3N       3135   0.0%  0.8072E-02   9.516      0.3321E-02 -0.2852       0.000      0.1013E-03   0.000    
+   34000  0.9663E-03  0.2847E-07 SH_3N       3135   0.0%  0.1304E-01   9.511      0.3278E-02 -0.2852       0.000      0.1013E-03   0.000    
+   35000  0.9948E-03  0.2847E-07 SH_3N       3135   0.0%  0.1229E-01   9.512      0.3547E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA007 WRITTEN
+   36000  0.1023E-02  0.2847E-07 SH_3N       3135   0.0%  0.8278E-02   9.516      0.3511E-02 -0.2852       0.000      0.1013E-03   0.000    
+   37000  0.1052E-02  0.2847E-07 SH_3N       3135   0.0%  0.1136E-01   9.513      0.3465E-02 -0.2852       0.000      0.1013E-03   0.000    
+   38000  0.1080E-02  0.2847E-07 SH_3N       3135   0.0%  0.1309E-01   9.511      0.3618E-02 -0.2852       0.000      0.1013E-03   0.000    
+   39000  0.1109E-02  0.2847E-07 SH_3N       3135   0.0%  0.9268E-02   9.515      0.3463E-02 -0.2852       0.000      0.1013E-03   0.000    
+   40000  0.1137E-02  0.2847E-07 SH_3N       3135   0.0%  0.1028E-01   9.513      0.3724E-02 -0.2852       0.000      0.1013E-03   0.000    
+   41000  0.1166E-02  0.2847E-07 SH_3N       3135   0.0%  0.1262E-01   9.511      0.3869E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA008 WRITTEN
+   42000  0.1194E-02  0.2847E-07 SH_3N       3135   0.0%  0.1009E-01   9.513      0.4014E-02 -0.2852       0.000      0.1013E-03   0.000    
+   43000  0.1223E-02  0.2847E-07 SH_3N       3135   0.0%  0.1046E-01   9.513      0.3808E-02 -0.2852       0.000      0.1013E-03   0.000    
+   44000  0.1251E-02  0.2847E-07 SH_3N       3135   0.0%  0.1165E-01   9.512      0.4060E-02 -0.2852       0.000      0.1013E-03   0.000    
+   45000  0.1280E-02  0.2847E-07 SH_3N       3135   0.0%  0.1061E-01   9.513      0.3996E-02 -0.2852       0.000      0.1013E-03   0.000    
+   46000  0.1308E-02  0.2847E-07 SH_3N       3135   0.0%  0.1089E-01   9.513      0.3722E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA009 WRITTEN
+   47000  0.1336E-02  0.2847E-07 SH_3N       3135   0.0%  0.1153E-01   9.512      0.4104E-02 -0.2852       0.000      0.1013E-03   0.000    
+   48000  0.1365E-02  0.2847E-07 SH_3N       3135   0.0%  0.1059E-01   9.513      0.4247E-02 -0.2852       0.000      0.1013E-03   0.000    
+   49000  0.1393E-02  0.2847E-07 SH_3N       3135   0.0%  0.1056E-01   9.513      0.4162E-02 -0.2852       0.000      0.1013E-03   0.000    
+   50000  0.1422E-02  0.2847E-07 SH_3N       3135   0.0%  0.1139E-01   9.512      0.3906E-02 -0.2852       0.000      0.1013E-03   0.000    
+   51000  0.1450E-02  0.2847E-07 SH_3N       3135   0.0%  0.1012E-01   9.513      0.4439E-02 -0.2852       0.000      0.1013E-03   0.000    
+   52000  0.1479E-02  0.2847E-07 SH_3N       3135   0.0%  0.1034E-01   9.513      0.4163E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA010 WRITTEN
+   53000  0.1507E-02  0.2847E-07 SH_3N       3135   0.0%  0.1237E-01   9.511      0.3749E-02 -0.2852       0.000      0.1013E-03   0.000    
+   54000  0.1536E-02  0.2847E-07 SH_3N       3135   0.0%  0.1054E-01   9.513      0.4210E-02 -0.2852       0.000      0.1013E-03   0.000    
+   CYCLE    TIME      TIME-STEP  ELEMENT          ERROR  I-ENERGY    K-ENERGY T  K-ENERGY R  EXT-WORK     MAS.ERR     TOTAL MASS  MASS ADDED
+   55000  0.1564E-02  0.2847E-07 SH_3N       3135   0.0%  0.9270E-02   9.514      0.4274E-02 -0.2852       0.000      0.1013E-03   0.000    
+   56000  0.1593E-02  0.2847E-07 SH_3N       3135   0.0%  0.1314E-01   9.511      0.3667E-02 -0.2852       0.000      0.1013E-03   0.000    
+   57000  0.1621E-02  0.2847E-07 SH_3N       3135   0.0%  0.1119E-01   9.512      0.4206E-02 -0.2852       0.000      0.1013E-03   0.000    
+   58000  0.1650E-02  0.2847E-07 SH_3N       3135   0.0%  0.8873E-02   9.514      0.4509E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA011 WRITTEN
+   59000  0.1678E-02  0.2847E-07 SH_3N       3135   0.0%  0.1212E-01   9.511      0.3828E-02 -0.2852       0.000      0.1013E-03   0.000    
+   60000  0.1707E-02  0.2847E-07 SH_3N       3135   0.0%  0.1215E-01   9.511      0.4017E-02 -0.2852       0.000      0.1013E-03   0.000    
+   61000  0.1735E-02  0.2847E-07 SH_3N       3135   0.0%  0.8753E-02   9.514      0.4357E-02 -0.2852       0.000      0.1013E-03   0.000    
+   62000  0.1764E-02  0.2847E-07 SH_3N       3135   0.0%  0.1102E-01   9.512      0.4051E-02 -0.2852       0.000      0.1013E-03   0.000    
+   63000  0.1792E-02  0.2847E-07 SH_3N       3135   0.0%  0.1370E-01   9.510      0.3615E-02 -0.2852       0.000      0.1013E-03   0.000    
+   64000  0.1821E-02  0.2847E-07 SH_3N       3135   0.0%  0.9660E-02   9.514      0.4162E-02 -0.2852       0.000      0.1013E-03   0.000    
+     ANIMATION FILE: impactA012 WRITTEN
+   65000  0.1849E-02  0.2847E-07 SH_3N       3135   0.0%  0.9486E-02   9.513      0.4500E-02 -0.2852       0.000      0.1013E-03   0.000    
+   66000  0.1878E-02  0.2847E-07 SH_3N       3135   0.0%  0.1387E-01   9.510      0.3654E-02 -0.2852       0.000      0.1013E-03   0.000    
+   67000  0.1906E-02  0.2847E-07 SH_3N       3135   0.0%  0.1083E-01   9.512      0.4054E-02 -0.2852       0.000      0.1013E-03   0.000    
+   68000  0.1934E-02  0.2847E-07 SH_3N       3135   0.0%  0.8512E-02   9.514      0.4822E-02 -0.2852       0.000      0.1013E-03   0.000    
+   69000  0.1963E-02  0.2847E-07 SH_3N       3135   0.0%  0.1306E-01   9.510      0.4165E-02 -0.2852       0.000      0.1013E-03   0.000    
+   70000  0.1991E-02  0.2847E-07 SH_3N       3135   0.0%  0.1151E-01   9.512      0.3989E-02 -0.2852       0.000      0.1013E-03   0.000    
+
+     RESTART FILES: impact_0001_[0001-0001].rst WRITTEN
+     -------------
+
+     ANIMATION FILE: impactA013 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .2054E+03 .2985E+02 .5934E+02 .3276E+02 .1028E+01 .3013E+02 .3835E+03
+  
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .1908E+00     0.05 % 
+ ELEMENT FORCES..............: .2054E+03    53.56 % 
+ KINEMATIC COND..............: .2985E+02     7.78 % 
+ INTEGRATION.................: .5934E+02    15.47 % 
+ ASSEMBLING..................: .3013E+02     7.86 % 
+ OTHERS (including I/O)......: .5861E+02    15.28 % 
+ TOTAL.......................: .3835E+03   100.00 % 
+  
+  
+                           ** ELAPSED TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .2574E+02 .3826E+01 .7452E+01 .4350E+01 .1135E+00 .3706E+01 .4824E+02
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       82 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       82 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       82 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       82 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:         14 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          3 MB
+ RESTART FILE SIZE .........................:         11 MB
+  
+                   ** COMPUTE TIME INFORMATION **
+                        ** CURRENT ENGINE **
+  
+ EXECUTION STARTED .........................:      2026/10/19  02:31:44
+ EXECUTION COMPLETED .......................:      2026/10/19  02:32:33
+  
+ ELAPSED TIME     =         48.25 s
+                          0:00:48
+
+
+
+     NORMAL TERMINATION      
+
+
+
+     TOTAL NUMBER OF CYCLES  :   70303
+
+  
+                   ** COMPUTE RUNTIME INFORMATION SUMMARY **
+  
+        STARTER RUNTIME =          0.19s (00:00:00)
+ # 001   ENGINE RUNTIME =         48.25s (00:00:48)
+ ------------------------------ 
+ STARTER+ENGINE RUNTIME =         48.44s (00:00:48)
+  

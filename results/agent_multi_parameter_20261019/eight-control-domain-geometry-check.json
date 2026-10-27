@@ -1,0 +1,2050 @@
+[
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 294,
+    "triangles": 464,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 560,
+    "triangles": 928,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 1066,
+    "triangles": 1856,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      18,
+      20
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      18
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      18,
+      20,
+      20
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      18
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      18,
+      20
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      18
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  },
+  {
+    "topology": "diamond",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "dimensions_mm": [
+      20,
+      20,
+      20
+    ],
+    "nodes": 2028,
+    "triangles": 3712,
+    "status": "passed"
+  }
+]

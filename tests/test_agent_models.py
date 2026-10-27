@@ -201,7 +201,7 @@ class GeminiSDKSelectionTests(unittest.TestCase):
              patch("google.auth.transport.requests.Request"):
             client = client_factory.return_value.__enter__.return_value
             client.models.generate_content_stream.return_value = iter(chunks)
-            result = self.provider.generate([], "Use evidence", [], on_text=deltas.append)
+            result = self.provider.generate([], "Use evidence", [{"name": "read_run", "description": "Read evidence"}], on_text=deltas.append)
         self.assertEqual(deltas, ["Measured ", "force."])
         self.assertEqual(result["text"], "Measured force.")
         self.assertEqual(result["tokens"], 123)

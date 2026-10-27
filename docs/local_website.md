@@ -1,5 +1,48 @@
 # Local TPMS research website
 
+## Agent-led investigations
+
+New chat investigations use `run_agent_study` (or `plan_agent_study` for a draft).
+The chat model supplies the exact complete baseline JSON. The persistent researcher
+then reads actual evidence, retrieves references, plots histories, previews complete
+configurations, writes a notebook, and proposes each subsequent experiment. There
+is no design grid, automatic ranking, neighbour selection or fallback experiment
+in this mode. Historical bounded-grid studies retain their original semantics.
+
+The supervisor enforces fixed material identity/properties, maximum native launches,
+nodes, triangles, output frames, per-case/total time, study disk usage and a free
+disk reserve. Failed/retried submitted jobs consume the count budget. Preflight
+does not consume a launch. One shared native worker preserves the configured
+server thread count. Disk observations are periodic, not filesystem quotas; output
+can overshoot between observations. Bare animation bytes are only a minimum output
+estimate, so admission checks are followed by runtime monitoring.
+
+The agent is instructed to preserve numerical/sampling/loading settings for geometry
+comparisons. Departures are advisory warnings, not extra scientific stop rules.
+Geometry changes can legitimately change node counts with the same sampling policy.
+Supported topology, dimensions, cell counts, phase and wall definition are available
+without historical variable/grid limits. The simulator input schema and preparation
+memory guard still apply. Unmodelled slicer/process settings are not simulated knobs.
+
+Each tool exchange, proposal, actual input fingerprint, run ID, measured result and
+public explanation stays in the chat journal. Full requests/histories remain
+retrievable; the model receives a compact trial table, current evidence, notebook
+and bounded recent tool responses. Notebook Markdown also lives in the agent
+workspace's `notebooks/<study-id>.md`. Named references are maintained in
+`docs/agent_{mechanics,geometry,impact,investigation}.md`. They supply guidance,
+not training or calibrated material allowables.
+
+Invalid tool requests return corrective feedback to the model. Repeated model
+response failure or the per-decision tool budget pauses the study without a
+replacement experiment. Resource/material violations stop further work. Pause,
+resume and cancel remain in chat; restart preserves evidence and requires explicit
+resume. Agent-selected preferred results are model assessments, not certifications.
+
+For a first functional test, select **Run within limits**, set a maximum of three
+simulations with a small mesh and finite time/node/triangle budgets, and describe
+the objective plus fixed inputs. Inspect the agent's decisions and actual results.
+This verifies orchestration, not convergence or experimental accuracy.
+
 The website runs on `http://localhost:8765` and calls the existing Python
 simulation pipeline. It uses a small loopback-only Python HTTP server, browser
 JavaScript, WebGL for actual mesh/field rendering and SVG for recorded curves.
@@ -297,6 +340,20 @@ requires appropriate numerical sensitivity and experimental calibration.
 
 ## Research Agent
 
+The chat layout keeps the conversation in view. Collapse or reopen chat history
+with the menu icon beside the conversation title; desktop browsers remember this
+choice. On phones the same button opens history as a drawer. The chevron beside
+the tools icon hides or reveals the institution header and navigation. That header
+also hides after a short idle period or when you scroll down through messages;
+scroll up to bring it back.
+
+The compact input has three menus below the message: **Chat** for conversation
+mode, files and saved runs; the **model name** for model and thinking effort; and
+**Review / Auto run / Read only** for simulation permissions and limits. Selected
+attachments stay visible as removable chips. Auto run remains visibly highlighted.
+The send arrow submits the message; **Ctrl+Enter** (or **Cmd+Enter**) also sends it.
+The input grows while typing, and Stop response appears during generation.
+
 The dropdown also supports **Qwen3.5 4B · Local (Q4_K_M)** through Ollama.
 Its memory, file, evidence and simulation tools run on this machine, with no
 automatic cloud fallback. Web research is disabled for local Qwen. Follow
@@ -335,7 +392,8 @@ The **Agent** navigation link opens `/agent`, a single chat workspace with a
 conversation sidebar and a composer that stays in view. **Chat**, **Research**
 and **Run analysis** are composer modes, not separate pages. **Tools** opens
 optional run-evidence controls; **Campaigns** and **Files & memory** remain
-available in the sidebar. Source reports and charts open over the conversation.
+available in the sidebar. Recorded charts render inside the conversation and can
+be expanded; source reports and optional evidence tools open over it.
 It shares the
 same server and native worker as ordinary simulations. It supports existing-run
 analysis, exact imported batches, on-demand sourced research and bounded adaptive
@@ -662,7 +720,7 @@ request to return, then prevents further calls; an already-returned source repor
 remains saved. Model/provider rejections are displayed without a model fallback.
 Saved reports under `_agent/research/` can be read again without another web call.
 
-### Bounded iterative optimisation
+### Historical bounded iterative optimisation
 
 In **Campaigns**, select **Optimise a design**. The two-step builder separates
 the design/objective from numerical policy and compute limits. Choose a baseline
@@ -827,7 +885,8 @@ failed; they are not resumed or labelled as successful results. Curated
 | `POST /api/agent/imports` | Import `{filename, text}` and retain original source/row validation |
 | `GET, POST /api/agent/memory` | Read or update `{text, revision}` with previous versions retained |
 | `POST /api/agent/campaigns` | Create `{requests, title, action, budgets, source_ids}` as a draft |
-| `GET /api/agent/campaigns/<id>` | Exact inputs, limits, preflight, case outcomes and saved events |
+| `GET /api/agent/campaigns/<id>` | Exact inputs, limits, preflight, trial outcomes, public model reviews, decisions, provenance and saved events |
+| `GET /api/agent/campaigns/<id>/journal` | Export snapshot: full campaign, original conversation and readable Markdown journal |
 | `POST /api/agent/campaigns/<id>/preview` | Workload checks before approval; creates no solver job |
 | `POST /api/agent/campaigns/<id>/approve` | Approve the reviewed `{revision}` and begin sequential execution |
 | `POST /api/agent/campaigns/<id>/pause`, `/resume`, `/cancel` | Control this campaign's queue and owned native worker |
@@ -859,3 +918,180 @@ do not provide a general filesystem browser.
 The service binds to loopback, checks local host/origin, and serves result files
 through a fixed artifact list. It is intended for a local researcher session.
 No GitHub, publishing or remote account operations run from the website.
+
+
+## Experiment journal and 20-trial studies
+
+An iterative study follows this order inside one chat:
+
+1. The agent creates a bounded study with an explicit objective, baseline,
+   allowed design values, response constraints, numerical-quality policy and
+   compute budgets. Review it, or select **Run within limits** before sending.
+2. The unchanged baseline runs first. Each trial receives a unique name containing
+   the study name, short campaign ID and trial number. It is a normal saved run
+   with native logs, inputs, histories, deformation frames and reports.
+3. Its measured summary, all recorded metrics/checks and an inline recorded
+   force-time preview appear in the chat's Experiment journal. Preview samples
+   are labelled; reported statistics use all recorded rows. Unknown outputs
+   remain unavailable. Solver-worker time is shown separately from review time.
+4. The selected LLM receives the current inputs, actual results and numerical
+   checks, previous objective/constraint measurements, the measured incumbent,
+   mechanical interpretation guide and up to eight approved untested designs.
+   It supplies a concise public review, observations, a next-option selection,
+   the reason for that selection, a hypothesis about its outcome and uncertainties.
+   These are public decision summaries, not access to private model reasoning.
+5. The controller validates the selected option, checks workload and budgets
+   again, records exactly what changed, then starts the next trial. The model
+   cannot change loading, resolution or other pinned inputs, invent measured
+   scores, repeat an evaluated design, override quality rules or increase limits.
+   A failed/unavailable model review uses a clearly labelled deterministic
+   controller fallback; its error stays in the journal.
+6. Repeat until the target is reached, the run/time cap or patience is exhausted,
+   the approved grid is exhausted, or you pause/cancel. The last run also receives
+   a review and the real stop reason is retained. Improvement on every individual
+   trial is not guaranteed; the best eligible measured design is retained.
+
+The model/effort selection and original task are captured with the study.
+Each review keeps its exact supplied evidence, model selection, timestamps,
+usage, input-context hash and accepted next decision. Durable JSON records live
+under `runs/web/_agent/campaigns/<id>.json`; chat messages link to the campaign.
+`read_campaign` also exposes the public reviews and decisions for later chat
+questions. Original solver data remains under each saved run directory.
+
+Use **Download journal (Markdown)** for a readable professor-facing chronology,
+or **Download full evidence (JSON)** for the full record plus conversation.
+Exports can be made while running and accurately describe that partial state.
+Open the same chat after reload to see all retained trials, plots, reviews and
+links again. A server restart marks active work interrupted; review it before
+resuming. Run IDs and committed submissions prevent duplicate simulations.
+
+For a small 20-trial operational demo on the GPU server, open
+**http://localhost:8876/agent**, choose **Qwen3.5 35B-A3B**, **Auto**, **Chat**,
+then **Auto run / Run within limits**. In **Limits**, set maximum simulations to
+20, seconds per simulation to 180 and total active seconds to 1800. The run cap
+includes the baseline, and the total time budget includes model reviews. Keep
+node/triangle caps sufficient for the quick example (236 nodes, 368 triangles).
+Paste:
+
+```text
+Start a bounded iterative study using gyroid_quick_impact as the unchanged
+baseline. Minimise peak_contact_force_n. Vary only
+specimen.shell_wall_thickness_mm over
+[0.40,0.42,0.44,0.46,0.48,0.50,0.52,0.54,0.56,0.58,
+ 0.60,0.62,0.64,0.66,0.68,0.70,0.72,0.74,0.76,0.78].
+
+Keep maximum_compression_mm <= 0.30 as an assumed demo constraint, not a
+validated safety limit. Use allow_incomplete as an explicitly exploratory
+numerical-quality policy; failed checks must never qualify. Keep all other
+physical inputs, loading, resolution and solver settings fixed.
+
+Run up to 20 simulations within my selected limits. Do not set an early
+objective target. After each run show its measured results, numerical checks,
+public agent review, selected input changes and reason in the experiment
+journal. Preserve every run and decision, retain the best eligible tested
+design and report the actual stop reason. Do not claim fracture safety or
+experimental validation. Do not browse.
+```
+
+Use a selected `target_value` instead when you want the study to stop as soon
+as an eligible tested design reaches a specific goal. Large research meshes
+need budgets based on their measured runtime, not the quick demo's limits.
+The 6-sample quick geometry demonstrates operation and is not a converged
+research study.
+
+Verification on 19 October 2026 included a 20-trial controlled worker test,
+cancellation during review, enforced targets/time budgets, invalid-choice
+fallbacks and reload/export checks. A separate real three-trial server study
+(`53ebd796f425`) used eight CPU solver threads and Qwen GPU reviews. It tested
+0.50, 0.45 and 0.55 mm walls with measured peak forces 103.5075, 93.36235 and
+113.1949 N. The best eligible provisional case was the 0.45 mm wall. All three
+runs, all three model reviews, plots, automatic saved-run refresh, exports and
+mobile layout were checked. These operational observations do not establish
+experimental accuracy. Evidence is in `results/agent_journal_20261019/`.
+
+
+## Queue follow-up prompts
+
+Keep typing while the agent responds and click the **+** send button (or
+Ctrl+Enter) to queue another prompt. The queue has no fixed message-count cap.
+Expand **queued** above the input to inspect waiting prompts, remove an item,
+or clear all waiting prompts. Conversations run one response at a time;
+other conversations wait when both response slots are occupied.
+
+Each prompt captures its model and effort, mode, selected run, imported files,
+and simulation execution policy and budgets when sent. It sees earlier replies
+when its turn starts; future queued questions are not sent early to the model.
+Saved run data and project memory are read when the prompt starts, so they can
+include newly completed results. Prompt order is preserved across page refresh
+or browser disconnect. A server restart preserves waiting prompts in a paused
+state; **Resume queue** starts them again. Stopping a response or a model error
+also pauses follow-ups. Clearing waiting prompts does not stop the active reply
+or an already running simulation; use their separate Stop controls.
+
+This is a reply queue. A study's simulations can continue after its initiating
+reply finishes. Follow-up questions can inspect that live study, but are not
+implicitly delayed until all its simulations finish.
+
+
+## Historical multi-parameter agent studies
+
+Both local Qwen and Gemini chat can plan/start searches over up to nine independent
+physical design controls with `variables_json`. Single-variable prompts using
+`design_field` and `values_json` still work. Use one form, not both.
+
+For a fixed PLA study, eight possible geometry controls are:
+
+| Design control | Approved path |
+| --- | --- |
+| Shell thickness (or target relative density) | `specimen.shell_wall_thickness_mm` (or `specimen.relative_density`) |
+| Topology | `specimen.topology` |
+| X cell count | `specimen.cells_per_axis.0` |
+| Y cell count | `specimen.cells_per_axis.1` |
+| Z cell count | `specimen.cells_per_axis.2` |
+| X specimen size (mm), if resizing permitted | `specimen.dimensions_mm.0` |
+| Y specimen size (mm), if resizing permitted | `specimen.dimensions_mm.1` |
+| Z specimen size (mm), if resizing permitted | `specimen.dimensions_mm.2` |
+
+Each axis maps into the actual saved `[X,Y,Z]` cell or dimension vector; axes are independent. User-pinned geometry fields must be omitted from the search domain.
+Changing physical cell counts changes the geometry and resulting mesh counts,
+but cannot change approved sampling settings. Every trial is checked against
+the node, triangle, output and time caps before native execution. A catalogue
+material search may use `material.id` as a ninth control only when material variation is requested and the manufacturing method supports the material.
+Never tune assumed elastic/plastic constants to manufacture a better design.
+
+Thickness and density are alternative wall definitions and cannot both vary.
+Full `specimen.cells_per_axis` or `specimen.dimensions_mm` vectors cannot be
+combined with their respective individual axes. Each control needs 2-20 unique allowed values including its
+baseline value. The joint domain is limited to 5,000 combinations, with at most
+20 actual evaluations. A missing objective still requires user clarification;
+the user may delegate design-domain choices to the agent.
+
+The initial tool accepts, for example:
+
+```json
+{"variables_json":"[{\"path\":\"specimen.shell_wall_thickness_mm\",\"values\":[0.4,0.5]},{\"path\":\"specimen.topology\",\"values\":[\"gyroid\",\"diamond\"]}]"}
+```
+
+`constraints_json` can encode multiple supported metric constraints such as
+`[{"metric":"maximum_compression_mm","op":"<=","value":0.5}]`.
+Campaign approval fixes this domain, objectives, constraints and limits.
+
+After every result, the selected model receives all previous evaluated design
+values, measured objective/constraint results, current checks and approved
+bounds. It can select a nearby suggested design, or propose a complete map in
+`next_design_values_json` choosing any untested combination inside that domain.
+Several controls may change simultaneously. The controller reconstructs and
+validates the native request; it rejects unknown/missing paths, changed pinned
+inputs, repeated combinations and out-of-domain values. Invalid/unavailable
+model reviews produce a labelled controller fallback, never invented evidence.
+
+These are CAD/part design controls, not slicer-process optimisation. Layer height, nozzle diameter, infill, print orientation, print temperatures and process-dependent anisotropy are not represented by a calibrated process model here and are not offered as optimisation variables. Geometry and finite-element checks do not establish slicer feasibility; minimum feature sizes and build envelope should be supplied by the user and checked on the exported geometry.
+
+The chat journal displays each individual X/Y/Z change, measured results,
+public rationale, failed/incomplete checks, best eligible tested design and
+actual stop reason. Markdown/JSON exports retain full inputs and decisions.
+A joint change is a design hypothesis; it does not identify the causal effect
+of each parameter separately, guarantee improvement, or establish convergence.
+
+
+Local per-trial reviews use [Ollama schema-constrained JSON](https://docs.ollama.com/capabilities/structured-outputs), rather than its XML function-call parser. Every field and proposed design is still validated before execution. Normal chat tool calls and streaming remain unchanged. Suggested designs include joint moves across different numbers of controls; the model can also propose any complete untested combination within the approved domain.

@@ -1,0 +1,8 @@
+{
+  "hostname": "alankar",
+  "os": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_image": "0.26.0"
+}

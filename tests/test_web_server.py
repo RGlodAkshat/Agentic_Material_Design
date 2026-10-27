@@ -177,6 +177,26 @@ class WebServerTests(unittest.TestCase):
         self.assertFalse(self.app.jobs.exists())
         self.assertIsNone(self.app.active_job_id)
 
+    def test_ssh_forwarded_localhost_origin_allows_browser_modules_and_api(self):
+        self.app.web = ROOT / "web"
+        for authority in ("localhost:8876", "127.0.0.1:8876", "[::1]:8876"):
+            headers = {"Host": authority, "Origin": "http://" + authority}
+            with self.subTest(authority=authority):
+                code, module = self.request("GET", "/assets/app.js", headers=headers)
+                self.assertEqual(code, 200)
+                self.assertIn(b"/api/bootstrap", module)
+                code, _ = self.request("POST", "/api/validate", {"request": self.tiny_case()}, headers)
+                self.assertEqual(code, 200)
+        self.assertFalse(self.app.jobs.exists())
+
+    def test_forwarding_does_not_allow_other_origins(self):
+        for origin in ("http://localhost:8877", "http://127.0.0.1:8876",
+                       "https://localhost:8876", "http://attacker.example:8876", "null"):
+            with self.subTest(origin=origin):
+                code, _ = self.request("POST", "/api/validate", {"request": self.tiny_case()},
+                                       {"Host": "localhost:8876", "Origin": origin})
+                self.assertEqual(code, 403)
+
     def test_cross_origin_nonlocal_host_and_traversal_are_rejected(self):
         for headers in ({"Host": "attacker.example"}, {"Origin": "https://attacker.example"},
                         {"Origin": "http://localhost:1"}):

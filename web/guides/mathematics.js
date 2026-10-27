@@ -1,8 +1,9 @@
-// This guide describes the local_sim implementation; equations are native MathML.
+import {buildMathematicsWalkthrough} from './mathematics-walkthrough.js';
+// Preserve the detailed formulation and its source references below each plain-language step.
 const equation = (label, body) => `<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="${label}">${body}</math></div>`;
 const formula = (label, text) => `<div class="equation" role="math" aria-label="${label}"><code>${text}</code></div>`;
 
-export default {
+const referenceChapter = {
   title: 'Simulation mathematics',
   description: 'A source-grounded explanation of the geometry, material laws, explicit dynamics, loading, output measures and numerical checks used by this application.',
   sections: [
@@ -293,3 +294,5 @@ export default {
     }
   ]
 };
+
+export default buildMathematicsWalkthrough(referenceChapter);

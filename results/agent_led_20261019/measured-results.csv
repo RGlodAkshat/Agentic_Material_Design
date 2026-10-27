@@ -1,0 +1,4 @@
+trial,run_id,decision_source,cells,wall_mm,nodes,triangles,peak_force_n,maximum_compression_mm,worker_seconds
+1,8c2720623d43,llm,"[1, 1, 1]",0.5,236,368,103.4119,0.1836808,18.38281314901542
+2,2d70db5e9196,llm,"[1, 1, 1]",0.8,236,368,154.3843,0.1245456,21.487596485065296
+3,a4c3ec651b0f,llm,"[2, 2, 2]",0.5,1640,2944,212.9436,0.0911575,90.3540311830584

@@ -1,0 +1,59 @@
+{
+  "prompt": "Start one autonomous agent-led study named \"Agent-led PLA impact - three experiment workflow verification\". Use run_agent_study, not the historical grid search. My objective is minimise peak_contact_force_n with maximum_compression_mm <= 0.50 mm. The travel limit is an assumed demonstration requirement, not a validated safety threshold. Run exactly THREE native simulations including this supplied baseline, unless a genuine resource/material/model error prevents it. Do not stop early just because a target is met or a numerical check is incomplete. The baseline is the complete configuration below. Use it unchanged first, including samples_per_cell=6, impact.duration_s=0.004, all loading/contact/integration settings and output intervals. Keep PLA and all its constitutive properties fixed. Keep the sampling policy, loading, contact, integration and output settings fixed throughout. Geometry is yours to choose: topology, dimensions, cell counts, phase and thickness OR density may change, with no predefined design grid. Choose small sensible geometric changes compatible with my actual mesh caps. Across the two follow-up experiments, exercise more than one geometry control if useful. After EACH result, inspect actual evidence with tools, read a relevant reference topic, write a compact research notebook, and decide the next complete request yourself. Explain observations, physical hypotheses, changed inputs, uncertainties and unsuccessful outcomes. Place a recorded history graph inline in the study. After the third result, finish_study with a measured comparison, your preferred run ID if appropriate, limitations and actual stop reason. No algorithmic fallback, web search, fabricated measurements or claims of fracture validation. Proceed automatically within the selected limits. Baseline JSON: {\"schema_version\": 2, \"name\": \"gyroid_quick_impact\", \"test_type\": \"impact\", \"specimen\": {\"topology\": \"gyroid\", \"dimensions_mm\": [20, 20, 20], \"cells_per_axis\": [1, 1, 1], \"samples_per_cell\": 6, \"shell_wall_thickness_mm\": 0.5}, \"material\": {\"id\": \"pla_assumed\"}, \"impact\": {\"impactor_mass_kg\": 0.1, \"drop_height_mm\": 10, \"initial_gap_mm\": 0.1, \"duration_s\": 0.004}, \"time_step_scale\": 0.3, \"history_intervals\": 1000, \"animation_intervals\": 12, \"contact\": {\"platen_friction\": 0.2, \"self_friction\": 0.2, \"self_contact\": false}}",
+  "limits": {
+    "max_cases": 3,
+    "per_case_seconds": 240,
+    "total_seconds": 1200,
+    "max_nodes": 2500,
+    "max_triangles": 5000,
+    "max_animation_frames": 16,
+    "max_disk_mb": 1024,
+    "min_free_disk_mb": 1024
+  },
+  "baseline": {
+    "schema_version": 2,
+    "name": "gyroid_quick_impact",
+    "test_type": "impact",
+    "specimen": {
+      "topology": "gyroid",
+      "dimensions_mm": [
+        20,
+        20,
+        20
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "samples_per_cell": 6,
+      "shell_wall_thickness_mm": 0.5
+    },
+    "material": {
+      "id": "pla_assumed"
+    },
+    "impact": {
+      "impactor_mass_kg": 0.1,
+      "drop_height_mm": 10,
+      "initial_gap_mm": 0.1,
+      "duration_s": 0.004
+    },
+    "time_step_scale": 0.3,
+    "history_intervals": 1000,
+    "animation_intervals": 12,
+    "contact": {
+      "platen_friction": 0.2,
+      "self_friction": 0.2,
+      "self_contact": false
+    }
+  },
+  "stages": [],
+  "turn_id": "e735ed3ae33f",
+  "session_id": "92b565fa7a6e",
+  "chat_url": "http://localhost:8876/agent?chat=92b565fa7a6e",
+  "campaign_id": "19e99497df77",
+  "status": "paused",
+  "reason": "Resource boundary: max_nodes: 5,268 exceeds approved limit 2,500; max_triangles: 9,936 exceeds approved limit 5,000; no replacement experiment was selected",
+  "elapsed_s": 69.50095250000595,
+  "browser_errors": []
+}

@@ -1,0 +1,21 @@
+{
+  "budgets": {
+    "max_cases": 20,
+    "per_case_seconds": 0,
+    "total_seconds": 0,
+    "max_nodes": 100000,
+    "max_triangles": 200000,
+    "max_animation_frames": 0,
+    "max_disk_mb": 0,
+    "min_free_disk_mb": 0
+  },
+  "visible_limit_fields": [
+    "exec-max_cases",
+    "exec-max_nodes",
+    "exec-max_triangles"
+  ],
+  "edited_limits_retained": true,
+  "browser_errors": [],
+  "mobile_overflow": false,
+  "simulations_submitted": 0
+}

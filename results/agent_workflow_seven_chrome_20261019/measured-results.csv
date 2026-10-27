@@ -1,0 +1,8 @@
+attempt,run_id,status,topology,wall_mm,dimensions_mm,cells_per_axis,phase_radians,nodes,triangles,peak_force_n,compression_mm,mass_kg,worker_seconds,engine_seconds,threads,error,decision_source,setting_departures
+1,7abffbfffa2e,completed,gyroid,1.5535520045,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",236,368,1826.527,0.9930730000000001,0.01552442,21.44056499900762,20.701700299046934,16,,llm,[]
+2,2f256816a948,completed,diamond,1.5535520045,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",294,464,3204.983,0.5988420000000001,0.01991035,27.71580865699798,27.146903560962528,16,,llm,[]
+3,35c94ffb79b4,failed,primitive,1.5535520045,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",172,272,,,,0.24242006207350641,,,Mesh projection residual is too large: 0.132853,llm,[]
+4,af52874985fd,failed,primitive,0.8,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",172,272,,,,0.2420047939522192,,,Mesh projection residual is too large: 0.132853,llm,[]
+5,6e0ddb07b93b,failed,primitive,1.8,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",172,272,,,,0.24886958696879447,,,Mesh projection residual is too large: 0.132853,llm,[]
+6,b78936acaea2,failed,primitive,0.8,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",172,272,,,,0.256103347055614,,,Mesh projection residual is too large: 0.132853,llm,[]
+7,85aaba472c24,failed,primitive,1.2,"[50.0, 50.0, 50.0]","[1, 1, 1]","[0.2, 0.4, 1.0]",172,272,,,,0.26364335394464433,,,Mesh projection residual is too large: 0.132853,llm,[]

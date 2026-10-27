@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-10-18T19:32:31.271268+00:00",
+  "ollama": {
+    "version": "0.40.6"
+  },
+  "installed_models": {
+    "models": [
+      {
+        "name": "qwen3.5:35b",
+        "model": "qwen3.5:35b",
+        "modified_at": "2026-10-19T00:56:59.675085541+05:30",
+        "size": 22069592181,
+        "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+        "details": {
+          "parent_model": "qwen35-validation-20261004:35b-a3b-q4",
+          "format": "gguf",
+          "family": "qwen35moe",
+          "families": [
+            "qwen35moe"
+          ],
+          "parameter_size": "34.7B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 2048,
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ]
+      }
+    ]
+  },
+  "loaded_models": {
+    "models": [
+      {
+        "name": "qwen3.5:35b",
+        "model": "qwen3.5:35b",
+        "size": 22160447896,
+        "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen35moe",
+          "families": [
+            "qwen35moe"
+          ],
+          "parameter_size": "34.7B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-10-19T01:16:27.074345517+05:30",
+        "size_vram": 22160447896,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "gpu_status": "index, name, uuid, memory.total [MiB], memory.used [MiB], utilization.gpu [%]\n0, NVIDIA RTX PRO 5000 Blackwell, GPU-24f062ae-8131-63e0-0e27-19759e121e39, 48935 MiB, 22473 MiB, 0 %\n1, NVIDIA RTX PRO 5000 Blackwell, GPU-5534288d-5282-493c-b25c-42c26115d450, 48935 MiB, 18 MiB, 0 %\n",
+  "gpu_processes": "gpu_uuid, pid, process_name, used_gpu_memory [MiB]\nGPU-24f062ae-8131-63e0-0e27-19759e121e39, 56005, /home/akshat/.local/opt/ollama/lib/ollama/llama-server, 22450 MiB\n",
+  "solver": {
+    "configured": true,
+    "available": true,
+    "message": "Native solver ready. New simulations run on the CPU.",
+    "threads": 8,
+    "target": "linux64",
+    "active_job_id": null
+  },
+  "saved_run_ids": [
+    "baseline-gyroid",
+    "comparison-coarse",
+    "comparison-smallstep",
+    "ca01348dc50d",
+    "4459b292edf7"
+  ],
+  "active_sessions": "tpms: 1 windows (created Mon Oct 19 00:56:04 2026)\ntpms-ollama: 1 windows (created Mon Oct 19 00:59:05 2026)\n",
+  "listeners": "LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    users:((\"ollama\",pid=55508,fd=4))       \nLISTEN 0      5          127.0.0.1:8765       0.0.0.0:*    users:((\"python\",pid=53588,fd=3))       ",
+  "cuda_layers_verified": 41,
+  "local_unit_tests": {
+    "passed": 247,
+    "failed": 0
+  },
+  "linux_focused_tests": {
+    "total": 31,
+    "skipped_optional_cloud_sdk": 4,
+    "failed": 0
+  }
+}

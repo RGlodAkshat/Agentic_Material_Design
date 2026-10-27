@@ -27,6 +27,22 @@ class ExecutionTests(unittest.TestCase):
         turn = service.new_turn("Simulate this now", execution={"policy": policy})
         return service, turn, self.finished(turn)
 
+    def test_new_chat_has_only_count_and_mesh_caps(self):
+        limits = execution_settings()["budgets"]
+        self.assertEqual({k: v for k, v in limits.items() if v},
+                         {"max_cases": 20, "max_nodes": 100000, "max_triangles": 200000})
+        service = self.service()
+        record = service.campaigns.create([request()], limits=limits)
+        self.assertEqual(service.campaigns._limits({"mesh": {"node_count": 20, "triangle_count": 30},
+                         "outputs": {"requested_frames": 1001}}, record["budgets"]), [])
+        record["elapsed_seconds"] = 10000000
+        self.store.save("campaigns", record)
+        checked = service.campaigns.preview(record["id"])
+        service.campaigns.approve(record["id"], checked["revision"])
+        done = self.wait(lambda: self.store.read("campaigns", record["id"]), lambda c: c["status"] == "completed")
+        self.assertEqual(len(self.tracked), 1)
+        self.assertGreater(done["elapsed_seconds"], 10000000)
+
     def test_review_never_launches_and_explicit_inline_approval_does(self):
         service, turn, result = self.run_command(policy="review")
         campaign = self.store.read("campaigns", result["artifacts"][0]["campaign_id"])
@@ -69,7 +85,7 @@ class ExecutionTests(unittest.TestCase):
         service = self.service()
         turn = service.new_turn("Run within limits", execution={"policy": "run"})
         self.finished(turn)
-        big = service.campaigns.create([request()])  # Larger ordinary defaults.
+        big = service.campaigns.create([request()], limits={"max_nodes": 200000})
         with self.assertRaisesRegex(PermissionError, "exceeds"):
             service._tool("start_campaign", {"campaign_id": big["id"]}, turn)
         self.assertEqual(self.tracked, [])

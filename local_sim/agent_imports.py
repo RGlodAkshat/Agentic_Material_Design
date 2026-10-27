@@ -10,9 +10,6 @@ import re
 from .config import resolve_case
 from .agent_storage import digest, identifier, now
 
-MAX_CASES = 20
-
-
 def nested_set(target, key, value):
     if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*){0,3}", key):
         raise ValueError(f"Invalid configuration column: {key}")
@@ -70,8 +67,6 @@ def parse_cases(filename, text):
                     nested_set(candidate, key.strip(), scalar(value.strip()))
             if candidate:
                 cases.append(candidate)
-            if len(cases) > MAX_CASES:
-                raise ValueError(f"Import at most {MAX_CASES} configurations at a time")
         return cases, "CSV configurations"
     # Simple TXT supports dotted assignments, with --- between candidates.
     lines = [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
@@ -102,8 +97,6 @@ def import_document(store, filename, text):
     notes = []
     try:
         cases, format_name = parse_cases(filename, text)
-        if len(cases) > MAX_CASES:
-            raise ValueError(f"Import at most {MAX_CASES} configurations at a time")
     except (ValueError, TypeError, KeyError) as error:
         cases = []
         notes.append(str(error))

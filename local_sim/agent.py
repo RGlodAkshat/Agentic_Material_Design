@@ -11,13 +11,15 @@ import time
 from .agent_analysis import compare_runs, read_history, run_evidence, run_logs, plot_bundle, diagnose_run, selected_run_context
 from .agent_research import query_text, save_research, research_summary
 from .agent_imports import import_document, import_summary
-from .agent_llm import LOCAL_MODEL, safe_error, resolve_model_selection
+from .agent_llm import is_local_model, safe_error, resolve_model_selection
 from .local_llm import AgentProvider
 from .agent_storage import AgentStore, identifier, now
 from .campaigns import CampaignManager, DEFAULT_BUDGETS, summary as campaign_summary
 from .config import get_capabilities, resolve_case
-from .optimisation import DESIGN_FIELDS, METRICS
+from .optimisation import DESIGN_FIELDS, DESIGN_LABELS, MAX_DESIGN_VARIABLES, METRICS
 from .agent_execution import ChatExecution, execution_settings
+from .study_journal import StudyReviewer, journal_markdown
+from .agent_study import AgentResearcher, reference
 
 MAX_MODEL_CALLS = 6
 MAX_TOOL_CALLS = 14
@@ -46,23 +48,27 @@ bounded to ONE campaign per message by server-validated budgets. In review polic
 attach the draft and explain its inline Check workload and Approve & start buttons.
 Do not merely describe running: use the tool and report its real ID and state.
 Prefer run_simulations with import_id or example_id to copying configuration JSON.
-For iterative search prefer plan_optimisation, then start_campaign if execution is
-requested and permitted. Never repeatedly poll a running study: its chat card
-tracks the independent worker, logs, results, constraints, target and stop reason.
-Cancel a linked study with cancel_campaign when asked. Never change loading/material assumptions
-to manufacture a better outcome. You may draft bounded optimisation with an
-explicit baseline, finite allowed design values, user-selected objectives and
-constraints, numerical-quality policy and execution budgets. The user must choose
-the objective for EACH campaign; ask if unspecified. If the user explicitly delegates
-a constraint or design choice, propose a clearly labelled assumption in the draft;
-the latest user instruction takes priority over older memory preferences. Never
-invent a mandatory constraint or claim an assumed bound is a validated limit.
-Use canonical metric peak_contact_force_n and design path specimen.shell_wall_thickness_mm.
-The numerical controller
-selects adaptive candidates using measured results, not invented LLM scores.
-Loading, dimensions, discretisation and solver settings stay fixed. "allow_incomplete"
-is an explicit exploratory policy; failed checks never qualify. Say "best feasible
-tested design", never certify survival, experimental validation or global optimality.
+For iterative investigations use run_agent_study, or plan_agent_study for a draft.
+Read or construct the exact complete baseline; preserve EVERY user-specified
+sampling, duration, material, loading and output setting in request_json.
+The original task and instructions are retained for the persistent researcher.
+Any supported geometry control may vary, including topology, dimensions, cell
+counts, phase and thickness OR density. Follow user-pinned geometry instructions.
+There is no finite design grid, algorithmic candidate chooser or fallback search.
+The agent reads results with tools and authors every subsequent full request.
+It can fully validate meshes, search the experiment ledger, compare exact input
+changes and retrieve a factual study report. Count previews do not certify meshes.
+Use validate_mesh for full preparation without a solver execution. The researcher
+also has these tools and records validation failures separately from run attempts.
+The supervisor enforces simulation count, resources and the fixed material law.
+The agent itself follows numerical/loading instructions; departures are warnings.
+Model failure pauses the investigation rather than selecting a substitute design.
+No calibrated model exists here for layer height, nozzle, print temperature,
+print orientation or process-induced anisotropy; do not invent those capabilities.
+The task may delegate choices; record the assumptions without asking repeatedly.
+Do not invent safety limits. Public research notes, actual input changes, saved
+run IDs and measurements persist in the study journal. Never certify fracture
+survival, experimental validation or global optimality from an optimisation run.
 Record explicit user preferences with remember_note; label hypotheses
 as interpretations and attach existing run IDs to evidence-based memory.
 Answer plainly, with useful units, run references and a practical next step.
@@ -91,18 +97,19 @@ TOOLS = [
         {**SOURCE, "title": STRING, "action": {"type": "string", "enum": ["run", "prepare"]}}, ["title"]),
     declaration("start_campaign", "Start an existing draft under the explicit message execution envelope. Automatically checks workloads. One campaign per message, cannot increase caps. Review policy returns an inline approval card. Repeated starts do not duplicate runs.", {"campaign_id": STRING}, ["campaign_id"]),
     declaration("cancel_campaign", "Cancel a study linked to this chat, including its active native worker and pending candidates; keep evidence. Does not cancel unrelated manual jobs.", {"campaign_id": STRING}, ["campaign_id"]),
-    declaration("plan_optimisation", "Build an iterative finite design search without complex specification JSON. Exactly one baseline source: import_id (first configuration), example_id, or requests_json (single baseline). Explicit objective from user. values_json is a JSON array including baseline value. Optional target_value is in the metric's native units; stops once a feasible tested design reaches it or execution caps/patience/grid stop the search. Failed checks never qualify. quality_policy allow_incomplete must be explicitly requested as exploratory. Call start_campaign afterwards only if user requests execution.",
+    declaration("plan_optimisation", "Draft a bounded adaptive search over 1-9 independent physical design controls. Exactly one baseline source: import_id (first configuration), example_id, or requests_json (single baseline). Use variables_json: [{path,values},...] with 2-20 choices each, including baseline values; at most 5000 combinations. For fixed PLA, eight geometry controls are thickness OR density, topology, cells_per_axis.0/.1/.2 and optional dimensions_mm.0/.1/.2 in mm. Resize only if permitted by the task. Catalogue material is a ninth optional control only for an explicitly requested manufacturing-compatible material comparison. Never combine thickness with density or full cell/dimension vectors with their axes. Legacy design_field + values_json still accepts one variable; do not combine with variables_json. constraints_json optionally encodes [{metric,op:'<='|'>=',value}]. Explicit objective required. Optional target_value is in metric units. Failed checks never qualify; allow_incomplete needs exploratory consent. Call start_campaign only if execution requested.",
         {**SOURCE, "title": STRING, "design_field": {"type": "string", "enum": sorted(DESIGN_FIELDS)}, "values_json": STRING,
+         "variables_json": STRING, "constraints_json": STRING,
          "objective_metric": {"type": "string", "enum": list(METRICS)}, "goal": {"type": "string", "enum": ["min", "max"]},
-         "max_evaluations": {"type": "integer", "minimum": 1, "maximum": 20},
+          "max_evaluations": {"type": "integer", "minimum": 1},
          "max_compression_mm": {"type": "number"}, "target_value": {"type": "number"},
          "quality_policy": {"type": "string", "enum": ["require_passed", "allow_incomplete"]}},
-        ["title", "design_field", "values_json", "objective_metric", "goal", "max_evaluations"]),
+        ["title", "objective_metric", "goal", "max_evaluations"]),
     declaration("list_runs", "List recorded runs with identifiers, types and recorded states."),
     declaration("read_run", "Read a run's genuine inputs, response metrics and numerical checks.", {"run_id": STRING}, ["run_id"]),
     declaration("read_history", "Read available history columns, statistics and bounded recorded samples.", {"run_id": STRING, "fields": STRINGS}, ["run_id"]),
     declaration("plot_history", "Create a plot from a genuine completed history. One y field; use real available column names.", {"run_id": STRING, "x_field": STRING, "y_field": STRING}, ["run_id", "x_field", "y_field"]),
-    declaration("plot_histories", "Attach up to eight curves across 1–4 completed runs on their native sample grids. Y fields must share units. Compression can derive engineering_strain and engineering_stress_mpa from recorded displacement/force and geometry.", {"run_ids": STRINGS, "x_field": STRING, "y_fields": STRINGS}, ["run_ids", "x_field", "y_fields"]),
+    declaration("plot_histories", "Attach up to twenty curves across 1–20 completed runs on their native sample grids. Y fields must share units. Compression can derive engineering_strain and engineering_stress_mpa from recorded displacement/force and geometry.", {"run_ids": STRINGS, "x_field": STRING, "y_fields": STRINGS}, ["run_ids", "x_field", "y_fields"]),
     declaration("diagnose_run", "Attach an evidence-based diagnostic report with recorded failed/missing checks, native log signatures and next checks; never auto-rerun.", {"run_id": STRING}, ["run_id"]),
     declaration("read_logs", "Inspect bounded native logs and errors for a saved run.", {"run_id": STRING}, ["run_id"]),
     declaration("compare_runs", "Compare numeric metrics and identify differences in loading/numerics; no survival certification.", {"run_ids": STRINGS}, ["run_ids"]),
@@ -128,10 +135,41 @@ _run_optimisation = deepcopy(next(tool for tool in TOOLS if tool["name"] == "pla
 _run_optimisation.update(name="run_optimisation", description=
     "Plan AND START a requested bounded iterative search in one operation. Use when the user asks to run/execute/optimise now. "
     "Exactly one non-empty baseline source: example_id, import_id, or requests_json. "
+    "For multiple controls, use variables_json encoding up to 9 independent {path,values} objects; each includes its baseline value. "
+    "With fixed PLA, geometry choices include thickness OR density, topology, specimen.cells_per_axis.0/.1/.2 and optional specimen.dimensions_mm.0/.1/.2. "
+    "Do not also send legacy design_field/values_json when variables_json is supplied. Optional constraints_json encodes metric/op/value constraints. "
+    "At most 5000 approved combinations. Reviews can change several approved controls together using previous measured results. "
     "Objective must be explicitly chosen by the user. max_evaluations and optional target_value stop the finite controller. "
     "Preserve fixed loading/numerics. allow_incomplete requires explicit exploratory consent. "
     "If this message only permits review, attach an approval draft without running. Otherwise this operation starts the real worker; do not call start_campaign again.")
 TOOLS.insert(0, _run_optimisation)
+
+_study_properties = {"title": STRING, "objective": STRING, "request_json": STRING,
+                     "instructions": STRING, "rationale": STRING,
+                     "max_simulations": {"type": "integer", "minimum": 1}}
+for _name in ("plan_agent_study", "run_agent_study"):
+    TOOLS.insert(0, declaration(_name,
+        ("START" if _name == "run_agent_study" else "Draft") +
+        " an agent-led investigation. The model independently chooses subsequent COMPLETE simulation configurations, reads evidence and uses tools. "
+        "No design grid, algorithmic candidate selection or controller fallback. request_json is the exact complete starting request, including ALL user-requested settings. "
+        "Read get_example or selected run inputs first, then edit them. Never use an unchanged example when the user requests different settings. "
+        "objective is the user's goal; instructions preserves fixed settings and geometric preferences. Geometry may vary freely within the simulator schema. "
+        "External checks enforce material identity/properties and count, node, triangle, time, output and disk budgets. "
+        "The baseline material stays fixed. The model should keep sampling/numerics/loading fixed and obey the task; departures are visible warnings. "
+        "rationale explains why this baseline was chosen. max_simulations cannot exceed the composer limit. Returns promptly; the persistent worker continues in chat.",
+        _study_properties, ["title", "objective", "request_json", "rationale", "max_simulations"]))
+TOOLS.append(declaration("read_reference", "Read the mechanical reference index or one topic: core, geometry, impact, investigation.", {"topic": STRING}, ["topic"]))
+TOOLS.extend([
+    declaration("validate_mesh", "Fully prepare/project/audit a mesh and solver decks without executing a solver. Unlike a counts preview this can fail mesh quality. Result is reusable for the exact configuration.", {"request_json": STRING}, ["request_json"]),
+    declaration("list_experiments", "Search a study's recorded experiment ledger, including actual inputs, errors, checks and timing.", {"campaign_id": STRING, "query": STRING, "status": STRING}, ["campaign_id"]),
+    declaration("read_experiment", "Retrieve the full saved experiment and diagnostics from a study.", {"campaign_id": STRING, "run_id": STRING}, ["campaign_id", "run_id"]),
+    declaration("compare_configurations", "Calculate exact resolved input differences; this does not launch any work.", {"request_json": STRING, "reference_request_json": STRING}, ["request_json", "reference_request_json"]),
+    declaration("study_report", "Read the factual experiment table with measurements, checks, timings and baseline-relative arithmetic. Does not select a winner.", {"campaign_id": STRING}, ["campaign_id"]),
+])
+
+# Historical grid studies stay readable, but are not offered to new agent chats.
+LEGACY_SEARCH_TOOLS = {"plan_optimisation", "run_optimisation", "create_optimisation"}
+
 
 
 class AgentService:
@@ -145,14 +183,28 @@ class AgentService:
         self.active_sessions = {}
         self.stop_events = {}
         self.live_responses = {}
+        self.pending_turns = []
+        self.closing = False
         self.execution = ChatExecution(self)
+        from .agent_experiments import MeshValidation
+        self.mesh_validation = MeshValidation(app, self.store)
+        app.validated_mesh_loader = self.mesh_validation.cached_mesh
+        self.campaigns.researcher = AgentResearcher(self)
+        if getattr(self.provider, "supports_study_reviews", False) is True:
+            self.campaigns.reviewer = StudyReviewer(self.provider, self.mechanics_guide)
         for turn in self.store.list("turns"):
+            if turn["status"] in ("waiting", "queue_paused"):
+                turn.update(status="queue_paused", updated_at=now())
+                self.store.save("turns", turn)
+                self.pending_turns.append(turn["id"])
             if turn["status"] in ("queued", "running", "cancelling"):
                 turn.update(status="interrupted", worker_stopped=True, error="Server stopped; this unfinished message was not automatically resent", updated_at=now())
                 self.store.save("turns", turn)
+        self.pending_turns.sort(key=lambda key: self.store.read("turns", key)["created_at"])
 
     def close(self):
         with self.lock:
+            self.closing = True
             events = list(self.stop_events.values())
         for event in events:
             event.set()
@@ -164,15 +216,22 @@ class AgentService:
             active_research = next((key for key in list(self.active_sessions.values()) if self.store.read("turns", key).get("kind") == "research"), None)
         provider = self.provider.status()
         return {"provider": provider, "memory": self.store.memory(), "mechanics_guide": self.mechanics_guide(include_text=False),
-                "sessions": [self.session_summary(item) | {"active_turn_id": self.active_sessions.get(item["id"])}
+                "sessions": [self.session_summary(item) | {"active_turn_id": self.active_sessions.get(item["id"]),
+                                                          "queued_count": len(self.prompt_queue(item["id"]))}
                              for item in self.store.list("sessions") if not item.get("deleted_at")],
                 "imports": [import_summary(item) for item in self.store.list("imports")],
                 "campaigns": [campaign_summary(item) for item in self.store.list("campaigns")],
                 "default_budgets": DEFAULT_BUDGETS, "chat_execution_defaults": execution_settings(), "web_search_available": provider.get("web_search_available", provider["configured"]),
                 "research": [research_summary(item) for item in self.store.list("research")],
                 "active_research_turn": active_research,
-                "optimisation_capabilities": {"design_fields": sorted(DESIGN_FIELDS), "metrics": METRICS, "max_grid_combinations": 5000,
+                "optimisation_capabilities": {"design_fields": sorted(DESIGN_FIELDS), "design_labels": DESIGN_LABELS,
+                                              "max_design_variables": MAX_DESIGN_VARIABLES, "metrics": METRICS, "max_grid_combinations": 5000,
+                                              "max_geometry_variables": 8, "numerical_settings_may_vary": False,
+                                              "unmodelled_print_process_settings": ["layer height", "nozzle diameter", "slicer infill", "print orientation", "print temperature"],
                                               "default_quality_policy": "require_passed", "objective_requires_selection": True},
+                "agent_study_capabilities": {"agent_authored_experiments": True, "automatic_search_fallback": False,
+                    "hard_boundaries": ["simulation_count", "resources", "material"], "setting_departures": "advisory",
+                    "reference_topics": ["core", "geometry", "impact", "investigation"]},
                 "limits": {"model_calls_per_turn": MAX_MODEL_CALLS, "tool_calls_per_turn": MAX_TOOL_CALLS,
                            "max_import_bytes": 262144, "max_campaign_cases": 20},
                 "memory_note": "Local model requests stay on this computer. Selecting Gemini sends the selected context to Vertex. No automatic cloud fallback."}
@@ -201,6 +260,7 @@ class AgentService:
             if result.get("deleted_at"):
                 raise FileNotFoundError("This chat was deleted")
             result["active_turn_id"] = self.active_sessions.get(key)
+            result["queued_turns"] = self.prompt_queue(key)
             return result
         record = {"id": identifier(), "title": "New chat", "created_at": now(), "updated_at": now(), "messages": []}
         return self.store.save("sessions", record)
@@ -217,8 +277,8 @@ class AgentService:
                     raise ValueError("A chat name must contain 1 to 120 characters")
                 record.update(title=" ".join(title.split()), title_custom=True)
             elif action == "delete":
-                if key in self.active_sessions:
-                    raise RuntimeError("Stop the response before deleting this chat")
+                if key in self.active_sessions or self.prompt_queue(key):
+                    raise RuntimeError("Stop the response and clear queued prompts before deleting this chat")
                 # A tombstone supports Undo without removing independent saved
                 # runs, research reports, campaign records or project memory.
                 record["deleted_at"] = now()
@@ -253,7 +313,7 @@ class AgentService:
             mode = "research"
         if mode == "research":
             allow_web = True
-        if chosen["model"] == LOCAL_MODEL and (allow_web or research_query is not None or mode == "research"):
+        if is_local_model(chosen["model"]) and (allow_web or research_query is not None or mode == "research"):
             raise ValueError("Web research is unavailable for Qwen Local. Choose Chat or Run analysis and attach files or saved runs")
         execution = execution_settings(execution)
         if mode != "chat" and execution["policy"] == "run":
@@ -268,45 +328,101 @@ class AgentService:
         with self.lock:
             session = self.session(session_id)
             session_id = session["id"]
-            if session_id in self.active_sessions:
-                raise RuntimeError("This conversation already has a response in progress")
-            if len(self.active_sessions) >= 2:
-                raise RuntimeError("Two chat responses are already running; wait for one to finish")
-            if len(session["messages"]) >= 400:
-                raise ValueError("This session has reached 400 messages. Start a new conversation; project memory is retained")
             turn_id = identifier()
             if not session["messages"] and not session.get("title_custom"):
                 session["title"] = " ".join(message.split())[:65]
-            session["messages"].append({"id": identifier(), "role": "user", "text": message.strip(), "time": now(),
-                                        "run_id": run_id, "import_ids": imports, "turn_id": turn_id, "llm": chosen, "mode": mode, "execution": execution})
             session["updated_at"] = now()
+            session.pop("queued_turns", None)
+            session.pop("active_turn_id", None)
             self.store.save("sessions", session)
-            turn = {"id": turn_id, "session_id": session_id, "status": "queued", "created_at": now(), "updated_at": now(),
+            paused = any(item["status"] == "queue_paused" for item in self.prompt_queue(session_id))
+            turn = {"id": turn_id, "session_id": session_id, "status": "queue_paused" if paused else "waiting", "created_at": now(), "updated_at": now(),
+                    "prompt": message.strip(),
                     "events": [], "artifacts": [], "model_calls": 0, "tool_calls": 0, "tokens": 0, "worker_stopped": False,
                     "import_ids": imports, "run_id": run_id, "allow_web": allow_web, "research_calls": 0,
                     "kind": "research" if research_query is not None else "chat", "research_query": research_query, "llm": chosen, "mode": mode, "execution": execution}
             self.store.save("turns", turn)
-            self.active_sessions[session_id] = turn_id
-            self.stop_events[turn_id] = threading.Event()
-            try:
-                self.executor.submit(self._chat, turn_id)
-            except Exception:
-                self.active_sessions.pop(session_id, None)
-                self.stop_events.pop(turn_id, None)
-                turn.update(status="failed", worker_stopped=True, error="Chat worker could not start")
+            self.pending_turns.append(turn_id)
+            self._drain_prompts()
+            return self.store.read("turns", turn_id)
+
+    def prompt_queue(self, session_id):
+        """Waiting messages stay outside model history until their own turn starts."""
+        with self.lock:
+            fields = ("id", "session_id", "prompt", "status", "created_at", "run_id", "import_ids", "llm", "mode", "execution")
+            turns = [self.store.read("turns", key) for key in self.pending_turns]
+            return [{field: turn.get(field) for field in fields} for turn in turns if turn["session_id"] == session_id]
+
+    def _pause_prompts(self, session_id):
+        for key in self.pending_turns:
+            turn = self.store.read("turns", key)
+            if turn["session_id"] == session_id:
+                turn.update(status="queue_paused", updated_at=now())
                 self.store.save("turns", turn)
-                raise
-            return turn
+
+    def _drain_prompts(self):
+        # Called under the service lock; at most one response per conversation.
+        if self.closing:
+            return
+        for key in list(self.pending_turns):
+            if len(self.active_sessions) >= 2:
+                break
+            turn = self.store.read("turns", key)
+            session_id = turn["session_id"]
+            if session_id in self.active_sessions or turn["status"] == "queue_paused":
+                continue
+            session = self.store.read("sessions", session_id)
+            session["messages"].append({"id": identifier(), "role": "user", "text": turn["prompt"],
+                "time": now(), "turn_id": key, **{field: turn.get(field) for field in ("run_id", "import_ids", "llm", "mode", "execution")}})
+            session["updated_at"] = now()
+            self.store.save("sessions", session)
+            turn.update(status="queued", started_at=now(), updated_at=now())
+            self.store.save("turns", turn)
+            self.pending_turns.remove(key)
+            self.active_sessions[session_id] = key
+            self.stop_events[key] = threading.Event()
+            try:
+                self.executor.submit(self._chat, key)
+            except Exception:
+                self._finish(key, "failed", "Chat worker could not start")
+                self.active_sessions.pop(session_id, None)
+                self.stop_events.pop(key, None)
+                turn = self.store.read("turns", key)
+                turn["worker_stopped"] = True
+                self.store.save("turns", turn)
+                self._pause_prompts(session_id)
+
+    def queue_action(self, session_id, action):
+        with self.lock:
+            self.session(session_id)
+            if action == "clear":
+                for turn in self.prompt_queue(session_id):
+                    self.cancel_turn(turn["id"])
+            elif action == "resume":
+                for item in self.prompt_queue(session_id):
+                    turn = self.store.read("turns", item["id"])
+                    turn.update(status="waiting", updated_at=now())
+                    self.store.save("turns", turn)
+                self._drain_prompts()
+            else:
+                raise ValueError("Queue action: clear or resume")
+            return self.session(session_id)
 
     def cancel_turn(self, key):
         with self.lock:
             turn = self.store.read("turns", key)
+            if key in self.pending_turns:
+                self.pending_turns.remove(key)
+                turn.update(status="cancelled", worker_stopped=True, updated_at=now(), text="Removed from the prompt queue before execution.")
+                self.store.save("turns", turn)
+                return self.turn_snapshot(key)
             if turn["status"] in ("queued", "running", "cancelling"):
                 event = self.stop_events.get(key)
                 if event:
                     event.set()
                     turn.update(status="cancelling", updated_at=now())
                     self.store.save("turns", turn)
+                    self._pause_prompts(turn["session_id"])
             return self.turn_snapshot(key)
 
     def _event(self, key, message, **fields):
@@ -349,14 +465,36 @@ class AgentService:
                 raise ValueError(f"{key}: choose from {schema['properties'][key]['enum']}")
             if type_name == "number" and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
                 raise ValueError(f"{key}: expected a finite number")
-            if type_name == "integer" and (isinstance(value, bool) or not isinstance(value, int) or not schema["properties"][key].get("minimum", 1) <= value <= schema["properties"][key].get("maximum", 20)):
-                raise ValueError(f"{key}: expected an integer within the declared limits")
+            if type_name == "integer":
+                field = schema["properties"][key]
+                if (isinstance(value, bool) or not isinstance(value, int)
+                        or "minimum" in field and value < field["minimum"]
+                        or "maximum" in field and value > field["maximum"]):
+                    raise ValueError(f"{key}: expected an integer within the declared limits")
             if type_name == "string" and not isinstance(value, str):
                 raise ValueError(f"{key}: expected text")
             if type_name == "array" and (not isinstance(value, list) or any(not isinstance(item, str) for item in value)):
                 raise ValueError(f"{key}: expected a list of strings")
-        if name in ("run_simulations", "start_campaign", "cancel_campaign", "plan_optimisation", "run_optimisation"):
+        if name in ("run_simulations", "start_campaign", "cancel_campaign", "plan_optimisation", "run_optimisation", "run_agent_study", "plan_agent_study"):
             return self.execution.perform(name, args, turn)
+        if name == "read_reference":
+            return reference(self.app.root, args.get("topic", "index"))
+        if name == "validate_mesh":
+            request = json.loads(args["request_json"])
+            preview = self.app.preflight.evaluate(request, solver=self.app.solver_status())
+            violations = self.campaigns._limits(preview, self.execution.limits(turn))
+            if violations:
+                return {"passed": False, "stage": "workload_check", "limit_violations": violations}
+            return self.mesh_validation.validate(request)
+        if name == "compare_configurations":
+            from .agent_experiments import configuration_comparison
+            return configuration_comparison({"cases": []}, json.loads(args["reference_request_json"]), json.loads(args["request_json"]))
+        if name in ("list_experiments", "read_experiment", "study_report"):
+            record = self.store.read("campaigns", args["campaign_id"])
+            if record.get("mode") != "agent":
+                from .agent_experiments import report
+                return report(record)
+            return self.campaigns.researcher.execute(name, {k: v for k, v in args.items() if k != "campaign_id"}, record, record["cases"][-1])
         if name == "list_runs":
             return {"runs": self.app.list_runs()[:60], "scope": "Most recent recorded runs including read-only references"}
         if name == "read_run":
@@ -387,7 +525,10 @@ class AgentService:
             self._add_artifact(turn["id"], artifact)
             return artifact
         if name == "get_capabilities":
-            return get_capabilities() | {"optimisation_design_fields": sorted(DESIGN_FIELDS), "optimisation_metrics": METRICS}
+            return get_capabilities() | {"optimisation_design_fields": sorted(DESIGN_FIELDS), "optimisation_design_labels": DESIGN_LABELS,
+                                        "optimisation_max_design_variables": MAX_DESIGN_VARIABLES, "optimisation_max_geometry_variables": 8,
+                                        "optimisation_max_grid_combinations": 5000, "optimisation_metrics": METRICS,
+                                        "optimisation_scope": "Physical CAD controls only. Keep user-pinned fields fixed. Layer height, nozzle, slicer infill, print orientation and print temperature have no calibrated model and cannot be optimised."}
         if name == "get_example":
             for path in (self.app.root / "params/local_simulation").glob("*.json"):
                 if path.stem == args["example_id"]:
@@ -426,10 +567,16 @@ class AgentService:
                                                "message": "Draft created with inline approval card. If execution was requested and permitted, call start_campaign; otherwise review and approve in chat."}
         if name == "read_campaign":
             record = self.store.read("campaigns", args["campaign_id"])
-            return campaign_summary(record) | {"revision": record["revision"], "budgets": record["budgets"], "optimisation": record.get("optimisation"), "search": record.get("search"), "cases": [
+            return campaign_summary(record) | {"revision": record["revision"], "budgets": record["budgets"],
+                "agent_study": record.get("agent_study"), "notebook": record.get("notebook"),
+                "agent_actions": [{k: step.get(k) for k in ("iteration", "tool", "status", "message", "error", "time")}
+                    for step in record.get("agent_steps", []) if step.get("tool") != "context" and step.get("status") != "running"][-30:],
+                "optimisation": record.get("optimisation"), "search": record.get("search"), "cases": [
                 {"index": case["index"], "name": case["name"], "status": case["status"], "run_id": case["run_id"],
                  "request": case["request"], "resolved": case["resolved"], "preflight": case.get("preflight"),
                  "error": case.get("error"), "metrics": (case.get("result") or {}).get("metrics"),
+                 "decision": {k: v for k, v in case.get("decision", {}).items() if k != "next_request"},
+                 "review": {k: v for k, v in case.get("review", {}).items() if k not in ("input_snapshot", "decision", "public_text")},
                  "checks": (case.get("result") or {}).get("checks", []), "notes": (case.get("result") or {}).get("notes", []),
                  "numerical_status": (case.get("result") or {}).get("numerical_status")} for case in record["cases"]]}
         if name == "create_optimisation":
@@ -509,15 +656,17 @@ class AgentService:
             if guide["available"]:
                 system += "\nMECHANICAL INTERPRETATION REFERENCE (definitions and conditional guidance, not measured allowables):\n" + guide["text"]
                 self._event(key, "Loaded mechanical interpretation guide: " + guide["path"], kind="context", sha256=guide["sha256"])
-            local = turn.get("llm", {}).get("model") == LOCAL_MODEL
-            declarations = TOOLS
+            local = is_local_model(turn.get("llm", {}).get("model"))
+            declarations = [tool for tool in TOOLS if tool["name"] not in LEGACY_SEARCH_TOOLS]
             if local:
                 # Keep all evidence/execution abilities; omit cloud-only search
                 # and redundant large-JSON draft interfaces for the small model.
-                declarations = [tool for tool in TOOLS if tool["name"] not in ("research_web", "create_campaign", "create_optimisation")]
+                declarations = [tool for tool in declarations if tool["name"] not in ("research_web", "create_campaign")]
                 system += ("\nLOCAL MODEL: Web search is unavailable. Never call Google or claim to have browsed. "
-                           "Use run_simulations for supplied examples/imports and plan_optimisation for iterative studies. "
-                           "When asked to START an iterative study, use run_optimisation; plan_optimisation only creates a draft. "
+                           "Use run_simulations for exact batches and run_agent_study for iterative investigations. "
+                           "plan_agent_study only drafts. Supply one complete request_json baseline with the exact requested numerical and physical settings. "
+                           "No variables_json, finite grid or hardcoded next-design search is required. The model chooses subsequent supported geometry changes. "
+                           "Keep the material pinned. Follow the user's fixed geometry, sampling and loading instructions. "
                            "Use few focused tools; do not read every source unnecessarily. "
                            "The quick example IDs are gyroid_quick_impact and gyroid_quick_compression. "
                            "After successful submission, report the campaign ID and stop; its chat card tracks progress. "
@@ -629,6 +778,14 @@ class AgentService:
                         except Exception as error:
                             outcome = {"error": safe_error(error), "type": type(error).__name__}
                             self._event(key, "Tool needs attention: " + safe_error(error), kind="tool_error", tool=name)
+                    # The persistent researcher now owns the investigation. End
+                    # this admission reply before the chat model tries to poll,
+                    # invent a wait tool, or launch another experiment itself.
+                    admitted = outcome.get("result", {})
+                    if name == "run_agent_study" and admitted.get("mode") == "agent" and admitted.get("status") != "draft" and admitted.get("id"):
+                        self._event(key, "Handed off to the persistent research agent; follow its live study card.", kind="observation", campaign_id=admitted["id"])
+                        self._finish(key, "completed", "Agent-led study **" + admitted["title"] + "** started (`" + admitted["id"] + "`).\n\nFollow the live study below for experiments, results, logs and the agent's decisions. The investigation continues independently of this reply.")
+                        return
                     encoded = json.dumps(outcome, allow_nan=False)
                     if len(encoded) > 45000:
                         outcome = {"result_excerpt": encoded[:45000], "truncated": True,
@@ -662,6 +819,9 @@ class AgentService:
                 current = self.store.read("turns", key)
                 current["worker_stopped"] = True
                 self.store.save("turns", current)
+                if current["status"] != "completed":
+                    self._pause_prompts(turn["session_id"])
+                self._drain_prompts()
 
     def _finish(self, key, status, text):
         with self.lock:
@@ -682,6 +842,11 @@ class AgentService:
 
     def get(self, path):
         parts = path.strip("/").split("/")
+        if len(parts) == 3 and parts[0] == "campaigns" and parts[2] == "journal":
+            record = self.store.read("campaigns", parts[1])
+            conversation = self.session(record["session_id"]) if record.get("session_id") else None
+            return {"schema_version": 1, "campaign": record, "conversation": conversation,
+                    "markdown": journal_markdown(record, conversation)}
         if parts == ["bootstrap"]:
             return self.bootstrap()
         if parts == ["memory"]:
@@ -705,6 +870,8 @@ class AgentService:
             return self.session()
         if len(parts) == 3 and parts[0] == "sessions":
             return self.edit_session(parts[1], parts[2], body.get("title"))
+        if len(parts) == 4 and parts[0] == "sessions" and parts[2] == "queue":
+            return self.queue_action(parts[1], parts[3])
         if parts == ["chat"]:
             return self.new_turn(body["message"], session_id=body.get("session_id"), run_id=body.get("run_id"), import_ids=body.get("import_ids"), allow_web=body.get("allow_web", False), llm=body.get("llm"), mode=body.get("mode", "chat"), execution=body.get("execution"))
         if parts == ["research"]:

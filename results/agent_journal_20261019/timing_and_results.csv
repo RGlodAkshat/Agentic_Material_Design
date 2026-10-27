@@ -1,0 +1,4 @@
+campaign_id,trial,run_id,name,wall_mm,peak_contact_force_n,maximum_compression_mm,worker_seconds,engine_seconds,solver_threads,review_seconds,review_tokens,numerical_status,eligible
+53ebd796f425,1,ff9b929b528c,Gyroid_Quick_Impact_-_Minimise_P_53ebd796_trial_01,0.5,103.5075,0.1836808,27.030922477017157,26.000815853942186,8,2.9210896709701046,8519,checks_incomplete,True
+53ebd796f425,2,a194b78ea483,Gyroid_Quick_Impact_-_Minimise_P_53ebd796_trial_02,0.45,93.36235,0.20203020000000002,28.683256732998416,27.780209906050004,8,3.031587965087965,8671,checks_incomplete,True
+53ebd796f425,3,83efecb1fb72,Gyroid_Quick_Impact_-_Minimise_P_53ebd796_trial_03,0.55,113.1949,0.1690014,29.937184942071326,29.020694065024145,8,3.7165925240842625,8840,checks_incomplete,True

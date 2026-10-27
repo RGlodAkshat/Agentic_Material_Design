@@ -1,0 +1,52 @@
+{
+  "run_id": "ca01348dc50d",
+  "name": "llnl_sample_07_48s_8t_20261018",
+  "threads": 8,
+  "target": "linux64",
+  "solver_release": "latest-20261011",
+  "started_utc": "2026-10-18T18:12:42.981190+00:00",
+  "completed_utc": "2026-10-18T19:06:03.712344+00:00",
+  "preparation_s": 0.281353,
+  "starter_s": 0.31162878999020904,
+  "engine_s": 3182.3130011929898,
+  "history_conversion_s": 0.015978830051608384,
+  "animation_conversion_s": 1.9772754980949685,
+  "total_job_s": 3200.731154,
+  "native_steps_reported": 2443364,
+  "native_engine_wall_s": 1.45,
+  "native_cpu_user_s_printed": 25370.0,
+  "native_cpu_profile_s_printed": {
+    "CONTACT SORTING": 0.0,
+    "CONTACT FORCES": 6.883,
+    "ELEMENT FORCES": 16330.0,
+    "KINEMATIC COND": 1110.0,
+    "INTEGRATION": 2856.0,
+    "ASSEMBLING": 2029.0,
+    "OTHERS (including I/O)": 3039.0,
+    "TOTAL": 25370.0
+  },
+  "last_stable_time_step_s": 4.0927e-09,
+  "average_observed_cpu_percent": 799.9690799063386,
+  "resource_sample_count": 295,
+  "first_resource_sample_utc": "2026-10-18T18:16:33.823042+00:00",
+  "last_resource_sample_utc": "2026-10-18T19:05:36.896160+00:00",
+  "cumulative_process_cpu_s_at_last_sample": 25385.39,
+  "maximum_observed_rss_bytes": 117587968,
+  "resource_sampling_note": "Ten-second process samples begin after submission. CPU utilization and maximum RSS describe the observed window, not an exact full-run accounting or system-wide peak.",
+  "source_request_sha256": "4890486c03f10ec9aeb6c22155cbd90f10022f11a7207ecd24fccda0c9906540",
+  "artifact_sha256": {
+    "request.json": "4890486c03f10ec9aeb6c22155cbd90f10022f11a7207ecd24fccda0c9906540",
+    "case.json": "270e43e9ff5949d8f1501bdd1c9f1e717c5c115182a5eb969dbf0010b5a054b4",
+    "history.csv": "69cece4059fdd4e318f9cedbfc020244b7b22a8f4031b0ef5b00bdaea12cda5c",
+    "summary.json": "2c3d1a69116c8b9b3c14d196451a389c2c53a88c0ea74ad27304214cb123e875",
+    "execution.json": "c260cbfe35a2d4ae419c2581bd6674b8324ac256cab0051650acc77a8d271db6"
+  },
+  "timing_scope": "Preparation-state timestamp through completion-state timestamp; excludes browser preflight, queueing before preparation, SSH transfers and PDF generation.",
+  "execution_route": "Ordinary website Run simulation; no agent campaign timeout. The copied source-study protocol's 300-second runner budget belongs to the historical study, not this website job.",
+  "solver_executable_sha256": {
+    "starter": "0bbea37273656b270bea53cf756b115bcd5d9a8875a3c41283922a3b927719d1",
+    "engine": "54cc9fc2a7cea6f1215afb6da9109d368650ff1fa7985625cb111f47d7e92be4"
+  },
+  "comparison_rules": "Keep resolved geometry/material/loading, mesh, time-step scale, histories, frames, solver binaries and code fixed. Change only thread count; include output conversion in the separate end-to-end timing. One run is not a scaling study.",
+  "other_processing_and_overhead_s": 15.831916688873662
+}

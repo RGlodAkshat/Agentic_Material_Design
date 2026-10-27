@@ -1,0 +1,9 @@
+{
+  "chat_url": "http://localhost:8876/agent?chat=92b565fa7a6e",
+  "campaign_id": "19e99497df77",
+  "status": "completed",
+  "reason": "Agent stopped: The study budget (3 simulations) is exhausted. No further experiments can be launched. The observed trend (Force: 103 -> 154 -> 213 N) contradicts the initial hypothesis that finer lattices reduce peak force in this specific configuration. Further exploration would require a different topology, phase shift strategy, or material model calibration, which is outside the current scope of 'small sensible geometric changes' within the mesh caps (3x3x3 was rejected).",
+  "explicit_resource_stop_and_resume": true,
+  "total_native_launches": 3,
+  "errors": []
+}

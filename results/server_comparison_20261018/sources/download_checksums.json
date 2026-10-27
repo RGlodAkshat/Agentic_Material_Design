@@ -1,0 +1,14 @@
+{
+  "published_figure5.png": {
+    "sha256": "2c88af3e737d15bfce81d6ac5c12815fe33fb335f3c396fe676d9724551145a8",
+    "bytes": 391157
+  },
+  "reference_record.json": {
+    "sha256": "4e5ae93405dadaf09b1fd11cd933ca9a13abc8fd743d94bd762460709a021d8a",
+    "bytes": 4006
+  },
+  "supplement.pdf": {
+    "sha256": "39ea9e2af67ec1b680df9ae70ec3090fdc3d9d30201f21ae43df89f555119e1e",
+    "bytes": 12847359
+  }
+}

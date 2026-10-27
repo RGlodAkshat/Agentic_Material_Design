@@ -1,0 +1,478 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[top=19mm,bottom=20mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
+\usepackage{mathptmx,amsmath,amssymb,graphicx,booktabs,xcolor,hyperref,microtype,caption,fancyhdr,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[T1]{fontenc}
+\usepackage{xurl}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\raggedright}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\definecolor{ink}{HTML}{153E50}
+\definecolor{link}{HTML}{176B75}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdftitle={An Agentic AI Framework for Autonomous Computational Experimentation: DDP Project Report},pdfauthor={Akshat Kumar}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=3pt}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.75}
+\emergencystretch=1.5em
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize DDP - 1 \quad Autonomous Computational Experimentation}
+\fancyhead[R]{\footnotesize Akshat Kumar \quad 22B4513}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\headheight}{13pt}
+\newcommand{\Fpk}{F_{\mathrm{pk}}}
+\newcommand{\dmax}{\delta_{\max}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\sourcepath}[1]{\nolinkurl{#1}}
+\title{\vspace{-8mm}\textbf{An Agentic AI Framework for\protect\\Autonomous Computational Experimentation}\protect\\[3pt]
+\large System Design, Tool Use and Decisions Based on Results\protect\\[4pt]
+\normalsize DDP Project Report \;\textbar\; Dual Degree Project -- 1}
+\author{\textbf{Akshat Kumar} \quad Roll No. 22B4513\protect\\
+Department of Mechanical Engineering, Indian Institute of Technology Bombay\protect\\
+Under the supervision of Prof. Alankar Alankar}
+\date{21 October 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Scientific and engineering research involves repeated decisions about what to test, which inputs to change and what the results mean. This project builds an AI agent that follows a user-defined goal, plans computer-based experiments, runs the required tools, studies their results and chooses the next step. The language model is connected to simulation, analysis, plotting, reference and memory tools. The main contribution is this reusable research loop and its saved record of experiments. The agent accepts user-defined research goals. Its current tools support finite-element studies with different geometries, material inputs, impact tests and compression tests. A PLA TPMS impact study provides one example of its use. Ten of thirteen requested simulations completed. The best tested design that met the chosen limits reduced peak contact force by 83.99\% compared with the starting design. The saved history records the agent's decisions, the resulting designs and the final study state. Together, these results demonstrate an agent-led research workflow that connects a user-defined objective, adaptive experiments, mechanical calculations and a saved record of decisions.
+\end{abstract}
+
+\section{Introduction and Motivation}
+\label{sec:introduction}
+The main goal of this DDP project is to build an AI agent that can carry out a computer-based investigation. Given a goal and a set of limits, the agent should decide what information it needs, plan an experiment, run the tools, study the measured response and choose the next step. A user might ask for a lighter design, lower force, higher stiffness, a comparison of parameters or an explanation of a failed simulation. The user chooses the goal. The agent plans and adapts the experiments used to investigate it.
+
+This agent needs more than a chat window. It must know which inputs its tools support and save the exact settings used to test each idea. It must keep its own explanations separate from the measurements produced by the tools. It also needs a record of earlier work so that it can follow the task as more experiments are added. The system therefore connects a language model, engineering tools, saved memory, experiment data, a background worker and a browser interface.
+
+Materials and structural design are the first research area supported by the system. They offer clear physical inputs, useful performance measures and experiments that can take substantial computing time. The current tools allow different geometries, material properties, and impact or compression loading. The TPMS impact study demonstrates the framework through a sequence of geometry changes and measured mechanical responses.
+
+Lightweight structures are useful when weight and space are limited but the structure must still carry or manage loads. A protective insert for a small instrument is one example. It should reduce the force during an impact, fit inside the available space and avoid compressing too far. A useful cushion balances stiffness and available travel. A very stiff insert may move very little but produce a high force peak. A very soft insert may reduce force but use up all the available travel.
+
+Cellular structures address this trade-off through their shape. The designer creates connected polymer sheets with empty space between them. Changing the pattern, wall thickness, number of repeats and boundary cuts changes how forces pass through the structure. TPMS lattices are useful because their smooth repeating surfaces can be described by short mathematical functions. Earlier experiments and simulations show their use in polymer structures and energy-absorbing designs \citep{maskery2018tpms,sychov2018pla,zhang2018energy}. Their performance also depends on the material, density, manufacturing process, supports and loading. Topology selection therefore depends on the intended test and design objective.
+
+Each experiment involves several practical steps. A researcher must define the geometry, choose material and loading assumptions, prepare a valid mesh, write solver inputs, run the analysis and check the results. The researcher then decides what to change and saves the evidence. Doing this manually takes time and makes it harder to trace why a design was chosen. A standard parameter sweep can automate the runs, but its list of designs must be chosen beforehand.
+
+The aim is to make this repeated process work through an agent that can choose its next experiment. TPMS cushioning gives us a practical engineering problem on which to test that loop. The language model proposes ideas and makes decisions. The finite-element solver calculates the mechanical response. The saved sequence connects each model decision with the corresponding solver inputs and measured outputs.
+
+\subsection{Scope and contributions}
+The contribution is a working research system that connects a pretrained language model to established mechanics tools. The main parts of the work are:
+\begin{enumerate}
+\item An agent that runs experiments in sequence, reads their results, uses saved Markdown guidance and memory, records input changes and shows errors clearly.
+\item A set of connected tools for inputs, simulation, numerical checks, comparisons and graphs. The current mechanics tools take Gyroid, Diamond and Primitive shell designs from geometry to saved results.
+\item A research interface that brings together chat, saved runs, graphs, logs, live progress and a handbook.
+\item A saved ten-run impact study that records design changes, measured responses, numerical checks and the limits of the current model.
+\end{enumerate}
+The impact case study varies the geometry of a lattice using an assumed PLA material law. Each study can start with supported catalogue properties or custom material inputs. The approved material law is retained throughout that study. The following sections describe the agent architecture, its connected tools and the recorded experiment.
+
+\section{Literature Review and Industrial Context}
+\label{sec:related}
+\subsection{TPMS lattices and mechanical design}
+\citet{maskery2018tpms} used experiments and models to study polymer TPMS structures made by additive manufacturing. They showed that geometry affects stiffness and how the structure deforms. Their findings motivate comparing topologies under a common design objective. \citet{sychov2018pla} studied energy-absorbing TPMS structures printed in PLA using fused-deposition modelling. This is close to the material motivation of the present project. Their study also highlights the roles of specimen size, printing conditions and loading.
+
+\citet{zhang2018energy} studied metallic TPMS sheets under compression. They found that topology affects collapse and energy absorption. Their work supports the use of connected sheet structures and shows why the material and test conditions matter. \citet{zimmerman2026porosity} later reported measured links between porosity and the properties of lattice structures. Those measurements illustrate the importance of porosity in lattice design.
+
+These studies support exploring geometry and reporting density and boundary assumptions clearly. Cell count, wall thickness and overall size specify the physical specimen alongside its topology. A Gyroid with one cell and one wall thickness is mechanically different from a Gyroid with three cells and another thickness, even when both fit inside the same cube.
+
+\subsection{Tool-using agents and autonomous science}
+\citet{yao2023react} described a widely used approach in which a language model takes an action, receives information from a tool and then chooses another action. This feedback loop is directly relevant here. The agent requests information, reads the result and acts again. Its public decision notes help a reader follow the actions and their stated purpose.
+
+Language-model agents have already been used in materials research. LLMatDesign studies autonomous materials discovery \citep{jia2024llmatdesign}. AtomAgents connects physics-based tools and several AI agents for alloy design \citep{ghafarollahi2025atomagents}. These are earlier examples of linking language models to materials calculations, although their tasks differ from lattice impact design. Coscientist applies language models to chemical research \citep{boiko2023coscientist}, while A-Lab runs an autonomous inorganic-synthesis workflow \citep{szymanski2023alab}. These systems use different equipment and methods. They establish tool use and saved experimental evidence as important research directions.
+
+This project connects a general language model to mechanics tools with defined inputs and reference files. The agent's investigation loop is kept separate from the code that performs each physical test. The first evaluated example changes geometry. The wider question is whether this setup can carry out a clear, traceable investigation toward a goal, and how it responds when either its decisions or its tools fail.
+
+\subsection{Existing industrial practice}
+Industry already uses automated engineering workflows. nTop has demonstrated automatic lattice simulation and ranking \citep{ntop2020ranking}. SIMULIA Isight connects engineering applications and runs design studies \citep{simulia2026isight}. Carbon's adidas 4DFWD case study shows lattice cushioning in a manufactured product \citep{carbon2021adidas}. These examples explain why the application area matters. They provide industrial context for geometry-driven design and automated evaluation.
+
+In this project, a language-model agent is given an engineering workspace with clear limits. It chooses the complete settings for each new experiment and saves the reason for its choice. The present study examines how a language-model agent chooses experiments, uses feedback and records progress toward a stated objective.
+
+\section{Objectives and Problem Definition}
+\label{sec:objectives}
+\subsection{Framework-level objectives}
+The main objective is to build a research agent that turns a user's problem into a series of real computational experiments. It should use available results to choose its next action, change several allowed inputs together, investigate failures, compare outcomes and explain its next test. The same investigation loop accepts a new goal and uses tool feedback to choose the experiments.
+
+The agent chooses an action, runs the selected tool and saves the result. Let $G$ be the goal, $C$ the constraints, $H_k$ the history at step $k$ and $T$ the available tool interface. The loop is
+\begin{align}
+ a_{k+1}&=\mathrm{LLM}(G,C,H_k,T),\\
+ r_{k+1}&=T(a_{k+1}),\\
+ H_{k+1}&=\mathrm{append}(H_k,a_{k+1},r_{k+1}).
+\end{align}
+Here $a_{k+1}$ is the next action and $r_{k+1}$ is its result. The first line selects the action using the goal, limits, history and tools. The second runs it through the selected tool. The third saves the action and result in the history, which the agent uses for its next decision.
+
+An action may read data, check a mesh, start a simulation, make a graph or end the study. The loop links each decision to an action and its returned result. The tools determine what can be tested. Their results and the user's goal guide the next decision.
+
+The implementation must connect planning to real execution, save inputs and outputs, make decisions and failures easy to review, and enforce the approved resource limits. The same setup should work for different supported investigations. Its current tools allow changes to geometry, material inputs and loading procedures. Other types of experiments need suitable tools and validation.
+
+\subsection{Demonstration problem: TPMS impact design}
+One case study tests this framework on a specific problem: reduce the highest contact force on the moving impactor while limiting compression, mass and specimen size:
+\begin{align}
+ \min_{\boldsymbol\theta}\quad &\Fpk(\boldsymbol\theta), \label{eq:objective}\\
+ \text{subject to}\quad &\dmax(\boldsymbol\theta)\leq2.5\ \mathrm{mm},\nonumber\\
+ &m_s(\boldsymbol\theta)\leq0.050\ \mathrm{kg},\nonumber\\
+ &\mathbf L\leq(50,50,50)\ \mathrm{mm}.\nonumber
+\end{align}
+Here $\boldsymbol\theta$ is the set of geometric inputs, $m_s$ is the calculated specimen mass and $\mathbf L$ is its overall size. These limits define the design task used in the investigation. All ten completed designs use the same $50\times50\times50$ mm outer dimensions.
+
+A possible application is a replaceable protective insert for a small instrument or package. The test represents a guided impact on the insert. The force on the top impactor, maximum compression and specimen mass provide the design measures for this study.
+
+The software must also preserve each submitted request, stop changes to a fixed material law, enforce resource limits and separate invalid meshes from completed simulations. It should report uncertainty and show how an idea led to a measured result. These requirements matter even when a new design performs worse than the previous one.
+
+\section{Agentic Architecture and Implementation}
+\label{sec:architecture}
+This section follows a concrete path from a user request to a saved simulation result. Figure~\ref{fig:architecture} shows the connected services, Figure~\ref{fig:agent-loop} shows the decision branches, and Figure~\ref{fig:agent-example} follows an actual change from the recorded study. The language model chooses the investigation; the tools supply the measurements.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{figures/architecture.pdf}
+\caption{System connections. The browser supplies the task and permission. Local Qwen uses the tool dispatcher to request an action. Request and mesh checks control admission to OpenCourant. Saved inputs, results and notes feed the next model decision.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Local language model and execution setup}
+The agent uses \textbf{Qwen3.5-35B-A3B}, a pretrained large language model served locally through Ollama. It reads the user's instructions and saved evidence, proposes tool actions and explains the results. The mechanics solver calculates the finite-element response.
+
+Qwen3.5-35B-A3B uses a Mixture-of-Experts (MoE) design. The model has about 35 billion parameters in total, but activates about three billion for each token \citep{qwen2026}. Parameters are the numerical weights learned during training. In an MoE model, selected groups of these weights, called experts, handle each token. This reduces the calculation needed for a response, although the complete model still needs to be stored in memory.
+
+The server runs the Q4\_K\_M quantised version. Quantisation stores weights at lower precision to reduce memory use; this format mainly uses four-bit weights with some higher-precision values. Ollama loads the model and provides the local interface used by the Python application. The recorded deployment uses a 32,768-token context window. This allowance holds instructions, history and tool data for each model request. Table~\ref{tab:llm} summarises the setup.
+
+\begin{table}[t]
+\centering\small
+\caption{Local LLM used in the agent. Model size comes from the official model card; quantisation and context describe the recorded server deployment.}
+\label{tab:llm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.31\columnwidth}p{.59\columnwidth}}\toprule
+Setting & Value\\\midrule
+Model & Qwen3.5-35B-A3B\\
+Architecture & Mixture-of-Experts (MoE)\\
+Total parameters & About 35 billion\\
+Active parameters & About 3 billion per token\\
+Weight format & Q4\_K\_M quantisation\\
+Serving software & Ollama; \code{qwen3.5:35b}\\
+Configured context & 32,768 tokens\\
+Model execution & Server GPU\\
+FEM execution & CPU, 16 solver threads\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The tools: names, inputs and outputs}
+The tools are Python functions with checked arguments. Table~\ref{tab:agent-tools} shows their actual names and the data they exchange. For example, \sourcepath{read_experiment} with \code{iteration: 4} returns the fourth case's settings, measured results and recorded state. The tool \sourcepath{preview_configuration} accepts a complete proposed configuration and returns counts and warnings.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Tools available to the study agent. The table summarises the required inputs and returned data. A complete experiment request includes geometry, material, loading, numerical settings and outputs.}
+\label{tab:agent-tools}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.28\textwidth}p{.28\textwidth}p{.37\textwidth}}\toprule
+Tool names & What the agent supplies & What the tool returns or saves\\\midrule
+\sourcepath{get_capabilities}\newline \sourcepath{get_example} & No arguments, or an example ID & Supported inputs, units and test types, or a complete editable example request.\\
+\sourcepath{read_reference}\newline \sourcepath{read_memory} & A guide topic, or no arguments & Mechanical/failure guidance and saved project preferences.\\
+\sourcepath{list_runs}\newline \sourcepath{list_experiments} & Optional study filters and a list limit & Existing IDs, states and experiment entries; mesh failures remain separate.\\
+\sourcepath{read_run}\newline \sourcepath{read_experiment} & Run ID, or a study iteration number & Actual inputs, measured metrics, numerical checks and any recorded failure.\\
+\sourcepath{read_history}\newline \sourcepath{read_logs}\newline \sourcepath{diagnose_run} & Run ID; requested history columns when needed & Recorded data rows, solver messages or a diagnosis based on saved checks.\\
+\sourcepath{compare_configurations} & Complete proposed request & Exact input changes, earlier duplicates and relevant prior failures.\\
+\sourcepath{preview_configuration} & Complete proposed request & Sampled nodes/triangles, output estimates, resource warnings and limit status. \\
+\sourcepath{validate_mesh} & Complete proposed request & Full preparation checks, mesh quality, a pass/fail result and diagnostic feedback.\\
+\sourcepath{propose_experiment} & Complete request, declared changes, reason, expected outcome and observations & A checked next-experiment decision. The worker executes the accepted request and saves its run ID.\\
+\sourcepath{plot_history}\newline \sourcepath{plot_histories}\newline \sourcepath{compare_runs} & Run IDs and axis/column names & Saved-data plots or comparisons for the chat, with numerical summaries returned to the model.\\
+\sourcepath{list_imports}\newline \sourcepath{read_import} & No arguments, or an imported-file ID & Available uploaded files, their text and any parsed configurations.\\
+\sourcepath{write_notebook}\newline \sourcepath{study_report}\newline \sourcepath{finish_study} & Notes; no arguments; or a conclusion and optional measured best-run ID & Saved research notes, the factual study table, or the model's recorded finish decision.\\\bottomrule
+\end{tabular}
+\end{table*}
+
+The model reads tool data and numerical summaries. Plot tools create figures directly in the chat. Uploaded files, saved runs, Markdown guides and project memory supply reference information for the investigation.
+
+\subsection{From a model decision to an executed request}
+Before each decision, Python builds a context containing the original task, fixed inputs, resource limits, launched-run count, current request/result, experiment table, recent errors and notebook. This structured record keeps the task and current evidence available at each step. The model receives that context through Ollama and returns three fields: \code{tool}, \code{arguments\_json} and a short public \code{message}.
+
+For instance, selecting \code{tool = validate\_mesh} requires the full configuration inside the arguments. Python checks that the tool name is allowed, reads the arguments and executes the function. The returned quality data or error is then supplied to Qwen. The model can request more evidence, correct its proposal, choose a test or finish. Figure~\ref{fig:agent-loop} shows these alternatives.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{figures/agent_decision_flow.pdf}
+\caption{Decision and execution flow. Evidence-reading tools return saved data and reference information. A proposed experiment must pass request, resource and full mesh checks. Valid requests reach the solver; rejected requests return an error for the model to address. The recorded result becomes context for another decision.}
+\label{fig:agent-loop}
+\end{figure*}
+
+The model authors every complete candidate request. The supervisor checks the material law, approved count and mesh/resource limits. It also reports numerical and loading changes as warnings. A valid proposal is saved before the native worker runs it. Solver outputs provide the measured result.
+
+\subsection{Worked example: the Run 4 to Run 5 decision}
+Run 4 used a Primitive lattice with $2\times2\times2$ cells and 1.2 mm walls. The returned peak force was 1802.782 N and compression was 1.050064 mm. The agent's next stated idea was to reduce the wall to 0.6 mm, expecting less stiffness and lower force at the cost of greater compression. Material, loading and sampling stayed fixed. Figure~\ref{fig:agent-example} follows the actual recorded transition.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{figures/agent_worked_example.pdf}
+\caption{An actual agent decision from Experiment 1. The completed tool sequence after Run 4 wrote a notebook entry, previewed the configuration, validated the mesh and proposed the experiment (tool names shown in the diagram). The new request became Run 5. The force prediction was directionally correct, but the estimated mass was too high. The original request, tool events and results are preserved.}
+\label{fig:agent-example}
+\end{figure*}
+
+The short form of the changed input is
+\begin{quote}\small\ttfamily
+specimen.shell\_wall\_thickness\_mm:\\
+1.2 $\rightarrow$ 0.6
+\end{quote}
+The saved request also contains the geometry, material, loading and numerical settings. The preview reported 3944 nodes and 7360 triangles. Full mesh validation then passed. The proposal declared the thickness change and saved its reason and expected outcome. The worker executed the request using 16 CPU threads and created Run 5, \code{47cfc04dd0d8}.
+
+The resulting peak force was 862.338 N, compression was 1.829647 mm and mass was 8.809670 g. The design stayed below the chosen 2.5 mm travel and 50 g mass limits. The model had predicted a mass of roughly 14 g, so that estimate was wrong. The measured 8.81 g then becomes part of the evidence for the next decision. This example separates four things that a generic chat description can hide: the model's idea, the exact changed input, software validation and the solver's actual response.
+
+\subsection{What is saved, what is checked and what can fail}
+Three records have different purposes. Project memory stores preferences across chats. The study notebook stores the model's short findings and hypotheses. The experiment ledger stores authoritative inputs, run IDs, measurements, checks and timings. Full tool events and solver files remain on disk, while a shorter context is built for each model decision. The original task and current evidence are retained even when old tool messages are left out of that context.
+
+In review mode the user approves a draft; in run mode the message already carries the execution permission. The current worker fixes the approved material law and enforces the chosen count, node and triangle limits. Geometry and its supported parameters may vary within the task. Each new study can select its material inputs before approval.
+
+The model has up to 12 actions for one decision and one retry for a malformed response. Unresolved model errors pause the study and preserve its state for review. The published case later reached that action limit; its failure is analysed with the results. Server-side persistence saves completed records and the study history.
+
+The custom work is the Python tool interface, geometry preparation, deck generation, analysis, study state and website. OpenCourant supplies the external CPU mechanics solver; Ollama serves pretrained Qwen on the GPU. The new contribution is the working connection between model decisions, real tool execution and a record that can be checked afterwards.
+
+\section{Simulation Formulation}
+\label{sec:formulation}
+This section explains the finite-element tools connected to the agent. The equations describe geometry, material response, impact and compression loading, time integration and measured outputs.
+\subsection{Repeating geometry and its inputs}
+A unit cell is one repeat of the physical pattern. If a specimen has length $L_x$ and $n_x$ cells along X, each cell has pitch $a_x=L_x/n_x$. The same relation applies along Y and Z. A 50 mm cube with $3^3$ cells has a cell pitch of about 16.67 mm. With $2^3$ cells, the pitch is 25 mm. Different lengths or repeat counts along the three axes can produce rectangular cells.
+
+The surface equations use repeating coordinates. Physical position is converted into these coordinates as follows:
+\begin{equation}
+ \begin{aligned}
+ X&=2\pi n_xx/L_x+\phi_x,\\
+ Y&=2\pi n_yy/L_y+\phi_y,\\
+ Z&=2\pi n_zz/L_z+\phi_z.
+ \end{aligned}
+\end{equation}
+The phase angles $\boldsymbol\phi$ shift the pattern inside the specimen. This changes where the outside faces cut the lattice and can change how the walls meet the loading faces. The code uses the following trigonometric surface equations, with the midsurface defined by $f=0$:
+\begin{align}
+ f_G &=\sin X\cos Y+\sin Y\cos Z+\sin Z\cos X,\\
+ f_P &=\cos X+\cos Y+\cos Z,\\
+ f_D &=\sin X\sin Y\sin Z+\sin X\cos Y\cos Z\nonumber\\
+     &\quad+\cos X\sin Y\cos Z+\cos X\cos Y\sin Z.
+\end{align}
+These equations approximate Gyroid, Primitive and Diamond surfaces. An ideal minimal surface has zero mean curvature, $(\kappa_1+\kappa_2)/2=0$, where the two principal curvatures describe bending in two perpendicular surface directions. The application represents these patterns using trigonometric approximations and triangular meshes.
+
+Let $A_s$ be the shell midsurface area, $t$ the wall thickness, $V$ the specimen's outer volume and $\rho$ the base-material density. The approximate mass and relative density are
+\begin{equation}
+ m_s\simeq\rho A_st,\qquad \bar\rho\simeq A_st/V.
+ \label{eq:mass}
+\end{equation}
+The product $A_st$ estimates the volume of material in a thin sheet. It must use units consistent with $\rho$ when calculating mass. Relative density $\bar\rho$ is the fraction of the outer volume occupied by that estimated material volume. Fixed thickness sets $t$ directly. Target relative density determines $t$ from the surface area and outer volume using the same thin-sheet estimate.
+
+Increasing wall thickness adds mass and changes stiffness. For an isotropic plate, the bending rigidity is
+\begin{equation}
+ D=\frac{Et^3}{12(1-\nu^2)}.
+\end{equation}
+The $t^3$ term shows why a small thickness change can strongly affect resistance to bending. The full lattice response combines wall bending, in-plane stretching, topology, contact and support conditions.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{figures/designs.pdf}
+\caption{The undeformed midsurfaces of three tested designs, recreated from their saved inputs. Node and triangle counts match the records. Wall thickness is assigned separately in the shell model.}
+\label{fig:designs}
+\end{figure*}
+
+\subsection{Sampling, mesh preparation and shell elements}
+The geometry code evaluates the surface function on a regular grid. Marching cubes converts these values into a triangular surface. The code then smooths the nodes, moves them toward the analytic surface and sets a consistent triangle orientation. It checks connected parts, connections between loading faces, invalid edge connections, small edges and areas, triangle shape and distance from the target surface equation. Disconnected pieces return a preparation error to the agent.
+
+Samples per cell sets the grid resolution used to extract the surface. Different topologies can produce different areas and node counts with the same sampling setting. Increasing cell count at fixed samples per cell changes the physical architecture and the sampling-grid size together.
+
+The solver input uses three-node DKT18 triangular thin-shell elements, selected by \code{Ish3n=30}, with five integration positions through the thickness \citep{altair2025shell}. Each wall is represented by a midsurface and an assigned thickness. The five through-thickness positions are integration points used to calculate the shell response.
+
+\subsection{Material law and modelling assumptions}
+The impact case study uses assumed PLA properties. The inputs are density $\rho=1240$ kg m$^{-3}$, Young's modulus $E=3000$ MPa and Poisson's ratio $\nu=0.36$. The solver uses the isotropic elastic--plastic law \code{/MAT/LAW36 (PLAS\_TAB)} \citep{altair2026law36}. Its plastic-strain/stress points are $(0,52)$, $(0.02,55)$ and $(1,55)$, with stress in MPa. The first point sets the initial yield stress; the later points describe the increase to 55 MPa. The strain coordinate in this table is the local material plastic strain.
+
+The law represents an ideal isotropic elastic--plastic material. Shell and contact damping are specified separately as numerical model inputs.
+
+\subsection{Loading, contact and explicit dynamics}
+The impact model has a fixed lower plane and a moving upper impactor guided along the loading axis. The starting speed comes from an equivalent drop height:
+\begin{equation}
+ v_0=\sqrt{2gh},\qquad K_0=\tfrac12m_iv_0^2=m_igh.
+\end{equation}
+For impactor mass $m_i=1$ kg and equivalent height $h=0.100$ m, the starting speed is $v_0\simeq1.4007$ m s$^{-1}$ and the starting kinetic energy is $K_0\simeq0.981$ J. The initial gap is 0.5 mm. Gravity is switched off during the following six-millisecond simulation. The calculated velocity supplies the initial condition for the contact event.
+
+Contact with the loading planes uses the shell midsurface nodes. Shell self-contact uses the full assigned thickness. TYPE25 handles shell-face self-contact with nearby connected faces excluded. Platen friction and self-friction are both 0.2 in the study. These choices affect how the finite lattice interacts with itself and its supports.
+
+After the structure is divided into finite elements, its motion is described by
+\begin{equation}
+ \mathbf M\ddot{\mathbf u}=\mathbf f_{\mathrm{ext}}+
+ \mathbf f_{\mathrm{contact}}-\mathbf f_{\mathrm{int}}-\mathbf f_{\mathrm{damp}}.
+ \label{eq:motion}
+\end{equation}
+Here $\mathbf M$ is the mass matrix and $\ddot{\mathbf u}$ is acceleration. External and contact forces drive motion, while internal and damping forces oppose or balance it. OpenCourant is the external solver that calculates this response \citep{opencourant2026}. The main idea of explicit central-difference integration can be written as
+\begin{align}
+ \mathbf a_n&=\mathbf M^{-1}\mathbf r_n,\\
+ \mathbf v_{n+1/2}&=\mathbf v_{n-1/2}+\Delta t\,\mathbf a_n,\\
+ \mathbf u_{n+1}&=\mathbf u_n+\Delta t\,\mathbf v_{n+1/2}.
+\end{align}
+In these equations, $\mathbf r_n$ is the net force, $\mathbf a$ is acceleration, $\mathbf v$ is velocity and $\mathbf u$ is displacement. The half-step index means velocity is evaluated between displacement steps. The equations summarise the central-difference update used in explicit dynamics. Stability requires a small enough time step. A useful estimate is $\Delta t_{\rm crit}\sim\ell/c$, where $\ell$ is a characteristic element length and $c$ is a wave speed. The solver calculates the actual stable step, taking the element, material and contact conditions into account. The dimensionless time-step scale of 0.3 multiplies the calculated stable step. Smaller or poorly shaped elements can reduce the stable step and increase runtime.
+
+The application can also apply compression through a smooth prescribed velocity, followed by a hold. For an initial-stiffness study, the loading rate is assessed through the kinetic-to-internal-energy ratio and sensitivity to slower loading.
+
+\subsection{Measured responses and numerical checks}
+The reported contact force is the total force along the loading axis on the moving impactor. The main reported quantities are
+\begin{align}
+ \Fpk&=\max_t F_c(t),\\
+ \delta(t)&=-u_{\rm top}(t)-g_0,\qquad
+ \dmax=\max(0,\max_t\delta(t)),\\
+ J&=\int F_c(t)\,dt,\qquad
+ W_c=\int F_c\,d\delta.
+\end{align}
+Here $F_c$ is contact force, $u_{\rm top}$ is upper-plane displacement and $g_0$ is the initial gap. Compression is positive. The peak force is the largest force in the history; $J$ is impulse and $W_c$ is contact work. The exported \code{platen\_displacement\_mm} column already includes the gap correction. Work in N mm is converted to joules by multiplying by $10^{-3}$.
+
+Positive loading work adds work while compression is increasing. The energy response includes elastic storage and release, plastic work, motion and damping. Peak internal energy records the largest internal-energy value reached during the event. A rebound coefficient is reported only after velocity reverses and contact force becomes small enough. It compares rebound speed with starting speed. Its square, $e^2$, describes the impactor's rebound-to-initial kinetic-energy ratio.
+
+The checks require normal solver completion, acceptable geometry, energy-balance error no greater than 5\%, artificial energy divided by peak internal energy no greater than 5\%, and force--acceleration error no greater than 15\%. These are screening limits chosen for the application. The saved checks provide measures of internal numerical consistency.
+
+\section{Results: Experiment 1 -- Agent-Led Impact Design}
+\label{sec:experiment}
+\subsection{Test plan and fixed settings}
+The main case study is Experiment 1 in the website handbook, saved as campaign \code{4cf3d7f4a412}. The starting design is a Gyroid with $3\times3\times3$ cells, 1.553552 mm wall thickness and phase $[0.2,0.4,1.0]$ rad. Its calculated mass is 45.221 g. The agent changes the geometry while keeping the material and loading settings fixed. Table~\ref{tab:settings} lists the common settings.
+
+\begin{table}[t]
+\centering\small
+\caption{Settings shared by all ten impact runs. Changing the physical design can still change node and triangle counts when samples per cell stays fixed.}
+\label{tab:settings}
+\begin{tabular}{ll}\toprule
+Quantity & Recorded value\\\midrule
+Envelope & $50\times50\times50$ mm\\
+Constituent & Assumed isotropic PLA\\
+Impactor mass / equivalent height & 1 kg / 100 mm\\
+Initial gap / duration & 0.5 mm / 6 ms\\
+Gravity during solve & Disabled\\
+Samples per cell & 11\\
+Time-step scale & 0.3\\
+Platen / self-friction & 0.2 / 0.2\\
+Shell / contact damping & 0.0001 / 0.05\\
+History / animation intervals & 6000 / 60\\
+CPU solver threads & 16\\\bottomrule
+\end{tabular}
+\end{table}
+
+The task asked for no more than 13 submitted simulations, 22,000 nodes and 43,000 triangles per run. The limits actually approved in the interface were 30,000 nodes and 60,000 triangles. Every completed mesh was also below the stricter limits in the task.
+
+The study paused after ten successful solver runs. Three later meshes failed preparation before a simulation was submitted. The agent then exhausted its 12 allowed decision actions, triggering a pause. The saved state therefore contains ten completed simulations and a paused investigation.
+
+\begin{table*}[t]
+\centering\small
+\caption{All ten completed impact simulations in order. Full inputs, phase settings, run IDs and timings are saved in the accompanying data files. All ten meet the chosen mass and compression limits.}
+\label{tab:allruns}
+\setlength{\tabcolsep}{5pt}
+\input{results_table.tex}
+\end{table*}
+
+\subsection{How the tested designs changed}
+The agent first moves from the thick, three-cell Gyroid to a two-cell Diamond, then to a two-cell Primitive. Peak force falls from 5310.00 N to 4228.13 N and then to 1534.63 N. Topology, cell count, thickness and mass change together. Their combined changes produce the measured reduction in force.
+
+For the two-cell Primitive, increasing thickness from 1.0 to 1.2 mm raises peak force from 1534.63 to 1802.78 N and reduces compression. Reducing thickness to 0.6 mm lowers force to 862.34 N, but increases compression to 1.8296 mm. This is still below the 2.5 mm limit. The result shows the trade-off clearly: a softer structure can lower force by using more of the allowed travel.
+
+At 0.6 mm thickness, changing the Primitive from two to three cells per axis raises force to 1591.49 N and mass to 13.214 g. A three-cell Diamond with the same thickness produces 4115.49 N. These tests gave higher force than the earlier two-cell Primitive. The agent then returns to the lower-force two-cell Primitive and tests different phase settings.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{figures/search_tradeoff.pdf}
+\caption{Results across the ten runs. Points show measured values; the step line shows the lowest force found so far. The second plot shows run numbers and the compression limit. All ten meet the mass and travel limits, but several new tests perform worse than the best earlier design.}
+\label{fig:trajectory}
+\end{figure*}
+
+\subsection{Best tested design that meets the limits}
+Run 9 gives the lowest force among the tested designs that meet the limits. It is a Primitive with $2\times2\times2$ cells, 0.6 mm thickness and phase $[1,1,1]$ rad. Its mesh has 3936 nodes and 7264 triangles. The measured results are $\Fpk=850.0244$ N, $\dmax=1.861049$ mm and $m_s=8.809886$ g. Compared with the starting design, the force reduction is
+\begin{equation}
+ \frac{5310.00-850.0244}{5310.00}\times100\%\simeq83.99\%.
+\end{equation}
+Mass falls by 80.52\%, while maximum compression rises from 0.3771 to 1.8610 mm. Under this objective, the design uses the available travel more effectively. Both the shape and the amount of material have changed. The comparison captures the combined changes in geometry and mass.
+
+Runs 5 and 9 provide a closer comparison. Both use a two-cell Primitive, 0.6 mm thickness and the same overall size, material, loading and sampling. Changing phase from $[0.2,0.4,1.0]$ to $[1,1,1]$ rad reduces peak force by about 1.43\%. The boundary cuts, mesh counts and calculated masses also change slightly. This pair provides a focused comparison of the phase change.
+
+The agent's notebook identifies Run 9 as a preferred design. Comparing the saved measurements against the mass and compression limits also selects Run 9 as the best tested candidate.
+
+\subsection{Response histories and mechanical interpretation}
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{figures/force_response.pdf}
+\caption{Saved starting-design and Run 9 data: (a) contact force versus time; (b) contact force versus gap-corrected compression, showing samples with positive force. Lines connect the recorded samples. Run 9 uses more travel and has a wider, lower force pulse.}
+\label{fig:histories}
+\end{figure*}
+The starting design reaches peak force at about 0.726 ms; Run 9 reaches it at about 1.985 ms. Run 9 spreads the force over a longer contact time and greater compression. The work equation, $W=\int F\,d\delta$, helps explain this: using more travel to manage the same input energy can reduce average force. The ratio $0.981\ \mathrm{J}/2.5\ \mathrm{mm}=392.4$ N gives an illustrative average-force scale. The time-dependent force history describes the actual computed response.
+
+The rebound coefficient is about 0.7867 for Run 9 and 0.9689 for the starting design. Less kinetic energy returns to the impactor in Run 9 at the assessed end state. The complete energy response also includes specimen motion, stored elastic energy, friction and numerical or contact damping.
+
+\subsection{Numerical checks and runtime}
+All ten simulations finish successfully and pass the available checks on geometry, energy balance, artificial energy and force--acceleration consistency. The largest energy-balance error across the runs is about 0.0525\%. The largest artificial-energy/peak-internal-energy ratio is 0.00350\%, and the largest force--acceleration error is 0.1699\%. These are internal consistency checks. 
+
+The full recorded study takes 84.643 minutes. Adding the engine runtimes gives 76.549 minutes; adding the per-run worker times gives 81.286 minutes. The totals describe the overall study, solver execution and per-run processing respectively. The starting design takes 18.299 minutes in the engine, while Run 9 takes 1.942 minutes. Different shapes, element counts and stable time steps can cause large runtime differences even at the same samples per cell. 
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{figures/mass_runtime.pdf}
+\caption{Mass and solver engine time for all ten runs. Teal is Gyroid, gold is Diamond and purple is Primitive. Every run uses 16 configured threads, but its shape and mesh differ. The timings describe the computational cost of each tested design.}
+\label{fig:cost}
+\end{figure*}
+
+\section{Discussion}
+\label{sec:discussion}
+The main result is a working connection between an agent and tools that can run and record experiments. The same loop can support compression studies, impact-design tasks, parameter checks and analysis of saved results. This report examines one use in detail. The wider framework supports user-defined studies through the same task, tool and result interfaces.
+
+The study shows an actual feedback loop. The language model chooses a geometric test, the tools prepare and run it, and the next decision uses the recorded result. Some designs improve, some become worse, and some meshes are rejected. Because the exact inputs and measurements are saved, a reviewer can check progress independently of how the model describes it.
+
+The supported result is specific: among ten completed designs, a much lighter and softer candidate gives lower peak contact force while meeting the chosen mass and compression limits. The measured improvement shows how the agent used successive experiments to pursue the stated goal.
+
+The pause is also an important result. In parts of its written account, the agent counted failed mesh preparations as submitted simulations. It then exhausted the remaining decision actions and entered the paused state. Some earlier predictions were also inaccurate. The supervisor preserved the actual run count and paused the study with its recorded history.
+
+The reference files help the agent interpret force, compression, energy and mesh failures. Public decision notes connect its stated purpose with the submitted inputs and measured response. The experiment ledger allows a reader to follow that sequence in detail.
+
+The 84\% force reduction compares a heavy starting design with a much lighter final candidate. An equal-mass or equal-relative-density comparison would answer a different question. The lower-force candidate also compresses more. If a user mainly wanted very small deformation, another design might be more suitable. The engineering objective determines how mass, force and travel are balanced.
+
+The next stage connects this recorded computational study with laboratory printing and mechanical testing.
+
+\section{Limitations and Future Work}
+\label{sec:future}
+\subsection{Cracking, damage and physical accuracy}
+A printed lattice can crack, separate or suffer permanent damage during impact and compression. The current elastic--plastic material model has no calibrated damage-initiation, crack-growth or fracture law. It can therefore continue calculating forces and deformation while a real printed wall would already have cracked or failed. The agent receives the solver's outputs, so it cannot reliably detect physical cracking that the solver does not represent. A smooth animation, a low force or successful solver termination is not evidence that the printed specimen survives.
+
+The PLA properties are assumed, rather than calibrated from specimens made in our laboratory. Print direction, layer bonding, voids, defects and strain-rate effects can change the real response. The shell approximation also needs checking for thick walls, local bending and contact. The model uses midsurface-node contact with the platens and thickness-aware self-contact; edge--edge self-contact is omitted. Local surface stresses and measured failure criteria are needed to assess bending failure. No independent impact mesh-convergence study has been completed for these ten cases. Internal energy and force checks test numerical consistency; they do not establish experimental accuracy.
+
+The present objective measures force on the upper impactor. This need not equal the load transmitted to an actual protected object. The chosen mass and travel limits are study constraints, not certified safety limits. Energy returned through rebound, stored elastic energy, specimen motion, friction and damping must be distinguished from permanent material energy absorption. Platen position after rebound does not by itself measure permanent specimen deformation.
+
+\subsection{General-purpose LLM and decision reliability}
+Qwen is a general-purpose pretrained language model. This project has not trained or fine-tuned it on a specialist mechanical-engineering dataset. Its mechanical judgement comes from its general training, the instructions, saved examples and the reference files provided by the application. It can misunderstand force, energy, material behaviour or mesh errors, and it may suggest weak or physically unsuitable changes. Its decisions are not consistently as informed as those of an experienced mechanics researcher.
+
+The LLM can hallucinate: it may invent a value, give an unsupported explanation, misread a result or state that a task succeeded when the recorded state says otherwise. In this study, it overestimated the mass of one proposal and later confused failed mesh preparations with submitted simulations. It exhausted its decision actions and paused after ten of thirteen allowed runs. These failures show that tool access and memory alone do not guarantee correct interpretation or reliable completion. The model's written notes are public decision summaries, not a complete account of its internal reasoning.
+
+The present evidence comes from one agent-led study. It does not establish superiority over expert design, random search or conventional optimisation. Several geometric variables and mass changed together, so the overall improvement cannot be attributed to one variable alone. Small differences between designs also need convergence and repeatability checks. Plot tools currently supply numerical summaries to the model and figures to the user; image-based interpretation and web research are outside the evaluated workflow.
+
+\subsection{Larger models and retrieval of mechanical knowledge}
+We plan to evaluate a larger and more capable LLM for experiment planning, interpretation of results and selection of the next design. Improving these decisions is a direct route to better use of the simulation budget: the agent can choose more useful experiments, avoid repeated mistakes and explain the measured response more clearly. A larger model is expected to help, but size alone does not guarantee improved optimisation or correct mechanical reasoning. We will compare models on the same tasks and resource budgets before drawing that conclusion.
+
+We also plan to connect the agent to a structured mechanical-engineering knowledge collection through retrieval-augmented generation (RAG). This collection will contain checked material data, mechanics equations, modelling assumptions, printing guidance, solver documentation, failure criteria and earlier experimental results. Each entry will record its source, units and applicable conditions. Retrieval will supply relevant passages and data for the current question, allowing the agent to refer to specific evidence when selecting a material input, changing a geometric parameter or explaining a result.
+
+The existing Markdown guides provide a starting point. A retrieval system would make a larger collection searchable and return the material, loading and manufacturing information relevant to each decision. The agent should cite the retrieved sources and distinguish reference values from measured simulation outputs. We will test both the quality of retrieval and the resulting decisions. Better LLM reasoning can improve the search and interpretation, while the accuracy of mechanical predictions also depends on the solver model and its calibration.
+
+\subsection{Laboratory printing and experimental validation}
+We plan to 3D-print selected baseline and agent-designed PLA lattices in the laboratory and test them under compression and impact. We will record printer settings, orientation, dimensions, wall thickness and specimen mass. Material coupons made with the same printing process will be used to calibrate elastic, plastic and failure behaviour. Repeated tests will measure specimen-to-specimen variation.
+
+The physical tests will reproduce the simulated geometry, supports, impactor mass, impact velocity and contact conditions as closely as possible. We will compare complete force--time and force--displacement curves, peak force, maximum compression, rebound and observed permanent deformation. Cracks and failed walls will be recorded alongside these measurements. This will test whether the agent's predicted design trends and selected improvements also appear in real specimens, and how closely the simulation values match experimental data.
+
+We will use the discrepancies to improve the material law, contact model and numerical settings. Damage and fracture models will be added using measured failure data. Separate mesh, time-step and output-frequency studies will keep the physical design fixed. Validation cases held apart from calibration will then assess whether the updated model predicts the response of additional designs.
+
+\subsection{Tool coverage, longer studies and evaluation}
+The framework currently supports the mechanics tests described in this report. Other physics needs suitable solver tools and validated inputs. The present worker fixes the approved material law within each study; broader material exploration needs a reviewed permission rule. Numerical and loading changes currently produce warnings in some paths, so studies requiring fixed settings need stronger checks. Recovery of a partially solved FEM state after a server restart is also pending.
+
+Future development will improve experiment definitions, searchable histories, run counters, concise context summaries and recovery after invalid responses or exhausted action budgets. We will compare the agent with expert-selected designs, random search and a conventional optimiser using matched objectives, constraints, mesh policies and run budgets. Repeated studies will measure acceptable-design rate, improvement per simulation, recovery from failures, runtime and correct completion. Thread scaling will be measured on the same physical case with repeated timings. These tests will help assess the contributions of the LLM, the knowledge collection and the tools separately.
+
+\section{Conclusion}
+This DDP project builds an AI framework for autonomous computational experiments. A language-model agent reads a user's goal, gathers information through tools, chooses experiments, studies their measured results and decides what to do next. The system connects model services, experiment tools, reference guides, saved memory, resource checks and a browser journal. This allows the agent to run a study while keeping its work available for review.
+
+Finite-element materials design is the first working application of the framework. The TPMS impact study is one example. Ten simulations completed, and the best tested design that met the limits reduced peak force by 83.99\% compared with the starting design. The saved history follows each tested design from the agent's proposal to its computed response and records the final decision-budget pause.
+
+The framework supports user-defined investigations through its connected tools. Planned development combines larger language models, retrieval of mechanical knowledge, stronger experiment records and laboratory testing. The main contribution is the agent architecture and its ability to connect decisions with real computations and saved evidence. The lattice-design study demonstrates this approach on a concrete engineering problem.
+
+\section*{Acknowledgements}
+The author thanks Prof. Alankar Alankar for supervision and access to the workstation used for server simulations and local model inference. The report identifies the project's custom work separately from the external solver, scientific libraries and pretrained models.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

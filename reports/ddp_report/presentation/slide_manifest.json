@@ -1,0 +1,195 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "title": "An Agentic AI Framework for",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 2,
+      "title": "Let the agent conduct the investigation",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 3,
+      "title": "Three fields meet in one research loop",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 4,
+      "title": "A goal-driven research system",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 5,
+      "title": "What went into the project",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 6,
+      "title": "The architecture: decisions meet measurements",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 7,
+      "title": "A workstation for AI and mechanics",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 8,
+      "title": "Run remotely. Inspect from the laptop.",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 9,
+      "title": "The model behind the research agent",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 10,
+      "title": "What the agent sees at each decision",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 11,
+      "title": "Four sources of research context",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 12,
+      "title": "Retrieval is connected to exact saved evidence",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 13,
+      "title": "Tools to inspect, explain and compare",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 14,
+      "title": "Tools to design the next experiment",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 15,
+      "title": "A decision loop with real consequences",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 16,
+      "title": "Every study leaves a research journal",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 17,
+      "title": "The design space is a repeating architecture",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 18,
+      "title": "From a continuous surface to shell elements",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 19,
+      "title": "Material behaviour and the role of thickness",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 20,
+      "title": "Explicit dynamics follows the impact event",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 21,
+      "title": "Measurements turn a simulation into evidence",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 22,
+      "title": "Experiment 1 \u00b7 Reduce impact force",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 23,
+      "title": "All ten completed simulations",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 24,
+      "title": "One hypothesis, one changed wall thickness",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 25,
+      "title": "Run 9 \u00b7 The best tested feasible candidate",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 26,
+      "title": "The search improves, explores and revisits",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 27,
+      "title": "Measured histories and computational cost",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 28,
+      "title": "Two limits: physical prediction and AI judgement",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 29,
+      "title": "Close the loop with knowledge and real specimens",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 30,
+      "title": "An agent, a toolset, a record of evidence",
+      "dark": true,
+      "source": ""
+    }
+  ],
+  "data_source": "web/guides/experiment-1/snapshot.json",
+  "completed_runs": 10,
+  "slide_count": 30,
+  "palette": {
+    "navy": "102A3A",
+    "teal": "007F83",
+    "mint": "65D6BD",
+    "paper": "F6F5F0",
+    "primitive": "75549B",
+    "diamond": "BD8132"
+  }
+}

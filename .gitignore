@@ -56,6 +56,18 @@ Desktop.ini
 # Local UI inspection screenshot, not a website asset.
 /Inspected image.png
 
+# Local report build intermediates and visual QA captures.
+/reports/**/qa/
+/reports/ddp_report/main.aux
+/reports/ddp_report/main.bbl
+/reports/ddp_report/main.blg
+/reports/ddp_report/main.log
+/reports/ddp_report/main.out
+/reports/ddp_report/main.pdf
+
+# Account-specific Canva links, upload receipts and temporary cloud identifiers.
+/reports/ddp_report/presentation/canva*.json
+
 # Possible future frontend dependencies/builds.
 node_modules/
 dist/

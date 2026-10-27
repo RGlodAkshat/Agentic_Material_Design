@@ -1,0 +1,17 @@
+/* Progressive detail for Chapter 02, without changing the other chapters. */
+#chapter .math-step-lead{font-size:17px;line-height:1.85;color:#284d54;margin-bottom:23px}
+.math-in-plain-terms,.math-worked-note{padding:16px 19px;margin:20px 0 24px;border-radius:5px;border:1px solid #dbe5df;background:#f0f5ef}
+.math-worked-note{background:#f6f4eb;border-color:#e5dfcd}
+#chapter .math-in-plain-terms p:last-child,#chapter .math-worked-note p:last-child{margin-bottom:0}
+#chapter .math-reading-note{padding-top:15px;border-top:1px solid #dfe7dd;color:#5c7165;font-size:13px}
+#chapter .math-symbols{display:grid;grid-template-columns:minmax(125px,.65fr) minmax(0,2fr);gap:10px 20px;margin:18px 0 25px}
+#chapter .math-symbols dt{margin:0;padding:0;border:0;font-size:13px}
+#chapter .math-symbols dd{margin:0;padding:0;font-size:13px;line-height:1.8}
+#chapter .math-workflow{padding-left:27px}
+.math-technical{margin:30px 0 12px;border:1px solid #d9e2d6;border-radius:5px;background:#fbfcf7;min-width:0}
+.math-technical>summary{padding:15px 17px;cursor:pointer;font-size:13px;color:#35645b;line-height:1.7}
+.math-technical[open]>summary{border-bottom:1px solid #dfe7da}
+.math-technical-content{padding:6px 19px 5px;min-width:0}
+#chapter .math-technical-content h3{font-size:15px}
+@media(max-width:600px){#chapter .math-step-lead{font-size:15px}.math-in-plain-terms,.math-worked-note{padding:13px 14px}#chapter .math-symbols{grid-template-columns:1fr;gap:5px}#chapter .math-symbols dd{margin-bottom:10px}.math-technical>summary{padding:13px 12px;font-size:12px}.math-technical-content{padding:4px 12px 1px}}
+@media print{.math-technical{border:0;background:none}.math-technical-content{padding:0}.math-technical>summary{font-weight:bold;padding-left:0}}

@@ -1,0 +1,21 @@
+trial,run_id,thickness_mm,cells_xyz,samples_per_cell,duration_ms,nodes,triangles,peak_force_n,compression_mm,mass_g,provisionally_eligible,numerical_status,next_decision_source,review_error,worker_seconds
+1,6ff312464ffc,1.5535520045,"[3, 3, 3]",8,3.0,8688,16416,5375.077,0.37306209999999995,45.66374999999999,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,349.90193811489735
+2,eb838e0480de,1.5535520045,"[3, 4, 3]",8,3.0,11508,21888,6453.354,0.3122958,51.09445,True,checks_incomplete,llm,,547.3594772480428
+3,af7e4ef896b2,1.4,"[3, 3, 3]",8,3.0,8688,16416,4949.373,0.39879450000000005,41.15038,True,checks_incomplete,llm,,322.1735986750573
+4,0dd6f4573096,1.2,"[3, 3, 3]",8,3.0,8688,16416,4489.938,0.4393083,35.27175,True,checks_incomplete,controller,Reviewer returned invalid observations,294.1742667159997
+5,a7e007d77aff,1.2,"[2, 3, 3]",8,3.0,5866,10944,3487.639,0.55612,31.715500000000002,True,checks_incomplete,llm,,187.00206953508314
+6,5308b59cc484,1.0,"[2, 3, 3]",8,3.0,5866,10944,3092.216,0.625731,26.42958,True,checks_incomplete,llm,,161.73217064503115
+7,c64541f5a6f3,0.8,"[2, 3, 3]",8,3.0,5866,10944,2695.201,0.7218340000000001,21.14367,True,checks_incomplete,llm,,137.6672949049389
+8,db4eca90b6f8,0.8,"[2, 2, 3]",8,3.0,3962,7296,1878.462,1.02529,18.54474,True,checks_incomplete,llm,,103.24587863497436
+9,b9108731bf26,0.8,"[2, 2, 2]",8,3.0,2680,4864,2498.751,0.7666219999999999,15.678310000000002,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,66.25217461201828
+10,8f1bb8565aa4,0.8,"[2, 2, 4]",8,3.0,5244,9728,1488.86,1.3064,21.77158,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,146.02060091705061
+11,1ec5fbb5396d,0.8,"[2, 3, 4]",8,3.0,7764,14592,2200.941,0.8896189999999999,24.133789999999998,True,checks_incomplete,llm,,203.18379588599782
+12,a4f10820efa6,0.8,"[3, 2, 4]",8,3.0,7766,14592,2083.071,0.935929,24.11802,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,251.9557148820022
+13,31e1a1b1ee1b,1.0,"[2, 2, 4]",8,3.0,5244,9728,1782.268,1.110375,27.214470000000002,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,186.78715329698753
+14,03eca692cd30,1.2,"[2, 2, 4]",8,3.0,5244,9728,2071.051,0.970547,32.657360000000004,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,211.24751802603714
+15,a2d4b9bfc856,0.8,"[2, 4, 4]",8,3.0,10284,19456,2821.15,0.6953309999999999,26.903160000000003,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,263.07200390007347
+16,feb143605f71,0.8,"[4, 2, 4]",8,3.0,10288,19456,2613.378,0.7481720000000001,26.8751,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,340.26096232701093
+17,35c3599f5058,1.4,"[2, 2, 4]",8,3.0,5244,9728,2356.411,0.8637779999999999,38.100260000000006,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,231.09641394903883
+18,67eb54ea1ed3,1.5535520045,"[2, 2, 4]",8,3.0,5244,9728,2548.024,0.796659,42.2791,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,246.12036202999298
+19,985235bb89fc,1.6,"[2, 2, 4]",8,3.0,5244,9728,2620.91,0.778356,43.54315,True,checks_incomplete,controller,Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed,256.7601154120639
+20,5ecd869097b7,1.8,"[2, 2, 4]",8,3.0,5244,9728,2928.218,0.708231,48.98605,True,checks_incomplete,llm,,282.0399746169569

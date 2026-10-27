@@ -1,0 +1,67 @@
+{
+  "name": "Eight_CAD_controls_-_measured_PL_f8a77e60_trial_03",
+  "test_type": "impact",
+  "loading_axis": "z",
+  "contact": {
+    "platen_friction": 0.2,
+    "self_friction": 0.2,
+    "self_contact": false
+  },
+  "numerics": {
+    "shell_damping": 0.0001,
+    "contact_damping": 0.05
+  },
+  "time_step_scale": 0.3,
+  "history_intervals": 500,
+  "animation_intervals": 12,
+  "schema_version": 2,
+  "specimen": {
+    "topology": "gyroid",
+    "dimensions_mm": [
+      18,
+      18,
+      18
+    ],
+    "cells_per_axis": [
+      2,
+      2,
+      2
+    ],
+    "samples_per_cell": 6,
+    "shell_wall_thickness_mm": 0.5
+  },
+  "material": {
+    "name": "PLA_ASSUMED_UNCALIBRATED",
+    "model": "elastoplastic",
+    "density_kg_m3": 1240.0,
+    "youngs_modulus_mpa": 3000.0,
+    "poissons_ratio": 0.36,
+    "plastic_curve": [
+      [
+        0.0,
+        52.0
+      ],
+      [
+        0.02,
+        55.0
+      ],
+      [
+        1.0,
+        55.0
+      ]
+    ],
+    "id": "custom"
+  },
+  "impact": {
+    "impactor_mass_kg": 0.1,
+    "initial_gap_mm": 0.1,
+    "duration_s": 0.002,
+    "drop_height_mm": 10.0
+  },
+  "compression": {
+    "displacement_mm": 1.0,
+    "duration_s": 0.04,
+    "hold_duration_s": 0.01,
+    "platen_mass_kg": 1.0
+  }
+}

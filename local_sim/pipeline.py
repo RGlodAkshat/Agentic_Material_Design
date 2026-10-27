@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import time
+from copy import deepcopy
 
 import numpy as np
 
@@ -55,7 +56,7 @@ def _failure(directory, error, progress):
            experimental_validation=False)
 
 
-def prepare_case(request, output_dir, *, test_type=None, progress=None):
+def prepare_case(request, output_dir, *, test_type=None, progress=None, validated_mesh=None):
     """Save original/resolved inputs, quality-audited mesh and hashed solver decks.
 
     Existing nonempty directories are protected, including prepared or failed
@@ -74,7 +75,7 @@ def prepare_case(request, output_dir, *, test_type=None, progress=None):
         record_event(directory, "preparing", "Original inputs validated and saved", kind="detail")
         s = case["specimen"]
         check_cancelled()
-        mesh = generate_tpms(topology=s["topology"], dimensions_mm=s["dimensions_mm"], cells_per_axis=s["cells_per_axis"],
+        mesh = deepcopy(validated_mesh["mesh"]) if validated_mesh else generate_tpms(topology=s["topology"], dimensions_mm=s["dimensions_mm"], cells_per_axis=s["cells_per_axis"],
                              samples_per_cell=s["samples_per_cell"], relative_density=s.get("relative_density", .3),
                              phase_radians=s["phase_radians"])
         check_cancelled()
@@ -104,6 +105,9 @@ def prepare_case(request, output_dir, *, test_type=None, progress=None):
         mesh["edge_length_statistics_mm"] = {"minimum": float(lengths.min()), "mean": float(lengths.mean()), "maximum": float(lengths.max())}
         check_cancelled()
         metadata = write_deck(directory, mesh, case, case["test_type"])
+        if validated_mesh:
+            metadata["mesh_validation_reuse"] = {key: validated_mesh[key] for key in ("validation_id", "mesh_sha256")}
+            record_event(directory, "preparing", "Reused hash-verified fully validated mesh; solver decks regenerated for exact submitted inputs", kind="detail")
         check_cancelled()
         record_event(directory, "preparing", f"Generated and audited {s['topology']} mesh: {len(mesh['vertices_mm'])} nodes, {len(mesh['triangles'])} shell triangles", kind="detail")
         metadata["warnings"] = warnings

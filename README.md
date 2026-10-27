@@ -2,6 +2,12 @@
 
 Local finite-element impact and compression simulations for TPMS structures.
 
+The [DDP Project report](reports/ddp_report/DDP_Project_Report_Akshat_Kumar.pdf)
+documents the agent architecture, FEM formulation, ten-run impact study,
+mechanics checks, literature comparisons and limitations in a two-column
+academic format. [LaTeX source and rebuild instructions](reports/ddp_report/README.md)
+are included with the figures, references and evidence audit.
+
 The local pipeline uses Python and the open-source OpenCourant explicit solver for
 Gyroid, Diamond, and Primitive specimens with selectable material inputs. It generates a mesh,
 runs the physics solver, extracts real deformation frames and force/energy
@@ -22,6 +28,31 @@ Install it once with `powershell -NoProfile -ExecutionPolicy Bypass -File .\scri
 Then use the same Windows startup command below; it starts the local runtime
 when needed. Local requests have no cloud fallback; web research is unavailable
 for this model. See the [local model setup and demo prompts](docs/local_llm.md).
+
+Chat now uses **agent-led investigations**. The model supplies the exact baseline,
+uses evidence/reference/plot/preview tools, and chooses each subsequent complete
+configuration itself. There is no finite design grid or automatic search fallback.
+The supervisor enforces material identity/properties and simulation count, node,
+triangle, time, output and disk budgets. Numerical/loading departures are visible
+warnings; the agent is instructed to preserve them. Geometry changes can include
+any supported topology, dimensions, cell counts, phase and thickness **or** density,
+subject to the task. Model failure pauses the study without a replacement design.
+Older bounded-grid studies remain readable as historical records.
+
+In **Agent**, choose a model, select **Run within limits**, set **Limits** (start
+with three simulations), and describe the objective plus any fixed inputs. The
+study runs independently of the initial reply. Its chat journal retains tool
+exchanges, measured results, inline graphs, proposed changes, failure messages and
+a Markdown research notebook. See [agent-led workflow](docs/local_website.md#agent-led-investigations)
+and the [investigation reference](docs/agent_investigation.md).
+
+You can send more prompts while an Agent reply is running. They appear in a
+**queued** list above the input and run in order after earlier replies. Expand
+the list to remove a prompt or clear waiting prompts. Each prompt keeps its
+selected model, effort, files, saved run and simulation permissions. There is
+no fixed prompt-count limit. Stopping a reply, a provider error or restarting
+the server pauses waiting prompts; click **Resume queue** to continue. A
+simulation study already started continues independently of the reply queue.
 
 Agent replies stream into the chat as they are generated, with live Markdown,
 a writing indicator and reduced-motion support. Refreshing or reopening a chat
@@ -48,6 +79,36 @@ stable step, integration-step count and compute pace. See the
 > gates before interpreting its curves. Independent elastic benchmarks check
 > solver units, force, energy and shell bending; they do not establish experimental accuracy.
 > The older Abaqus study used a coarse mesh and is retained as historical data.
+
+## Server website (Linux workstation)
+
+On the server, start the complete website and server LLM with one command:
+
+```bash
+bash ~/Agentic_Material_Design/scripts/start_server.sh
+```
+
+This uses **16 CPU solver threads** and the server's **Qwen3.5 35B-A3B**
+through Ollama on the GPU. It checks readiness, reuses healthy services, and
+keeps both running in tmux after SSH logout. It does not start a simulation or
+restart an active service. For a fresh installation, add `--setup` while the
+website is stopped; installation requires internet access. Access from the
+laptop still uses the SSH tunnel documented below.
+
+The simulation website is also installed on `akshat@10.110.1.54`, with native
+Linux CPU execution and saved server results. On this laptop open
+**http://localhost:8876** while the SSH tunnel is running. Agent chat uses
+**Qwen3.5 35B-A3B (Q4_K_M)** on the server GPU through Ollama; manual
+simulations do not require an LLM. Open **http://localhost:8876/agent** to chat.
+See [server access, startup and the first verified simulation](docs/server_setup.md)
+for reconnect commands, tmux usage, logs and the recorded test result.
+
+The [detailed eight-thread comparison PDF](results/server_comparison_20261018/Gyroid_Server_Comparison_8_Threads.pdf)
+records the titanium-gyroid stiffness comparison and its 53.04-minute Engine
+runtime. [Benchmark data and raw evidence](results/server_comparison_20261018/README.md)
+are preserved for later thread-scaling tests. The measured modulus is 32.80%
+below the digitised literature reference; this is a conditional comparison,
+not an experimental validation claim.
 
 ## Windows quick start
 
@@ -180,7 +241,8 @@ LLM reasoning; they do not change solver speed or campaign limits.
 - **Optimise a design:** select the objective for this study, a starting request,
   finite allowed design values, constraints, numerical policy and budgets. Review
   and approve once. Adaptive coordinate search uses measured results to choose
-  further candidates, keeping loading, dimensions and solver settings fixed.
+  further candidates, keeping loading and numerical settings fixed; dimensions
+  also stay fixed unless resizing is included in the approved design domain.
   Inspect eligible/excluded outcomes, best-so-far scores and objective trade-offs.
 
 **Run studies directly in chat:** choose **Run within limits** beside the
@@ -237,6 +299,18 @@ for screening, while failed checks and violated constraints remain excluded.
 These rankings do not establish fracture resistance or experimental validity.
 See the [Agent workflow and architecture](docs/local_website.md#research-agent)
 for file formats, budgets, storage, recovery and a complete test sequence.
+
+Iterative studies now include an **Experiment journal inside the chat**. Each
+trial has a unique saved-run name, exact inputs and changes, measured metrics,
+an inline force-history plot, numerical checks and a public model-authored
+review. The selected model reviews each finished trial before the next design
+starts, choosing from a server-validated shortlist inside the approved grid.
+The server retains objective/constraint checks, the best eligible tested design
+and the actual stop reason. If a review fails, its labelled controller fallback
+and error are retained. **Download journal (Markdown)** and **Download full
+evidence (JSON)** export the study and its conversation. Reloading the chat
+preserves this history; completed runs also appear in **Saved run** automatically.
+See [running and presenting a 20-trial study](docs/local_website.md#experiment-journal-and-20-trial-studies).
 
 ## Optional Gemini connection through Vertex ADC
 
@@ -467,3 +541,35 @@ Before using results to select a design or train an AI surrogate, complete:
 
 The hardware will be integrated only after the simulation and experimental
 workflow is validated manually.
+
+### Chat study limits
+
+New Agent chat studies expose three limits: maximum simulations (default 20), nodes per simulation (100,000) and triangles per simulation (200,000). There is no default simulation/campaign time, disk or animation-frame budget. Geometry and topology remain agent choices; the study material stays fixed. Stop and Cancel remain available. Existing studies retain their approved budgets; start a new message after refreshing the page to use the new defaults. Optional legacy budget fields use `0` to mean disabled. Model context, response size, per-request networking timeouts and tool-loop bounds still apply independently of simulation limits.
+
+### Agent preparation and evidence tools
+
+`preview_configuration` reports counts only. `validate_mesh` performs full projection, connectivity/quality checks and deck preparation without submitting a solver job. Matching successful preparations are retained under the agent store, verified by configuration/implementation/mesh hashes and reused during execution; exact solver inputs and deck hashes are regenerated for each named run. Failed preparations return stage-specific facts and are recorded separately from submitted-job limits.
+
+The researcher can use `list_experiments`, `read_experiment`, `compare_configurations` and `study_report`. Proposals include `declared_values` matching every actual changed input; contradictory declarations are returned to the model. Intentional duplicate experiments require `repeat_reason`. No replacement design is chosen by the controller. Seven- and twenty-run history overlays are supported. The journal/export includes an automatic measured-results table, checks and worker/engine timing. The guide topic `failures` explains parameter dependencies and topology-specific phase defaults. Old studies remain readable and keep their original evidence.
+
+### Experiments and Results ? handbook chapter 05
+
+Open `/guide/experiments` (server tunnel: http://localhost:8876/guide/experiments). Experiment 1 explains the PLA TPMS impact investigation, geometric inputs, material law, explicit FEM, contact, forces, energies and numerical checks, followed by all ten completed runs and the baseline/Run 9 comparison. It records the pause at 10 of 13 requested attempts without implying a completed campaign or experimental validation. The chapter includes original-history SVG figures, downloadable inputs/logs/CSV, checks and a SHA256 evidence manifest. Its frozen snapshot remains readable without the live study records. Rebuild explicitly with `.venv/bin/python scripts/publish_experiment_1.py --base-url http://127.0.0.1:8765` on the server (Matplotlib is needed only for publication generation).
+
+
+Agent study iteration limits
+---------------------------
+
+The chat no longer has a fixed 20-simulation ceiling. Open the composer
+**Simulation limits**, enter a positive whole-number **Maximum simulations**
+(for example 50 or 100), then request the same count in your prompt. Choose
+**Run within limits** to authorise the study, or review its draft before starting.
+The default remains 20; the model cannot exceed the limit captured with your
+message. Existing studies retain their original approved limits.
+
+Candidates still run sequentially. Node, triangle, material and any explicitly
+approved legacy resource limits remain enforced. A larger iteration allowance
+does not guarantee that the model will complete every iteration: it may reach
+the goal, stop with a reason, or pause on an error. Saved results and the study
+journal remain available. Configuration batches may also exceed 20 entries,
+subject to their approved case count and the existing import/request byte limits.

@@ -1,0 +1,358 @@
+{
+  "campaign_id": "4cf3d7f4a412",
+  "chat_url": "http://localhost:8876/agent?chat=d3529c6f9a26",
+  "status": "paused",
+  "reason": "Agent used its 12-action decision budget without choosing an experiment or finishing; paused without fallback; no replacement experiment was selected",
+  "submitted_attempts": 10,
+  "completed": 10,
+  "remaining": 3,
+  "active_minutes": 84.64285846351608,
+  "engine_minutes": 76.54894327526758,
+  "worker_minutes": 81.28587183353375,
+  "baseline": {
+    "iteration": 1,
+    "run_id": "827781da37b8",
+    "status": "completed",
+    "topology": "gyroid",
+    "cells": [
+      3,
+      3,
+      3
+    ],
+    "samples": 11,
+    "wall_mm": 1.5535520045,
+    "phase": [
+      0.2,
+      0.4,
+      1.0
+    ],
+    "nodes": 16554,
+    "triangles": 31644,
+    "peak_force_n": 5309.997,
+    "compression_mm": 0.3770728,
+    "mass_kg": 0.04522066,
+    "worker_s": 1154.718369595008,
+    "engine_s": 1097.9196708169766,
+    "duration_s": 0.006,
+    "restitution": 0.9689087136988708,
+    "numerical_status": "checks_incomplete"
+  },
+  "best_feasible_tested": {
+    "iteration": 9,
+    "run_id": "260c196c2ae3",
+    "status": "completed",
+    "topology": "primitive",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "samples": 11,
+    "wall_mm": 0.6,
+    "phase": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nodes": 3936,
+    "triangles": 7264,
+    "peak_force_n": 850.0244,
+    "compression_mm": 1.861049,
+    "mass_kg": 0.008809886,
+    "worker_s": 130.46594912,
+    "engine_s": 116.51029548805673,
+    "duration_s": 0.006,
+    "restitution": 0.7867002114635822,
+    "numerical_status": "checks_incomplete"
+  },
+  "force_reduction_percent": 83.99199848888803,
+  "rows": [
+    {
+      "iteration": 1,
+      "run_id": "827781da37b8",
+      "status": "completed",
+      "topology": "gyroid",
+      "cells": [
+        3,
+        3,
+        3
+      ],
+      "samples": 11,
+      "wall_mm": 1.5535520045,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 16554,
+      "triangles": 31644,
+      "peak_force_n": 5309.997,
+      "compression_mm": 0.3770728,
+      "mass_kg": 0.04522066,
+      "worker_s": 1154.718369595008,
+      "engine_s": 1097.9196708169766,
+      "duration_s": 0.006,
+      "restitution": 0.9689087136988708,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 2,
+      "run_id": "83007b1e738a",
+      "status": "completed",
+      "topology": "diamond",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 1.0,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 6348,
+      "triangles": 11872,
+      "peak_force_n": 4228.133,
+      "compression_mm": 0.46825459999999997,
+      "mass_kg": 0.02430079,
+      "worker_s": 227.25201475503854,
+      "engine_s": 207.14967835799325,
+      "duration_s": 0.006,
+      "restitution": 0.9761064714138648,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 3,
+      "run_id": "9b1e6cb59877",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 1.0,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 3944,
+      "triangles": 7360,
+      "peak_force_n": 1534.631,
+      "compression_mm": 1.211323,
+      "mass_kg": 0.01468278,
+      "worker_s": 437.21935957705136,
+      "engine_s": 424.23925382096786,
+      "duration_s": 0.006,
+      "restitution": 0.9393630676926197,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 4,
+      "run_id": "8e6cf091da0f",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 1.2,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 3944,
+      "triangles": 7360,
+      "peak_force_n": 1802.782,
+      "compression_mm": 1.050064,
+      "mass_kg": 0.017619339999999997,
+      "worker_s": 489.0593086719746,
+      "engine_s": 475.77912048704457,
+      "duration_s": 0.006,
+      "restitution": 0.9481435896264334,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 5,
+      "run_id": "47cfc04dd0d8",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 0.6,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 3944,
+      "triangles": 7360,
+      "peak_force_n": 862.338,
+      "compression_mm": 1.829647,
+      "mass_kg": 0.008809669999999999,
+      "worker_s": 304.6059621790191,
+      "engine_s": 290.6539108760189,
+      "duration_s": 0.006,
+      "restitution": 0.8089288748452576,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 6,
+      "run_id": "57f5402d9744",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        3,
+        3,
+        3
+      ],
+      "samples": 11,
+      "wall_mm": 0.6,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 12978,
+      "triangles": 24840,
+      "peak_force_n": 1591.489,
+      "compression_mm": 1.170936,
+      "mass_kg": 0.01321423,
+      "worker_s": 1170.002729958971,
+      "engine_s": 1124.324626852991,
+      "duration_s": 0.006,
+      "restitution": 0.9407744907240165,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 7,
+      "run_id": "692065afc40b",
+      "status": "completed",
+      "topology": "diamond",
+      "cells": [
+        3,
+        3,
+        3
+      ],
+      "samples": 11,
+      "wall_mm": 0.6,
+      "phase": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 20808,
+      "triangles": 40068,
+      "peak_force_n": 4115.493,
+      "compression_mm": 0.48656299999999997,
+      "mass_kg": 0.021867710000000002,
+      "worker_s": 748.2627007958945,
+      "engine_s": 669.6456227370072,
+      "duration_s": 0.006,
+      "restitution": 0.9806027497404896,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 8,
+      "run_id": "8929674e403d",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 0.6,
+      "phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nodes": 3936,
+      "triangles": 7360,
+      "peak_force_n": 1107.11,
+      "compression_mm": 1.6276199999999998,
+      "mass_kg": 0.008807347,
+      "worker_s": 93.51222418795805,
+      "engine_s": 79.15379100199789,
+      "duration_s": 0.006,
+      "restitution": 0.9360297676756283,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 9,
+      "run_id": "260c196c2ae3",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 0.6,
+      "phase": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nodes": 3936,
+      "triangles": 7264,
+      "peak_force_n": 850.0244,
+      "compression_mm": 1.861049,
+      "mass_kg": 0.008809886,
+      "worker_s": 130.46594912,
+      "engine_s": 116.51029548805673,
+      "duration_s": 0.006,
+      "restitution": 0.7867002114635822,
+      "numerical_status": "checks_incomplete"
+    },
+    {
+      "iteration": 10,
+      "run_id": "2a2f34646fa3",
+      "status": "completed",
+      "topology": "primitive",
+      "cells": [
+        2,
+        2,
+        2
+      ],
+      "samples": 11,
+      "wall_mm": 0.6,
+      "phase": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "nodes": 3936,
+      "triangles": 7360,
+      "peak_force_n": 1078.913,
+      "compression_mm": 1.673978,
+      "mass_kg": 0.008811844,
+      "worker_s": 122.05369117110968,
+      "engine_s": 107.56062607700005,
+      "duration_s": 0.006,
+      "restitution": 0.9339022812651263,
+      "numerical_status": "checks_incomplete"
+    }
+  ],
+  "min_nodes": 3936,
+  "max_nodes": 20808,
+  "all_duration_6ms": true,
+  "all_samples_11": true,
+  "failed_validation_count": 3,
+  "available_checks_all_passed": true,
+  "resumed_by_auditor": false
+}

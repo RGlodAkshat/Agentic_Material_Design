@@ -1,0 +1,5 @@
+trial,run_id,topology,thickness_mm,cells_xyz,size_xyz_mm,nodes,triangles,peak_force_n,compression_mm,numerical_status,eligible,worker_seconds,review_seconds,engine_seconds
+1,ef8f0cedd254,gyroid,0.5,"[1, 1, 1]","[20.0, 20.0, 20.0]",236,368,103.4119,0.1836808,checks_incomplete,True,7.507036622962914,4.297820934909396,7.026520498096943
+2,0df81813af83,diamond,0.4,"[2, 2, 2]","[18, 18, 18]",2028,3712,261.2535,0.07493369999999999,checks_incomplete,True,50.0920747469645,5.309741195989773,48.280692528001964
+3,0f02c2a4b7b4,gyroid,0.5,"[2, 2, 2]","[18, 18, 18]",1640,2944,216.6856,0.0898235,checks_incomplete,True,57.54021716397256,5.480669926968403,56.16952723392751
+4,b8bad089e421,gyroid,0.4,"[1, 1, 1]","[20.0, 20.0, 20.0]",236,368,82.90127,0.2256733,checks_incomplete,True,6.7079718159511685,4.048601437942125,6.046413164003752

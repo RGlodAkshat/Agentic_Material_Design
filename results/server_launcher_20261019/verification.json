@@ -1,0 +1,27 @@
+{
+  "solver": {
+    "configured": true,
+    "available": true,
+    "message": "Native solver ready. New simulations run on the CPU.",
+    "threads": 16,
+    "target": "linux64",
+    "active_job_id": null
+  },
+  "local_provider": {
+    "configured": true,
+    "model": "qwen3.5:35b",
+    "effort": "auto",
+    "authentication": "Local Ollama",
+    "web_search_available": false,
+    "message": "Downloaded local model; inference is checked when sending a message",
+    "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+    "model_bytes": 22069592181
+  },
+  "model": "qwen3.5:35b",
+  "startup_from_arbitrary_directory": true,
+  "idempotent_reuse": true,
+  "bash_syntax_passed": true,
+  "fresh_install_not_tested": true,
+  "no_jobs_submitted": true,
+  "script_sha256": "8b05832bc529191f50f89f8dc6475bc2eceea8e9da8c306ee0fe5d97687f1052"
+}

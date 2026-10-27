@@ -1,0 +1,457 @@
+{
+  "id": "fb293f735124",
+  "status": "extracting",
+  "phase": "extracting",
+  "message": "Extracting recorded results and building the report",
+  "percent": null,
+  "progress_label": "Current stage in progress",
+  "stage_elapsed_s": 0.106266,
+  "eta_s": null,
+  "eta_label": "Engine estimate; excludes conversion and reporting",
+  "engine": {
+    "percent": 99.136,
+    "simulated_time_s": 0.0024784,
+    "target_time_s": 0.0025,
+    "cycles": 26000,
+    "time_step_s": 9.5322e-08,
+    "engine_elapsed_s": 10.37,
+    "eta_s": null,
+    "normal_termination": true
+  },
+  "events": [
+    {
+      "time": "2026-10-19T06:07:19.153113+00:00",
+      "stage": "preparing",
+      "message": "Preparing and auditing the specimen mesh",
+      "kind": "state"
+    },
+    {
+      "time": "2026-10-19T06:07:19.159055+00:00",
+      "stage": "preparing",
+      "message": "Original inputs validated and saved",
+      "kind": "detail"
+    },
+    {
+      "time": "2026-10-19T06:07:19.173539+00:00",
+      "stage": "preparing",
+      "message": "Generated and audited gyroid mesh: 236 nodes, 368 shell triangles",
+      "kind": "detail"
+    },
+    {
+      "time": "2026-10-19T06:07:19.177172+00:00",
+      "stage": "preparing",
+      "message": "Solver decks, resolved inputs and SHA256 provenance saved",
+      "kind": "detail"
+    },
+    {
+      "time": "2026-10-19T06:07:19.177288+00:00",
+      "stage": "prepared",
+      "message": "Mesh and solver inputs are ready",
+      "kind": "state",
+      "test_type": "impact",
+      "warnings": [
+        "Self-contact is disabled; folded sheets can pass through each other during crushing"
+      ],
+      "node_count": 236,
+      "triangle_count": 368,
+      "numerical_status": "not_solved",
+      "experimental_validation": false
+    },
+    {
+      "time": "2026-10-19T06:07:19.177569+00:00",
+      "stage": "solving",
+      "message": "Executing the native finite-element solver",
+      "kind": "state",
+      "test_type": "impact"
+    },
+    {
+      "time": "2026-10-19T06:07:19.177757+00:00",
+      "stage": "solving",
+      "message": "Starting starter: starter_linux64_gf",
+      "kind": "tool",
+      "tool": "starter",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:19.396618+00:00",
+      "stage": "solving",
+      "message": "Finished starter in 0.22 s",
+      "kind": "tool",
+      "tool": "starter",
+      "action": "finished",
+      "elapsed_s": 0.2188571069855243,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:19.396868+00:00",
+      "stage": "solving",
+      "message": "Starting engine: engine_linux64_gf",
+      "kind": "tool",
+      "tool": "engine",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.902067+00:00",
+      "stage": "solving",
+      "message": "Finished engine in 10.51 s",
+      "kind": "tool",
+      "tool": "engine",
+      "action": "finished",
+      "elapsed_s": 10.505187086993828,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.902555+00:00",
+      "stage": "solving",
+      "message": "Starting th_to_csv: th_to_csv_linux64_gf",
+      "kind": "tool",
+      "tool": "th_to_csv",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.910318+00:00",
+      "stage": "solving",
+      "message": "Finished th_to_csv in 0.01 s",
+      "kind": "tool",
+      "tool": "th_to_csv",
+      "action": "finished",
+      "elapsed_s": 0.00776089692953974,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.917964+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.921428+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.003462605061940849,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.921512+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.924966+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.0034521849593147635,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.925043+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.928464+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.003420064924284816,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.928536+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.932166+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.0036297920159995556,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.932238+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.935660+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.0034210640005767345,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.935731+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.939148+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.0034169539576396346,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.939216+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.942639+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.0034221549285575747,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.942707+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.946113+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.0034051750553771853,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.946183+00:00",
+      "stage": "solving",
+      "message": "Starting anim_to_vtk: anim_to_vtk_linux64_gf",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "started",
+      "threads": 16
+    },
+    {
+      "time": "2026-10-19T06:07:29.949591+00:00",
+      "stage": "solving",
+      "message": "Finished anim_to_vtk in 0.00 s",
+      "kind": "tool",
+      "tool": "anim_to_vtk",
+      "action": "finished",
+      "elapsed_s": 0.003407155047170818,
+      "exit_code": 0
+    },
+    {
+      "time": "2026-10-19T06:07:29.949881+00:00",
+      "stage": "extracting",
+      "message": "Extracting recorded results and building the report",
+      "kind": "state"
+    }
+  ],
+  "logs": [
+    {
+      "name": "events.jsonl",
+      "text": "{\"time\": \"2026-10-19T06:07:19.153113+00:00\", \"stage\": \"preparing\", \"message\": \"Preparing and auditing the specimen mesh\", \"kind\": \"state\"}\n{\"time\": \"2026-10-19T06:07:19.159055+00:00\", \"stage\": \"preparing\", \"message\": \"Original inputs validated and saved\", \"kind\": \"detail\"}\n{\"time\": \"2026-10-19T06:07:19.173539+00:00\", \"stage\": \"preparing\", \"message\": \"Generated and audited gyroid mesh: 236 nodes, 368 shell triangles\", \"kind\": \"detail\"}\n{\"time\": \"2026-10-19T06:07:19.177172+00:00\", \"stage\": \"preparing\", \"message\": \"Solver decks, resolved inputs and SHA256 provenance saved\", \"kind\": \"detail\"}\n{\"time\": \"2026-10-19T06:07:19.177288+00:00\", \"stage\": \"prepared\", \"message\": \"Mesh and solver inputs are ready\", \"kind\": \"state\", \"test_type\": \"impact\", \"warnings\": [\"Self-contact is disabled; folded sheets can pass through each other during crushing\"], \"node_count\": 236, \"triangle_count\": 368, \"numerical_status\": \"not_solved\", \"experimental_validation\": false}\n{\"time\": \"2026-10-19T06:07:19.177569+00:00\", \"stage\": \"solving\", \"message\": \"Executing the native finite-element solver\", \"kind\": \"state\", \"test_type\": \"impact\"}\n{\"time\": \"2026-10-19T06:07:19.177757+00:00\", \"stage\": \"solving\", \"message\": \"Starting starter: starter_linux64_gf\", \"kind\": \"tool\", \"tool\": \"starter\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:19.396618+00:00\", \"stage\": \"solving\", \"message\": \"Finished starter in 0.22 s\", \"kind\": \"tool\", \"tool\": \"starter\", \"action\": \"finished\", \"elapsed_s\": 0.2188571069855243, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:19.396868+00:00\", \"stage\": \"solving\", \"message\": \"Starting engine: engine_linux64_gf\", \"kind\": \"tool\", \"tool\": \"engine\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.902067+00:00\", \"stage\": \"solving\", \"message\": \"Finished engine in 10.51 s\", \"kind\": \"tool\", \"tool\": \"engine\", \"action\": \"finished\", \"elapsed_s\": 10.505187086993828, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.902555+00:00\", \"stage\": \"solving\", \"message\": \"Starting th_to_csv: th_to_csv_linux64_gf\", \"kind\": \"tool\", \"tool\": \"th_to_csv\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.910318+00:00\", \"stage\": \"solving\", \"message\": \"Finished th_to_csv in 0.01 s\", \"kind\": \"tool\", \"tool\": \"th_to_csv\", \"action\": \"finished\", \"elapsed_s\": 0.00776089692953974, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.917964+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.921428+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.003462605061940849, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.921512+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.924966+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.0034521849593147635, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.925043+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.928464+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.003420064924284816, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.928536+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.932166+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.0036297920159995556, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.932238+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.935660+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.0034210640005767345, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.935731+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.939148+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.0034169539576396346, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.939216+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.942639+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.0034221549285575747, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.942707+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.946113+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.0034051750553771853, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.946183+00:00\", \"stage\": \"solving\", \"message\": \"Starting anim_to_vtk: anim_to_vtk_linux64_gf\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"started\", \"threads\": 16}\n{\"time\": \"2026-10-19T06:07:29.949591+00:00\", \"stage\": \"solving\", \"message\": \"Finished anim_to_vtk in 0.00 s\", \"kind\": \"tool\", \"tool\": \"anim_to_vtk\", \"action\": \"finished\", \"elapsed_s\": 0.003407155047170818, \"exit_code\": 0}\n{\"time\": \"2026-10-19T06:07:29.949881+00:00\", \"stage\": \"extracting\", \"message\": \"Extracting recorded results and building the report\", \"kind\": \"state\"}\n",
+      "size_bytes": 6272,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/events.jsonl"
+    },
+    {
+      "name": "starter.log",
+      "text": "************************************************************************\n**                                                                    **\n**                                                                    **\n**                        OpenCourant Starter                         **\n**                                                                    **\n**            Non-linear Finite Element Analysis Software             **\n**                                                                    **\n**                                                                    **\n**                                                                    **\n**                    Linux 64 bits, GNU compiler                     **\n**                      Double Precision Version                      **\n**                                                                    **\n**                                                                    **\n** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **\n************************************************************************\n** OpenCourant Software                                               **\n** COPYRIGHT (C) 2026 Siemens                                         **\n** Licensed under GNU Affero General Public License.                  **\n** See License file.                                                  **\n************************************************************************\n \ngyroid impact; PLA_ASSUMED_UNCALIBRATED; nodal rigid-plane fixture\n .. UNITS SYSTEM                                                                         \n .. CONTROL VARIABLES                                                                    \n .. STARTER RUNNING ON   16 THREADS\n .. FUNCTIONS & TABLES\n .. MATERIALS                                                                            \n .. NODES                                                                                \n .. PROPERTIES                                                                           \n .. 3D TRIANGULAR SHELL ELEMENTS                                                         \n .. SUBSETS\n .. ELEMENT GROUPS\n .. PART GROUPS\n .. NODE GROUP\n .. BOUNDARY CONDITIONS                                                                  \n .. DOMAIN DECOMPOSITION\n .. ELEMENT GROUPS                                                                       \n .. RIGID WALLS                                                                          \n .. ELEMENT BUFFER INITIALIZATION                                                        \n\nWARNING ID :    312\n** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL\nDESCRIPTION :  \n    236 INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL\n .. GEOMETRY PLOT FILE                                                                   \n .. PARALLEL RESTART FILES GENERATION                                                    \n  \n------------------------------------------------------------------------\n  \n                   ** COMPUTE TIME INFORMATION **\n  \n EXECUTION STARTED      :      2026/10/19  11:37:19\n EXECUTION COMPLETED    :      2026/10/19  11:37:19\n  \n ELAPSED TIME...........=          0.18 s\n                               00:00:00\n  \n------------------------------------------------------------------------\n\n\n\n     TERMINATION WITH WARNING           \n     ------------------                                                                  \n              0 ERROR(S)            \n              1 WARNING(S)          \n\n\n\n\nPLEASE CHECK LISTING FILE FOR FURTHER DETAILS\n\n\n",
+      "size_bytes": 3546,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/starter.log"
+    },
+    {
+      "name": "starter.stderr.log",
+      "text": "",
+      "size_bytes": 0,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/starter.stderr.log"
+    },
+    {
+      "name": "engine.log",
+      "text": "************************************************************************\n**                                                                    **\n**                                                                    **\n**                         OpenCourant Engine                         **\n**                                                                    **\n**            Non-linear Finite Element Analysis Software             **\n**                                                                    **\n**                                                                    **\n**                                                                    **\n**                    Linux 64 bits, GNU compiler                     **\n**                      Double Precision Version                      **\n**                                                                    **\n**                                                                    **\n** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **\n************************************************************************\n** OpenCourant Software                                               **\n** COPYRIGHT (C) 2026 Siemens                                         **\n** Licensed under GNU Affero General Public License.                  **\n** See License file.                                                  **\n************************************************************************\n \n ROOT: impact  RESTART: 0001\n NUMBER OF HMPP PROCESSES    16\n 19/10/2026\n NC=       0 T= 0.0000E+00 DT= 9.5322E-08 ERR=  0.0% DM/M= 0.0000E+00\n     ANIMATION FILE: impactA001 WRITTEN\n NC=    1000 T= 9.5322E-05 DT= 9.5322E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          0.29 s  REMAINING TIME=          7.39 s\n NC=    2000 T= 1.9064E-04 DT= 9.5322E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          0.57 s  REMAINING TIME=          6.87 s\n NC=    3000 T= 2.8597E-04 DT= 9.5331E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          0.89 s  REMAINING TIME=          6.88 s\n     ANIMATION FILE: impactA002 WRITTEN\n NC=    4000 T= 3.8129E-04 DT= 9.5335E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          1.23 s  REMAINING TIME=          6.84 s\n NC=    5000 T= 4.7661E-04 DT= 9.5323E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          1.59 s  REMAINING TIME=          6.76 s\n NC=    6000 T= 5.7193E-04 DT= 9.5311E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          1.97 s  REMAINING TIME=          6.63 s\n     ANIMATION FILE: impactA003 WRITTEN\n NC=    7000 T= 6.6725E-04 DT= 9.5313E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          2.35 s  REMAINING TIME=          6.46 s\n NC=    8000 T= 7.6257E-04 DT= 9.5324E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          2.75 s  REMAINING TIME=          6.28 s\n NC=    9000 T= 8.5790E-04 DT= 9.5332E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          3.17 s  REMAINING TIME=          6.07 s\n     ANIMATION FILE: impactA004 WRITTEN\n NC=   10000 T= 9.5322E-04 DT= 9.5330E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          3.59 s  REMAINING TIME=          5.83 s\n NC=   11000 T= 1.0485E-03 DT= 9.5319E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          4.02 s  REMAINING TIME=          5.56 s\n NC=   12000 T= 1.1439E-03 DT= 9.5313E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          4.43 s  REMAINING TIME=          5.26 s\n NC=   13000 T= 1.2392E-03 DT= 9.5316E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          4.85 s  REMAINING TIME=          4.94 s\n     ANIMATION FILE: impactA005 WRITTEN\n NC=   14000 T= 1.3345E-03 DT= 9.5327E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          5.27 s  REMAINING TIME=          4.60 s\n NC=   15000 T= 1.4298E-03 DT= 9.5331E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          5.69 s  REMAINING TIME=          4.26 s\n NC=   16000 T= 1.5252E-03 DT= 9.5326E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          6.12 s  REMAINING TIME=          3.91 s\n     ANIMATION FILE: impactA006 WRITTEN\n NC=   17000 T= 1.6205E-03 DT= 9.5318E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          6.55 s  REMAINING TIME=          3.55 s\n NC=   18000 T= 1.7158E-03 DT= 9.5315E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          6.97 s  REMAINING TIME=          3.19 s\n NC=   19000 T= 1.8111E-03 DT= 9.5320E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          7.40 s  REMAINING TIME=          2.81 s\n     ANIMATION FILE: impactA007 WRITTEN\n NC=   20000 T= 1.9064E-03 DT= 9.5327E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          7.82 s  REMAINING TIME=          2.44 s\n NC=   21000 T= 2.0018E-03 DT= 9.5329E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          8.25 s  REMAINING TIME=          2.05 s\n NC=   22000 T= 2.0971E-03 DT= 9.5324E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          8.68 s  REMAINING TIME=          1.67 s\n     ANIMATION FILE: impactA008 WRITTEN\n NC=   23000 T= 2.1924E-03 DT= 9.5316E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          9.10 s  REMAINING TIME=          1.28 s\n NC=   24000 T= 2.2877E-03 DT= 9.5331E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          9.52 s  REMAINING TIME=          0.88 s\n NC=   25000 T= 2.3831E-03 DT= 9.5329E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=          9.95 s  REMAINING TIME=          0.49 s\n NC=   26000 T= 2.4784E-03 DT= 9.5322E-08 ERR=  0.0% DM/M= 0.0000E+00\n ELAPSED TIME=         10.37 s  REMAINING TIME=          0.09 s\n     RESTART FILES: impact_0001_[0001-0001].rst WRITTEN\n     ANIMATION FILE: impactA009 WRITTEN\n  \n                           ** CPU USER TIME **\n  \n  \n                        ** SUMMARY **\n  \n #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    \n   1   .4095E+02 .2612E+02 .3403E+02 .2329E+02 .8219E+00 .2059E+02 .1663E+03\n \n                   ** CUMULATIVE CPU TIME SUMMARY **\n  \n CONTACT SORTING.............: .0000E+00     0.00 % \n CONTACT FORCES..............: .1287E+00     0.08 % \n ELEMENT FORCES..............: .4095E+02    24.62 % \n KINEMATIC COND..............: .2612E+02    15.71 % \n INTEGRATION.................: .3403E+02    20.46 % \n ASSEMBLING..................: .2059E+02    12.38 % \n OTHERS (including I/O)......: .4451E+02    26.76 % \n TOTAL.......................: .1663E+03   100.00 % \n  \n                   ** MEMORY USAGE STATISTICS **\n  \n TOTAL MEMORY USED .........................:      112 MB\n MAXIMUM MEMORY PER PROCESSOR...............:      112 MB\n MINIMUM MEMORY PER PROCESSOR...............:      112 MB\n AVERAGE MEMORY PER PROCESSOR...............:      112 MB\n  \n                   ** DISK USAGE STATISTICS **\n  \n TOTAL DISK SPACE USED .....................:          1 MB\n ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB\n RESTART FILE SIZE .........................:          1 MB\n  \n ELAPSED TIME     =         10.47 s\n                          0:00:10\n  \n     NORMAL TERMINATION      \n     TOTAL NUMBER OF CYCLES  :   26228\n",
+      "size_bytes": 6904,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/engine.log"
+    },
+    {
+      "name": "engine.stderr.log",
+      "text": "",
+      "size_bytes": 0,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/engine.stderr.log"
+    },
+    {
+      "name": "th_to_csv.log",
+      "text": "\n T01 TO CSV CONVERTER\n\nFILE    = impact_0001.thy\nOUTPUT FILE    = impact_0001.thy.csv\n ** CONVERSION COMPLETED\n",
+      "size_bytes": 112,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/th_to_csv.log"
+    },
+    {
+      "name": "th_to_csv.stderr.log",
+      "text": "",
+      "size_bytes": 0,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/th_to_csv.stderr.log"
+    },
+    {
+      "name": "anim_to_vtk.stderr.log",
+      "text": "",
+      "size_bytes": 0,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/anim_to_vtk.stderr.log"
+    },
+    {
+      "name": "impact_0000.out",
+      "text": " impact_0000.out\n************************************************************************\n**                                                                    **\n**                                                                    **\n**                        OpenCourant Starter                         **\n**                                                                    **\n**            Non-linear Finite Element Analysis Software             **\n**                                                                    **\n**                                                                    **\n**                                                                    **\n**                    Linux 64 bits, GNU compiler                     **\n**                      Double Precision Version                      **\n**                                                                    **\n**                                                                    **\n** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **\n************************************************************************\n** OpenCourant Software                                               **\n** COPYRIGHT (C) 2026 Siemens                                         **\n** Licensed under GNU Affero General Public License.                  **\n** See License file.                                                  **\n************************************************************************\n \n  \n COMPUTATION HARDWARE DESCRIPTION\n  \n HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY\n alankar   AMD EPYC 9335 32-Core Processor (x86_64), 2202 MHz, 257436 MB RAM,  61035 MB swap\n  \n STACKSIZE  . . . . . . . . . . . . . . . . . . . . 8 MB\n THREAD STACKSIZE . . . . . . . . . . . . . . . . . 0 MB\n \n************************************************************************\n* INPUT DECK\n************************************************************************\n\n  MAIN DECK  : \n\n      /home/akshat/Agentic_Material_Design/runs/web/fb293f735124/run/impact_0000.rad\n\n\n\n************************************************************************\n* INPUT READING PROCESS\n************************************************************************\n\n -NO SYNTAX ERROR DETECTED DURING INPUT READING PROCESS\n\n\n\n\n\n\n    UNIT SYSTEMS DEFINITION     \n    -----------------------     \n\n                                                          MASS                LENGTH              TIME\n    WORK UNIT SYSTEM . . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00\n    INPUT UNIT SYSTEM  . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00\ngyroid impact; PLA_ASSUMED_UNCALIBRATED; nodal rigid-plane fixture\n\n\n    CONTROL  PARAMETERS                                                                  \n    -------------------                                                                  \n\n    IPRI  : PRINTOUT FLAG . . . . . . . . . . . . . . . .         0\n    INVERS: MANUAL VERSION OF THIS INPUT DECK . . . . . .      2026\n    NSUBS:   NUMBER OF SUBSETS. . . . . . . . . . . . . .         1\n    NPART:   NUMBER OF PARTS. . . . . . . . . . . . . . .         1\n    NUMMAT: NUMBER OF MATERIALS . . . . . . . . . . . . .         1\n    NUMGEO: NUMBER OF PROPERTY SETS . . . . . . . . . . .         1\n    NUMNOD: NUMBER OF NODAL POINTS. . . . . . . . . . . .       237\n    NUMSKW: NUMBER OF SKEW REFERENCE FRAMES . . . . . . .         0\n    NUMBCS: NUMBER OF BOUNDARY CONDITIONS . . . . . . . .         1\n    NUMFRAM: NUMBER OF REFERENCE FRAMES . . . . . . . . .         0\n    NUMELQ: NUMBER OF 2D QUAD ELEMENTS. . . . . . . . . .         0\n    NUMELT3 : NUMBER OF 2D TRIA ELEMENTS. . . . . . . . .         0\n    NUMELS: NUMBER OF 3D SOLID ELEMENTS . . . . . . . . .         0\n    NUMELC: NUMBER OF 3D SHELL ELEMENTS (4-NODES) . . . .         0\n    NUMELT: NUMBER OF 3D TRUSS ELEMENTS . . . . . . . . .         0\n    NUMELP: NUMBER OF 3D BEAM  ELEMENTS . . . . . . . . .         0\n    NUMELR: NUMBER OF 3D SPRING ELEMENTS. . . . . . . . .         0\n    NUMELTG: NUMBER OF 3D SHELL ELEMENTS (3-NODES). . . .       368\n    NUMELX: NUMBER OF MULTIPURPOSE ELEMENTS . . . . . . .         0\n    NUMELIG3D: NUMBER OF ISO-GEOMETRIC ELEMENTS . . . . .         0\n    NUMSPH : NUMBER OF SMOOTH PARTICLES (SPH CELLS) . . .         0\n    NSPHBCS: NUMBER OF SPH SYMMETRY CONDITIONS. . . . . .         0\n    NSPHIO : NUMBER OF SPH INLET/OUTLET CONDITIONS. . . .         0\n\n    NFUNCT: NUMBER OF USER'S FUNCTIONS . . . . . . . . .          1\n    NGRAV:  NUMBER OF GRAVITY LOADS . . . . . . . . . . .         0\n    NFUNC2D:  NUMBER OF USER 2D FUNCTIONS . . . . . . . .         0\n    NINIGRV:NUMBER OF INITIAL GRAVITY LOADS . . . . . . .         0\n    NCONLD: NUMBER OF CONCENTRATED LOADS. . . . . . . . .         0\n    NINVEL: NUMBER OF INITIAL VELOCITIES. . . . . . . . .         0\n    NPRELD: NUMBER OF PRESSURE LOADS. . . . . . . . . . .         0\n    NINIMAP1D: NUMBER OF INITIAL 1D MAPPING.. . . . . . .         0\n    NINIMAP2D: NUMBER OF INITIAL 2D MAPPING.. . . . . . .         0\n    NUMBER OF ACCELEROMETERS. . . . . . . . . . . . . . .         0\n    NUMBER OF SENSORS . . . . . . . . . . . . . . . . . .         0\n    NUMBER OF GAUGES. . . . . . . . . . . . . . . . . . .         0\n    NINTER: NUMBER OF INTERFACES. . . . . . . . . . . . .         0\n    NRWALL: NUMBER OF RIGID WALLS . . . . . . . . . . . .         2\n    NRBODY: NUMBER OF RIGID BODIES. . . . . . . . . . . .         0\n    NFXBODY: NUMBER OF FLEXIBLE BODIES. . . . . . . . . .         0\n    NCONX : NUMBER OF RIGID LINKS TO MADYMO BODIES. . . .         0\n    NODMAS: NUMBER OF ADDED NODAL MASSES. . . . . . . . .         0\n    NIMPDISP: NUMBER OF IMPOSED DISPLACEMENTS . . . . . .         0\n    NIMPVEL: NUMBER OF IMPOSED VELOCITIES . . . . . . . .         0\n    NIMPACC: NUMBER OF IMPOSED ACCELERATIONS . . . . . .          0\n    NRIVET: NUMBER OF RIVETS OR SPOT WELDS. . . . . . . .         0\n    NSECT : NUMBER OF SECTIONS SAVED (TIME HISTORY PLOTS)         0\n    NJOINT: NUMBER OF JOINTS. . . . . . . . . . . . . . .         0\n    NACTIV: NUMBER OF ELEMENT DEACTIVATION GROUPS . . . .         0\n    NDAMP:  NUMBER OF RAYLEIGH DAMPING GROUPS . . . . . .         0\n    NGJOINT: NUMBER OF GEAR TYPE JOINTS . . . . . . . . .         0\n    NUMMPC: NUMBER OF MULTI-POINT CONSTRAINTS . . . . . .         0\n    NR2RLNK: NUMBER OF EXTERNAL COUPLING LINKS . . . . .          0\n    NSUBDOM: NUMBER OF SUBDOMAINS . . . . . .. . . . . .          0\n    NVOLU:  NUMBER OF MONITORED VOLUMES . . . . . . . . .         0\n    NEIG:   NUMBER OF EIGEN AND STATIC MODES PROBLEMS . .         0\n    NBEM:   NUMBER OF BEM SOLVED PROBLEMS . . . . . . . .         0\n    NRBE2:  NUMBER OF RBE2 RIGID ELEMENTS . . . . . . . .         0\n    NRBE3:  NUMBER OF RBE3 CONSTRAINT ELEMENTS  . . . . .         0\n    INITIAL STRESS FILE =\n                                          FLAG ISIGI. . .         0\n\n\n    N2D3D : ANALYSIS TYPE: 0=3D,1=AXISYM,2=PLANE STRAIN .         0\n\n\n    ANALYSIS OPTIONS\n    ----------------\n\n    INTEG8 : 8 GAUSS POINT CONDENSED INTEGRATION . . . . .         0\n    IPARITH: PARALLEL ARITHMETIC FLAG (2 OFF, 1 0N). . . .         1\n    IUSERW : GENERAL USER WINDOW FLAG. . . . . . . . . . .         0\n    ISOLID : DEFAULT BRICK FORMULATION FLAG. . . . . . . .         1\n    ITET4  : DEFAULT TETRA4 FORMULATION FLAG . . . . . . .         0\n    ITET10 : DEFAULT TETRA10 FORMULATION FLAG. . . . . . .      1000\n    ISMSTR : DEFAULT BRICK SMALL STRAIN FLAG . . . . . . .         0\n    ICPRE  : DEFAULT SOLID CONSTANT PRESSURE FLAG. . . . .         0\n    ISHELL : DEFAULT SHELL FORMULATION FLAG. . . . . . . .         1\n    ISST   : DEFAULT SHELL SMALL STRAIN FLAG . . . . . . .         0\n    ITHK   : DEFAULT SHELL THICKNESS VARIATION FLAG. . . .         0\n    IPLA   : DEFAULT PLANE STRESS PLASTICITY FLAG. . . . .         0\n    ISTR   : DEFAULT SHELL STRAIN COMPUTATION FLAG . . . .         1\n    ISHEA  : DEFAULT SHELL SHEAR COMPUTATION FLAG. . . . .         0\n    INSH   : SHELL INERTIA FLAG. . . . . . . . . . . . . .         0\n    ISH3N  : DEFAULT 3 NODE SHELL FORMULATION FLAG . . . .         2\n    NPTS   : SHELL PROPERTIES DEFAULT NUMBER OF           \n             INTEGRATION POINTS OR LAYERS. . . . . . . . .        -1\n    IFRAME : DEFAULT SOLID FRAME FORMULATION FLAG . . . .          1\n    IOFFSET: DEFAULT SHELL OFFSET FLAG. . . . . . . . . .          0\n    ICONTROL:DEFAULT SOLID DISTORTION CONTROL FLAG. . . .          0\n    ISHFRAM: LOCAL SHELL FRAME DEFINITION. . . . . . . . .         0\n\n\n    LAGRANGE MULTIPLIER OPTIONS\n    ---------------------------\n    LAGM_TOL:CONVERGENCE CRITERION. . . . . . . . . . . . 1.0000000000000E-11\n\n\n    NODAL MASS DISTRIBUTION FLAG . . . . . . . . .         0\n\n\n    SPEED PARAMETERS  \n    ----------------  \n\n    STARTER RUNNING ON. . . . . . . . . . . . . . . . . .        16 THREADS             \n    NUMBER OF SPMD DOMAINS. . . . . . . . . . . . . . . .         1\n    NUMBER OF THREADS PER DOMAIN. . . . . . . . . . . . .        16\n    ARCHITECTURE OPTIMIZATION . . . . . . . . . . . . . .        18, linux64             \n    SIZE OF ELEMENT BUFFER. . . . . . . . . . . . . . . .       128\n \n     INFO : OMP_NUM_THREADS SET, DEFAULT SETTING IGNORED\n  \n\n\n    LOAD CURVES\n    -----------\n    NUMBER OF LOAD CURVES. . . . . . . . =         1\n\n\n    LOAD CURVE ID . . . . . . . . . . . =         1\n\n    X                     Y               \n     0.000000000000        52.00000000000    \n    2.0000000000000E-02    55.00000000000    \n     1.000000000000        55.00000000000    \n\n\n    TABLES\n    ------\n    NUMBER OF TABLES . . . . . . . . . . =         0\n\n\n\n    MATERIAL LAWS\n    -------------\n    NUMBER OF MATERIALS. . . . . . . . . =         1\n\n\n\n     PLA_ASSUMED_UNCALIBRATED\n     MATERIAL NUMBER . . . . . . . . . . . . . .=         1\n     MATERIAL LAW. . . . . . . . . . . . . . . .=        36\n\n         TABULATED ELASTIC PLASTIC LAW 36    \n         --------------------------------    \n\n\n     INITIAL DENSITY . . . . . . . . . . . . . .= 1.2400000000000E-09\n\n     YOUNG MODULUS . . . . . . . . . . . . . . .=  3000.000000000    \n     POISSON RATIO . . . . . . . . . . . . . . .= 0.3600000000000    \n     MAXIMUM PLASTIC STRAIN  . . . . . . . . . .= 1.0000000200409E+20\n     TENSION FAILURE STRAIN 1  . . . . . . . . .= 1.0000000200409E+20\n     TENSION FAILURE STRAIN 2  . . . . . . . . .= 2.0000000400818E+20\n     MAXIMUM TENSION FAILURE STRAIN  . . . . . .= 3.0000000601226E+20\n     ISO-KINEMATIC HARDENING FACTOR. . . . . . .=  0.000000000000    \n     SMOOTH STRAIN RATE OPTION . . . . . . . . .=         0\n          0 -> NO SMOOTHING                      \n          1 -> SMOOTH + LINEAR INTERPOLATION     \n          2 -> SMOOTH + LOG_N  INTERPOLATION     \n     STRAIN RATE CUTTING FREQUENCY . . . . . . .=  0.000000000000    \n     PLASTIC STRAIN RATE DEPENDENCY FLAG . . . .=         0\n        FLAG_PL = 0 -> TOTAL SR DEPENDENCY       \n        FLAG_PL = 1 -> PLASTIC SR DEPENDENCY     \n     STRAIN RATE INTERPOLATION FLAG. . . . . . .=\n     YIELD STRESS FUNCTION NUMBER. . . . . . . .=         1\n     YIELD SCALE FACTOR. . . . . . . . . . . . .=  1.000000000000    \n     STRAIN RATE . . . . . . . . . . . . . . . .=  0.000000000000    \n     PRESSURE DEPENDENT YIELD FUNCTION . . . . .=         0\n     PRESSURE SCALE FACTOR . . . . . . . . . . .=  0.000000000000    \n     YOUNG MODULUS SCALE FACTOR FUNCTION . . . .=         0\n     YOUNG MODULUS EINF. . . . . . . . . . . . .=  0.000000000000    \n     PARAMETER CE. . . . . . . . . . . . . . . .=  0.000000000000    \n  \n\n\n         PROPERTY SETS\n         -------------\n\n\nDKT18 triangle; five through-thickness i\n     ISOTROPIC SHELL PROPERTY SET\n     PROPERTY SET NUMBER . . . . . . . . . .=         1\n     NUMBER OF INTEGRATION POINTS. . . . . .=         5\n     POST PROCESSING STRAIN FLAG . . . . . .=         1\n     SHELL THICKNESS . . . . . . . . . . . .= 0.3500000000000    \n     SMALL STRAIN FLAG . . . . . . . . . . .=         4\n     SHELL FORMULATION FLAG. . . . . . . . .=        12\n     3NODE SHELL FORMULATION FLAG. . . . . .=        30\n     DRILLING D.O.F. FLAG  . . . . . . . . .=         0\n     PINCHING D.O.F. FLAG  . . . . . . . . .=         0\n     SHELL MEMBRANE DAMPING. . . . . . . . .=  0.000000000000    \n     SHELL NUMERICAL DAMPING . . . . . . . .= 1.0000000000000E-04\n     SHEAR AREA REDUCTION FACTOR . . . . . .= 0.8333333333330    \n     ELEMENT DELETION PARAMETER. . . . . . .= 0.9999990000000    \n      > 0.0 : FRACTION OF FAILED THICKNESS   \n      < 0.0 : FRACTION OF FAILED INTG. POINTS\n     SHEAR FORMULATION FLAG. . . . . . . . .=         0\n     THICKNESS VARIATION FLAG. . . . . . . .=         1\n     PLASTICITY FORMULATION FLAG . . . . . .=         1\n     SHELL OFFSET POSITION FLAG . . . . . . =         0\n\n\n\n\n       PARTS\n       -----\n\n\n\nPART:         1,Specimen\n----\n     PROPERTY    :         1 (TYPE 01),DKT18 triangle; five through-thickness integration points\n     MATERIAL    :         1 (LAW  36),PLA_ASSUMED_UNCALIBRATED\n     SUBSET      :         0\n     FRAMEWORK   :         LAGRANGE\n     VIRT. THICKN:         0.000000000000    \n\n\n       HIERARCHICAL SUBSET ORGANIZATION\n       --------------------------------\n\n\n  \n  \n SUBSET:         0,GLOBAL MODEL                                                                                                     \n ~~~~~~\n  |\n  |________Part(s):         1,Specimen                                \n\n     BOUNDARY CONDITIONS                                                                 \n     -------------------                                                                 \n       NODE  TRANS. ROTAT.         SKEW\n\n  \n SPMD IS CHECKING FOR ELEMENT DELETION IN : \n impact_0001.rad                                                                                              \n \n DOMAIN DECOMPOSITION USING MULTILEVEL KWAY\n ------------------------------------------\n DOMAIN DECOMPOSITION OPTIMIZED FOR PARALLEL ARITHMETIC ON\n DOMAIN DECOMPOSITION : OPTIMIZED FOR SKYLAKE PROCESSOR\n      RIGID WALL DEFINITIONS \n      ---------------------- \n\n\n     RIGID WALL NUMBER. . . . .         1\n          RIGID WALL TYPE . . . . .         1\n          TYPE SLIDE/TIED/FRICTION.         2\n          NUMBER OF NODES . . . . .       236\n\n     INFINITE WALL CHARACTERISTICS\n          POINT M . . . . . . . . .  10.00000000000      10.00000000000      0.000000000000    \n          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000      1.000000000000    \n\n     COULOMB FRICTION CHARACTERISTICS\n          FRICTION COEFFICIENT . . .    0.2000    \n          FILTRATION FLAG. . . . . .         0\n          FILTRATION FACTOR. . . . .     1.000    \n\n     RIGID WALL NUMBER. . . . .         2\n          RIGID WALL TYPE . . . . .         1\n          TYPE SLIDE/TIED/FRICTION.         2\n          NUMBER OF NODES . . . . .       236\n          WALL NODE NUMBER. . . . .       237\n          WALL MASS . . . . . . . .    1.0000E-04\n          WALL X-VELOCITY . . . . .     0.000    \n          WALL Y-VELOCITY . . . . .     0.000    \n          WALL Z-VELOCITY . . . . .    -442.9    \n\n     INFINITE WALL CHARACTERISTICS\n          POINT M . . . . . . . . .  10.00000000000      10.00000000000      18.10000000000    \n          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000     -1.000000000000    \n\n     COULOMB FRICTION CHARACTERISTICS\n          FRICTION COEFFICIENT . . .    0.2000    \n          FILTRATION FLAG. . . . . .         0\n          FILTRATION FACTOR. . . . .     1.000    \n\n\n\n TRIANGULAR SHELL GROUP         1 VECTORIZATION CODE =   14\n TRIANGULAR SHELL GROUP         2 VECTORIZATION CODE =   14\n TRIANGULAR SHELL GROUP         3 VECTORIZATION CODE =   14\n\n\nPART MASS & INERTIA\n-------------------\n\n\nPART :          1, Specimen\n            Mass             Ixx             Iyy             Izz             Ixy             Iyz             Izx\n  5.22189483E-07  3.27453671E-05  3.26731861E-05  3.59564221E-05 -1.56428813E-07 -7.88642759E-08 -3.69722153E-07\n               X               Y               Z     Kin. Energy              Vx              Vy              Vz\n  9.88811771E+00  9.77316160E+00  9.22457551E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00\n\n\nPART ELEMENT/MATERIAL PARAMETER REVIEW:\n-----------------------\n\nPart id,name:         1 Specimen               Mat type:  36 Elm type: SHELL-3nodes           \n----\n   Ish3n  Ismstr   Idril     NPT    ITHK   IPLAS    IPOS\n      30       4       2       5       1       1       0\n--      hm        hf        hr        dm        dn\n    0.0000    0.0000    0.0000    0.0000    0.0001\n\n\n\n     TOTAL MASS AND MASS CENTER\n     --------------------------\n                     MASS                    X                    Y                    Z\n\n      1.0052218948299E-04   9.999418797412       9.998821627069       18.05389422624    \n\n\n     TOTAL INERTIA\n     -------------\n                      IXX                  IYY                  IZZ                  IXY                  IYZ                  IZX\n      7.3692928523057E-05  7.3600520036625E-05  3.5989654782975E-05 -1.6961271937822E-07 -1.1247202728777E-06 -8.8556412053409E-07\n\n\n\n      ADDED NODAL NON-STRUCTURAL MASSES \n     -----------------------------------\n\n      TOTAL ADDED MASS =   0.000000000000    \n\n\n\n\n     TOTAL ADDED NON-STRUCTURAL INERTIA\n     ------------------\n\n      TOTAL ADDED INERTIA =   0.000000000000    \n\n\n\n         TRIANGULAR SHELL ELEMENTS TIME STEP\n         ------------------------\n\n      TIME STEP       ELEMENT NUMBER\n  3.1777126020325E-07            368\n  3.2837650111225E-07            304\n  3.3759510504148E-07            355\n  3.3890542056192E-07             72\n  3.4548136980050E-07            308\n  4.1320988238263E-07            171\n  4.3442331658314E-07            184\n  4.3696660362643E-07            101\n  4.4090509988978E-07            121\n  4.4650650917065E-07            352\n  4.5367925757514E-07             93\n  4.6237185626987E-07            329\n  4.7456524989511E-07            107\n  5.0214513150847E-07             80\n  5.1325057543481E-07             91\n  5.2454344851145E-07            269\n  5.4197552531102E-07            118\n  5.6011844861853E-07            109\n  5.6818699796133E-07            256\n  5.7006184583504E-07            133\n\n\n         NODAL TIME STEP (estimation)\n         ---------------\n\n      TIME STEP       NODE NUMBER\n   34570.44880613                203\n   38218.83910111                205\n   93483.85060396                202\n   107267.9334884                 92\n   113175.8075451                 54\n   115230.0026360                207\n   143141.6490246                 66\n   162403.8459435                171\n   183759.0203054                 58\n   184194.7446129                 85\n   185485.6672392                 63\n   188457.7945948                 94\n   194729.1848359                177\n   196046.0820270                235\n   202638.6343332                 91\n   209149.6628929                 73\n   209182.1292986                199\n   229643.4750748                180\n   243964.0844785                  7\n   244752.4679984                103\n   251636.9742020                 28\n   253445.0171997                127\n   278602.9150502                201\n   284607.0421684                 90\n   284921.9557407                 98\n   288961.6639171                 95\n   300381.6903526                121\n   300994.0626663                122\n   303708.6664668                 29\n   312369.0233580                212\n   316536.3187880                126\n   334487.3298531                 52\n   338384.2842082                 13\n   339172.0368481                 30\n   339580.4631719                 53\n   343682.8987493                 97\n   344623.8170680                 75\n   354396.4292478                232\n   357309.8589570                 23\n   379695.0229531                 15\n   388924.0783921                236\n   391836.6000706                128\n   400671.6862441                227\n   405431.2666968                170\n   406647.4103299                 31\n   406835.7613003                 77\n   407886.1677164                 89\n   411416.9906643                 79\n   421305.0770415                179\n   422957.8200227                173\n   423785.8844799                206\n   436182.2463558                153\n   437610.0615112                 43\n   438662.4426496                151\n   439733.7205274                 96\n   439902.8296727                 11\n   444971.2082080                 57\n   447040.1839971                233\n   447932.9354381                188\n   450884.5009834                 32\n   460087.3841098                176\n   461496.1462885                187\n   466843.4447525                124\n   469892.4703790                191\n   471286.7553859                195\n   474097.2638590                 18\n   475077.8764653                 68\n   475356.4753033                 69\n   478684.7205941                 41\n   483439.1236812                 59\n   485750.4750255                102\n   485882.8403901                 14\n   486594.4159454                231\n   486754.0873775                 78\n   488671.3710642                 45\n   492547.0467710                158\n   501346.3078502                185\n   502836.2812276                226\n   508558.3958175                211\n   510049.0632841                 55\n   515587.6945926                 99\n   515806.5120631                129\n   516438.1815331                139\n   519467.7186453                 60\n   523531.8087877                223\n   523709.4257389                150\n   525384.3804402                100\n   530581.8326844                194\n   531294.5887891                130\n   532663.4250288                 70\n   534459.0531720                 40\n   536481.7437523                189\n   536725.6727923                209\n   541629.6217550                196\n   543939.9888725                204\n   544210.0615568                131\n   544246.7419598                 93\n   547837.6815326                 82\n   548158.3807665                 12\n   549127.0521705                234\n\n\n         NODAL TIME STEP DISTRIBUTION \n         ----------------------------\n\n\n            % OF NODES\n                   ^\n                   |                                                            \n          10.549 --|                                                     #      \n                   |                                                     #      \n                   |                                                     #      \n                   |                                                     #      \n                   |                                                     #      \n                   |                                       #             #      \n                   |                                       #      #      #      \n                   |                                       #   #  #      #      \n                   |                                       #   #  #      #  #   \n                   |                                    #  #   #  #      #  #   \n                   |                                    #  #   #  #      #  #   \n                   |                                    #  #   #  #      #  #   \n                   |                                 #  #  #   #  #      #  #   \n                   |                                 #  #  #   #  #  #   #  #   \n                   |                              #  #  #  #   #  #  #   #  #   \n                   |                              #  #  #  #   #  #  #   #  #   \n                   |                    #         #  #  #  #   #  #  #   #  #   \n                   |                    #  #      #  #  #  #   #  #  #   #  #   \n                   |             #      #  #      #  #  #  #   #  #  #   #  #   \n                   |          #  #      #  #      #  #  #  #   #  #  #   #  #   \n                   |          #  #   #  #  #  #   #  #  #  #   #  #  #   #  #   \n                   |   #      #  #   #  #  #  #   #  #  #  #   #  #  #   #  #   \n           0.000 --|#  #   #  #  #   #  #  #  #   #  #  #  #   #  #  #   #  # # \n                    -------------------------------------------------------------> NODAL TIME STEP\n                    |                                                          |\n                3.457E+04                                                  7.490E+05\n  \n  \n\nWARNING ID :    312\n** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL\nDESCRIPTION :  \n    236 INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL\n                                             \n                                             \n SUMMARY OF POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS :\n -----------------------------------------------------\n                                  \n - POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS BETWEEN\n     SEVERAL RIGID WALLS\n                                             \n                                             \n\n \n    STARTER STORAGE \n    --------------- \n \n    STARTER MEMORY USAGE        149 MB\n\n\n     LOCAL ENGINE STORAGE EVALUATION FOR SPMD PROCESSOR     1\n     --------------------------------------------------------\n        RESTART FILE SIZE         1 MB\n\n\n     RESTART FILES impact_0000 WRITTEN\n     -------------\n\n  \n------------------------------------------------------------------------\n  \n                   ** COMPUTE TIME INFORMATION **\n  \n EXECUTION STARTED      :      2026/10/19  11:37:19\n EXECUTION COMPLETED    :      2026/10/19  11:37:19\n  \n ELAPSED TIME...........=          0.18 s\n                               00:00:00\n  \n------------------------------------------------------------------------\n\n\n\n     TERMINATION WITH WARNING           \n     ------------------                                                                  \n\n\n------------------------------------------------------------------------------------------------------------------------\n|            ERROR(S) SUMMARY                               |             WARNING(S) SUMMARY                           |\n------------------------------------------------------------------------------------------------------------------------\n|                                                           |                                                          |\n|                                                           |  --- KINEMATIC CONDITIONS                   1 WARNING(S) |\n|                                                           |       |                                                  |\n|                                                           |       |                                                  |\n|                                                           |       |---     1 WARNING ID :          312               |\n|                                                           |       | ** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL    |\n|                                                           |       |                                                  |\n|                                                           |                                                          |\n|                                                           |                                                          |\n------------------------------------------------------------------------------------------------------------------------\n\n\n\n\n              0 ERROR(S)            \n              1 WARNING(S)          \n\n\n",
+      "size_bytes": 27480,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/impact_0000.out"
+    },
+    {
+      "name": "impact_0001.out",
+      "text": " impact_0001.out\n************************************************************************\n**                                                                    **\n**                                                                    **\n**                         OpenCourant Engine                         **\n**                                                                    **\n**            Non-linear Finite Element Analysis Software             **\n**                                                                    **\n**                                                                    **\n**                                                                    **\n**                    Linux 64 bits, GNU compiler                     **\n**                      Double Precision Version                      **\n**                                                                    **\n**                                                                    **\n** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **\n************************************************************************\n** OpenCourant Software                                               **\n** COPYRIGHT (C) 2026 Siemens                                         **\n** Licensed under GNU Affero General Public License.                  **\n** See License file.                                                  **\n************************************************************************\n \n NUMBER OF SPMD DOMAINS           1\n NUMBER OF THREADS PER DOMAIN    16\n NUMBER OF HMPP PROCESSES        16\n  \n COMPUTATION HARDWARE DESCRIPTION\n  \n HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY\n alankar   AMD EPYC 9335 32-Core Processor (x86_64), 2202 MHz, 257436 MB RAM,  61035 MB swap\n  \n STACKSIZE  . . . . . . . . . . . . . . . . . . . . 8 MB\n THREAD STACKSIZE . . . . . . . . . . . . . . . . . 0 MB\n \n************************************************************************\n\n\n impactD01                                                                       \n\n\n FINAL TIME . . . . . . . . . . . . . . . . . . .  0.2500000E-02\n\n TIME INTERVAL FOR TIME HISTORY PLOTS . . . . . .  0.4166667E-05\n\n TIME STEP SCALE FACTOR . . . . . . . . . . . . .  0.3000000    \n\n MINIMUM TIME STEP  . . . . . . . . . . . . . . .   0.000000    \n\n\n BRICK TIME STEP SCALE FACTOR . . . . . . . . . .  0.3000000    \n BRICK MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    \n MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE BRICK)     1\n\n QUAD TIME STEP SCALE FACTOR. . . . . . . . . . .  0.3000000    \n QUAD MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    \n MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE QUAD).     1\n\n SHELL TIME STEP SCALE FACTOR . . . . . . . . . .  0.3000000    \n SHELL MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    \n MIN. TIME FLAG (1:STOP, 2:DELETE, 3:SMALL STRAIN)    2\n\n TRUSS TIME STEP SCALE FACTOR . . . . . . . . . .  0.3000000    \n TRUSS MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    \n MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0\n\n BEAM TIME STEP SCALE FACTOR. . . . . . . . . . .  0.3000000    \n BEAM MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    \n MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0\n\n SPRING TIME STEP SCALE FACTOR. . . . . . . . . .  0.3000000    \n SPRING MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    \n MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0\n\n AIRBAG TIME STEP SCALE FACTOR. . . . . . . . . .  0.3000000    \n AIRBAG MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    \n MIN. TIME FLAG (1:STOP). . . . . . . . . . . . .     0\n\n CONTACT TIME STEP SCALE FACTOR . . . . . . . . .  0.3000000    \n CONTACT MINIMUM TIME STEP. . . . . . . . . . . .   0.000000    \n MIN. TIME FLAG(1:STOP, 2:REMOVE NODE FROM INTERF)    0\n\n PRINTOUT CYCLE FREQUENCY . . . . . . . . . . . . -1000\n\n RESTART CYCLE FREQUENCY. . . . . . . . . . . . .   10000000\n\n MAXIMUM RESTART WRITE BEFORE OVERWRITE . . . . .     0\n\n INVERS: INPUT DECK VERSION . . . . . . . . . . .  2026\n ITTYP : FLAG FOR TYPE OF T-FILE. . . . . . . . .     4\n\n INITIAL TIME STEP. . . . . . . . . . . . . . . .   0.000000    \n MAXIMUM TIME STEP. . . . . . . . . . . . . . . .  0.1000000E+21\n\n PARALLEL ARITHMETIC ON\n NUMBER OF INTERFACES TO BE ELIMINATED. . . . . .        0\n\n NUMBER OF PARTS TO BE ELIMINATED . . . . . . . .        0\n\n NUMBER OF SOLID  ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF QUAD   ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF SHELL  ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF TRUSS  ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF BEAM   ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF SPRING ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF SH_3N  ELEMENT BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF  SPH PARTICLES BLOCKS TO BE ELIMINATED        0\n\n NUMBER OF RIGID LINKS. . . . . . . . . . . . . .        0\n\n NUMBER OF NEW BOUNDARY CONDITIONS. . . . . . . .        0\n\n\n TIME FOR FIRST ANIMATION-FILE PLOT . . . . . . .   0.000000    \n TIME INTERVAL FOR ANIMATION-FILE PLOTS . . . . .  0.3125000E-03\n TIME TO STOP ANIMATION-FILE PLOTS. . . . . . . .  0.1000000E+21\n SENSOR FOR ANIMATION-FILE PLOTS. . . . . . . . .          0\n TIME INTERVAL FOR SENSOR ANIMATION-FILE PLOTS. .   0.000000    \n\n VARIABLE SAVED ON ANIMATION FILES (1: YES) :\n      PLASTIC STRAIN. . . . . .     0\n      DENSITY     (SOLID ONLY).     0\n      SPECIFIC ENERGY . . . . .     0\n      HOURGLASS ENERGY. . . . .     0\n      TEMPERATURE (SOLID ONLY).     0\n      THICKNESS   (SHELL ONLY).     0\n      PRESSURE    (SOLID ONLY).     0\n      VON MISES . . . . . . . .     0\n      TURBULENT ENERGY (FLUID).     0\n      TURBULENT VISCOSITY(FLUID)    0\n      VORTICITY (FLUID) . . . .     0\n NODAL VALUES SAVED ON ANIMATION FILES (1: YES) :\n      PRESSURE. . . . . . . . .     0\n      DENSITY . . . . . . . . .     0\n      TEMPERATURE . . . . . . .     0\n VECTOR SAVED ON ANIMATION FILES (1: YES) :\n      VELOCITY VECTOR . . . . .     1\n      DISPLACEMENT VECTOR . . .     1\n      ACCELERATION VECTOR . . .     0\n      CONTACT FORCES. . . . . .     1\n      INTERNAL FORCES . . . . .     0\n      EXTERNAL FORCES . . . . .     0\n      SECTION RBY RWALL FORCES.     0\n      ROTATIONAL VELOCITY VECTOR    0\n      CONTACT PRESSURE (VECTORS)    0\n SHELL TENSOR SAVED ON ANIMATION FILES (1: YES) :\n      MEMBRANE STRESS . . . . .     0\n      BENDING STRESS(MOMENT/T^2)    0\n      UPPER LAYER STRESS. . . .     0\n      LOWER LAYER STRESS. . . .     0\n      MEMBRANE STRAIN . . . . .     0\n      CURVATURE . . . . . . . .     0\n      UPPER LAYER STRAIN. . . .     0\n      LOWER LAYER STRAIN. . . .     0\n NODAL MASS SAVED ON ANIMATION FILES (1: YES) :    0\n KEEP DELETED ELEMENT (1: YES) :    0\n\n\n 19/10/2026\n   CYCLE    TIME      TIME-STEP  ELEMENT          ERROR  I-ENERGY    K-ENERGY T  K-ENERGY R  EXT-WORK     MAS.ERR     TOTAL MASS  MASS ADDED\n       0   0.000      0.9532E-07 SH_3N        368   0.0%   0.000       9.810       0.000       0.000       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA001 WRITTEN\n    1000  0.9532E-04  0.9532E-07 SH_3N        368   0.0%   0.000       9.810       0.000       0.000       0.000      0.1005E-03   0.000    \n    2000  0.1906E-03  0.9532E-07 SH_3N        368   0.0%   0.000       9.810       0.000       0.000       0.000      0.1005E-03   0.000    \n    3000  0.2860E-03  0.9533E-07 SH_3N        368   0.0%  0.1072       9.672      0.7117E-02 -0.2452E-01   0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA002 WRITTEN\n    4000  0.3813E-03  0.9534E-07 SH_3N        368   0.0%  0.5795       9.114      0.6517E-02 -0.1108       0.000      0.1005E-03   0.000    \n    5000  0.4766E-03  0.9532E-07 SH_3N        368   0.0%   1.436       8.131      0.6654E-02 -0.2377       0.000      0.1005E-03   0.000    \n    6000  0.5719E-03  0.9531E-07 SH_3N        368   0.0%   2.559       6.843      0.6794E-02 -0.4032       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA003 WRITTEN\n    7000  0.6673E-03  0.9531E-07 SH_3N        368   0.0%   3.804       5.388      0.6626E-02 -0.6141       0.000      0.1005E-03   0.000    \n    8000  0.7626E-03  0.9532E-07 SH_3N        368   0.0%   5.088       3.905      0.6335E-02 -0.8141       0.000      0.1005E-03   0.000    \n    9000  0.8579E-03  0.9533E-07 SH_3N        368   0.0%   6.283       2.526      0.5965E-02 -0.9981       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA004 WRITTEN\n   10000  0.9532E-03  0.9533E-07 SH_3N        368   0.0%   7.247       1.369      0.6114E-02  -1.191       0.000      0.1005E-03   0.000    \n   11000  0.1049E-02  0.9532E-07 SH_3N        368   0.0%   7.996      0.5303      0.5185E-02  -1.282       0.000      0.1005E-03   0.000    \n   12000  0.1144E-02  0.9531E-07 SH_3N        368   0.0%   8.368      0.7472E-01  0.5006E-02  -1.365       0.000      0.1005E-03   0.000    \n   13000  0.1239E-02  0.9532E-07 SH_3N        368   0.0%   8.387      0.3692E-01  0.4550E-02  -1.385       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA005 WRITTEN\n   14000  0.1335E-02  0.9533E-07 SH_3N        368   0.0%   8.010      0.4106      0.4118E-02  -1.387       0.000      0.1005E-03   0.000    \n   15000  0.1430E-02  0.9533E-07 SH_3N        368   0.0%   7.280       1.135      0.4591E-02  -1.392       0.000      0.1005E-03   0.000    \n   16000  0.1525E-02  0.9533E-07 SH_3N        368   0.0%   6.290       2.107      0.4702E-02  -1.410       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA006 WRITTEN\n   17000  0.1620E-02  0.9532E-07 SH_3N        368   0.0%   5.139       3.204      0.5031E-02  -1.464       0.000      0.1005E-03   0.000    \n   18000  0.1716E-02  0.9532E-07 SH_3N        368   0.0%   3.920       4.322      0.6574E-02  -1.563       0.000      0.1005E-03   0.000    \n   19000  0.1811E-02  0.9532E-07 SH_3N        368   0.0%   2.775       5.357      0.6070E-02  -1.674       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA007 WRITTEN\n   20000  0.1906E-02  0.9533E-07 SH_3N        368   0.0%   1.767       6.235      0.6688E-02  -1.803       0.000      0.1005E-03   0.000    \n   21000  0.2002E-02  0.9533E-07 SH_3N        368   0.0%  0.9426       6.924      0.7868E-02  -1.938       0.000      0.1005E-03   0.000    \n   22000  0.2097E-02  0.9532E-07 SH_3N        368   0.0%  0.3777       7.381      0.7907E-02  -2.045       0.000      0.1005E-03   0.000    \n     ANIMATION FILE: impactA008 WRITTEN\n   23000  0.2192E-02  0.9532E-07 SH_3N        368   0.0%  0.7000E-01   7.618      0.7342E-02  -2.117       0.000      0.1005E-03   0.000    \n   24000  0.2288E-02  0.9533E-07 SH_3N        368   0.0%  0.3741E-01   7.640      0.7076E-02  -2.128       0.000      0.1005E-03   0.000    \n   25000  0.2383E-02  0.9533E-07 SH_3N        368   0.0%  0.3719E-01   7.640      0.6930E-02  -2.129       0.000      0.1005E-03   0.000    \n   26000  0.2478E-02  0.9532E-07 SH_3N        368   0.0%  0.3852E-01   7.639      0.6834E-02  -2.129       0.000      0.1005E-03   0.000    \n\n     RESTART FILES: impact_0001_[0001-0001].rst WRITTEN\n     -------------\n\n     ANIMATION FILE: impactA009 WRITTEN\n  \n                           ** CPU USER TIME **\n  \n  \n                        ** SUMMARY **\n  \n #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    \n   1   .4095E+02 .2612E+02 .3403E+02 .2329E+02 .8219E+00 .2059E+02 .1663E+03\n  \n \n                   ** CUMULATIVE CPU TIME SUMMARY **\n  \n CONTACT SORTING.............: .0000E+00     0.00 % \n CONTACT FORCES..............: .1287E+00     0.08 % \n ELEMENT FORCES..............: .4095E+02    24.62 % \n KINEMATIC COND..............: .2612E+02    15.71 % \n INTEGRATION.................: .3403E+02    20.46 % \n ASSEMBLING..................: .2059E+02    12.38 % \n OTHERS (including I/O)......: .4451E+02    26.76 % \n TOTAL.......................: .1663E+03   100.00 % \n  \n  \n                           ** ELAPSED TIME **\n  \n  \n                        ** SUMMARY **\n  \n #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    \n   1   .2550E+01 .1622E+01 .2202E+01 .1514E+01 .4749E-01 .1248E+01 .1046E+02\n  \n                   ** MEMORY USAGE STATISTICS **\n  \n TOTAL MEMORY USED .........................:      112 MB\n MAXIMUM MEMORY PER PROCESSOR...............:      112 MB\n MINIMUM MEMORY PER PROCESSOR...............:      112 MB\n AVERAGE MEMORY PER PROCESSOR...............:      112 MB\n  \n                   ** DISK USAGE STATISTICS **\n  \n TOTAL DISK SPACE USED .....................:          1 MB\n ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB\n RESTART FILE SIZE .........................:          1 MB\n  \n                   ** COMPUTE TIME INFORMATION **\n                        ** CURRENT ENGINE **\n  \n EXECUTION STARTED .........................:      2026/10/19  11:37:19\n EXECUTION COMPLETED .......................:      2026/10/19  11:37:29\n  \n ELAPSED TIME     =         10.47 s\n                          0:00:10\n\n\n\n     NORMAL TERMINATION      \n\n\n\n     TOTAL NUMBER OF CYCLES  :   26228\n\n  \n                   ** COMPUTE RUNTIME INFORMATION SUMMARY **\n  \n        STARTER RUNTIME =          0.18s (00:00:00)\n # 001   ENGINE RUNTIME =         10.47s (00:00:10)\n ------------------------------ \n STARTER+ENGINE RUNTIME =         10.64s (00:00:10)\n  \n",
+      "size_bytes": 13313,
+      "truncated": false,
+      "download": "/api/runs/fb293f735124/artifacts/impact_0001.out"
+    }
+  ],
+  "outputs": {
+    "node_count": 236,
+    "triangle_count": 368,
+    "vtk_files_written": 9,
+    "history_available": true,
+    "report_available": false
+  },
+  "error": null,
+  "request": {
+    "name": "Four-run_tiny_PLA_cushion_-_agen_c0259d08_trial_04",
+    "test_type": "impact",
+    "loading_axis": "z",
+    "contact": {
+      "platen_friction": 0.2,
+      "self_friction": 0.2,
+      "self_contact": false
+    },
+    "numerics": {
+      "shell_damping": 0.0001,
+      "contact_damping": 0.05
+    },
+    "time_step_scale": 0.3,
+    "history_intervals": 600,
+    "animation_intervals": 8,
+    "schema_version": 2,
+    "specimen": {
+      "topology": "gyroid",
+      "dimensions_mm": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "samples_per_cell": 6,
+      "shell_wall_thickness_mm": 0.35
+    },
+    "material": {
+      "name": "PLA_ASSUMED_UNCALIBRATED",
+      "model": "elastoplastic",
+      "density_kg_m3": 1240.0,
+      "youngs_modulus_mpa": 3000.0,
+      "poissons_ratio": 0.36,
+      "plastic_curve": [
+        [
+          0.0,
+          52.0
+        ],
+        [
+          0.02,
+          55.0
+        ],
+        [
+          1.0,
+          55.0
+        ]
+      ],
+      "id": "custom"
+    },
+    "impact": {
+      "impactor_mass_kg": 0.1,
+      "initial_gap_mm": 0.1,
+      "duration_s": 0.0025,
+      "drop_height_mm": 10.0
+    },
+    "compression": {
+      "displacement_mm": 1.0,
+      "duration_s": 0.04,
+      "hold_duration_s": 0.01,
+      "platen_mass_kg": 1.0
+    }
+  },
+  "cancellation_reason": null,
+  "worker_stopped": false,
+  "updated_at": "2026-10-19T06:07:30.056116+00:00"
+}

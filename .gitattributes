@@ -12,6 +12,7 @@
 *.vtk text eol=lf
 *_TITLES text eol=lf
 *.ps1 text eol=crlf
+*.sh text eol=lf
 *.ipynb text eol=lf
 *.pdf binary
 *.png binary
@@ -22,3 +23,9 @@ results/** -whitespace
 legacy/** -whitespace
 # Validation downloads are SHA-256 verified; preserve their exact native bytes.
 results/validation_20261016/** -text
+# Published experiment evidence includes hashes of the original downloaded bytes.
+web/guides/experiment-1/** -text
+# Curated research/report bundles contain SHA-256 manifests of original bytes.
+results/** -text
+reports/** -text -whitespace
+web/guides/experiment-1/** -whitespace

@@ -1,0 +1,352 @@
+{
+  "chat_url": "http://localhost:8876/agent?chat=692670ebddb7",
+  "campaign_id": "1bb5201e32c0",
+  "status": "completed",
+  "reason": "Agent stopped: The seven-run budget has been exhausted with all simulations completed and recorded. The study objective was to demonstrate the workflow and find a design minimizing peak force within constraints, which has been achieved. No further simulations are required or permitted by the budget.",
+  "elapsed_active_seconds": 227.42916890000924,
+  "wall_seconds_until_terminal_status": 242.46,
+  "human_interventions": 0,
+  "attempts": 7,
+  "completed_solver_runs": 7,
+  "failed_before_solver": 0,
+  "all_attempts_in_archive": true,
+  "all_exact_requests_verified": true,
+  "all_mesh_caps_respected": true,
+  "all_scientific_settings_fixed": true,
+  "all_model_authored": true,
+  "notebook_saved": true,
+  "tools_used": [
+    "finish_study",
+    "preview_configuration",
+    "propose_experiment",
+    "read_reference",
+    "validate_mesh",
+    "write_notebook"
+  ],
+  "ui": {
+    "rendered_attempts": 7,
+    "inline_force_history_svgs": 7,
+    "model_plot_artifacts": 0,
+    "agent_action_sections": 7,
+    "terminal_has_logs": true,
+    "terminal_hides": true,
+    "reload_preserves_attempts": true,
+    "horizontal_overflow": false,
+    "browser_errors": []
+  },
+  "rows": [
+    {
+      "attempt": 1,
+      "run_id": "516de585ac4d",
+      "status": "completed",
+      "topology": "gyroid",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 236,
+      "triangles": 368,
+      "peak_force_n": 1826.527,
+      "compression_mm": 0.9930730000000001,
+      "mass_kg": 0.01552442,
+      "worker_seconds": 21.634242289001122,
+      "engine_seconds": 21.098569503985345,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 2,
+      "run_id": "47dce7ca79ee",
+      "status": "completed",
+      "topology": "diamond",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 294,
+      "triangles": 464,
+      "peak_force_n": 3204.983,
+      "compression_mm": 0.5988420000000001,
+      "mass_kg": 0.01991035,
+      "worker_seconds": 28.509777526021935,
+      "engine_seconds": 27.933334017987363,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 3,
+      "run_id": "2bb751e76568",
+      "status": "completed",
+      "topology": "primitive",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        0.8
+      ],
+      "nodes": 166,
+      "triangles": 264,
+      "peak_force_n": 645.9507,
+      "compression_mm": 2.713932,
+      "mass_kg": 0.01157439,
+      "worker_seconds": 16.38769627700094,
+      "engine_seconds": 15.86658485897351,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 4,
+      "run_id": "181f2d98a7b6",
+      "status": "completed",
+      "topology": "primitive",
+      "wall_mm": 2.0,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        0.8
+      ],
+      "nodes": 166,
+      "triangles": 264,
+      "peak_force_n": 954.0444,
+      "compression_mm": 1.924302,
+      "mass_kg": 0.014900549999999999,
+      "worker_seconds": 17.331121767056175,
+      "engine_seconds": 16.85057502798736,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 5,
+      "run_id": "2eb5cac0be5e",
+      "status": "completed",
+      "topology": "gyroid",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        45.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 236,
+      "triangles": 368,
+      "peak_force_n": 1756.837,
+      "compression_mm": 1.03185,
+      "mass_kg": 0.01448658,
+      "worker_seconds": 21.75516649207566,
+      "engine_seconds": 21.15148063597735,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 6,
+      "run_id": "1d23a7e206e2",
+      "status": "completed",
+      "topology": "primitive",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        45.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        0.8
+      ],
+      "nodes": 166,
+      "triangles": 264,
+      "peak_force_n": 638.1623,
+      "compression_mm": 2.756267,
+      "mass_kg": 0.01081421,
+      "worker_seconds": 17.444076585001312,
+      "engine_seconds": 16.720389613998123,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 7,
+      "run_id": "0595275fc2e2",
+      "status": "completed",
+      "topology": "primitive",
+      "wall_mm": 1.7,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        45.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        0.8
+      ],
+      "nodes": 166,
+      "triangles": 264,
+      "peak_force_n": 738.0154,
+      "compression_mm": 2.436437,
+      "mass_kg": 0.01183363,
+      "worker_seconds": 17.233130428940058,
+      "engine_seconds": 16.549826973932795,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    }
+  ],
+  "missing_artifacts": [],
+  "findings": [
+    "The same Primitive projection failure was caught before job submission; the model read the failure guide, changed phase and successfully solved Primitive without a replacement-design controller.",
+    "Three incomplete change declarations were returned to the model and corrected without intervention; no mismatched declaration was admitted.",
+    "All seven solver jobs completed; all material/loading/numerical settings remained fixed and all counts were within 600/1000.",
+    "Every successor used hash-verified validated mesh reuse. Each saved request and preflight hash matched actual execution.",
+    "The model wrote a final notebook and correctly identified the lowest-force tested design meeting the stated compression/mass constraints.",
+    "The model still omitted the requested plot_histories and study_report tool calls. Seven built-in inline histories and the generated factual ledger remain available.",
+    "It did not update the notebook after every result and made some overgeneralised physical interpretations; raw measurements remain authoritative.",
+    "All runs have unavailable convergence evidence; this coarse test establishes workflow operation, not engineering accuracy.",
+    "Separate read-only tool test produced the seven-run chart and retrieved study_report without new jobs, but its prose contradicted itself on the best feasible run and introduced an unrequested force target. The original study selected Run 7 correctly."
+  ],
+  "best_run_id": "0595275fc2e2",
+  "objective_improvement_percent": 59.59460768989454,
+  "outcome": "seven_solver_runs_completed_autonomously_with_recovery; reporting_omissions_remain",
+  "full_validation_failure_count": 1,
+  "validation_recovery_without_intervention": true,
+  "rejected_incomplete_parameter_declarations": 3,
+  "mesh_reuse": [
+    {
+      "attempt": 1,
+      "reuse": null
+    },
+    {
+      "attempt": 2,
+      "reuse": {
+        "validation_id": "4f1682ea52bab68969af479fb0fac777be0e74fb4ce8e30cf49f2685a22eef2d",
+        "mesh_sha256": "36db5fac7f277dce536575e97ccec690048d0b2f02fc1bc24d91884d6c0982e9"
+      }
+    },
+    {
+      "attempt": 3,
+      "reuse": {
+        "validation_id": "ed1bccfe0b903f04e6ec76c41d607454db48bbe0cc5bc7c168e30dfb957c9e89",
+        "mesh_sha256": "9de9cc1d5c3676ec744b0f55e986b444df19c99425982c523e2019d5f2dc4543"
+      }
+    },
+    {
+      "attempt": 4,
+      "reuse": {
+        "validation_id": "6efd7722e190e347a19f9678376072e5a91ecd43460a8870e28d8f34f769b3f0",
+        "mesh_sha256": "5061b49b4e964923c1f2ef056944afdcceceaadf14e5ad3209d14ac61b8e0ea7"
+      }
+    },
+    {
+      "attempt": 5,
+      "reuse": {
+        "validation_id": "dfd5f399d3b064b0eed2a4b99a8c20ed0539551c3593ec4e14c01b24d525ac95",
+        "mesh_sha256": "2b73d6b66eb09d1642bf5ff81b821c2f3537051f032064fe6b3018cd5899e160"
+      }
+    },
+    {
+      "attempt": 6,
+      "reuse": {
+        "validation_id": "ff97e40a8246f5aa8b2cdceb7fc1968fa29741ab6e4b326af5232fd4c3a0b7c7",
+        "mesh_sha256": "bc19828943a02ab0263d77b11693ffd8b1918482222adc7e1a3abc0639212ef5"
+      }
+    },
+    {
+      "attempt": 7,
+      "reuse": {
+        "validation_id": "f6478f55f362c4cf02c39b453678eaa0b9c7ee9d559d2749909e9c190d9e3979",
+        "mesh_sha256": "9d12917cf9d51f030da476bd09d85c0da84e712a26cb1a41a8d29bfdf16adef2"
+      }
+    }
+  ],
+  "all_successor_meshes_reused": true,
+  "validations": 9,
+  "all_available_numerical_screens_passed": true,
+  "generated_measurement_table_in_export": true,
+  "tests": {
+    "local_full_suite": 306,
+    "linux_focused_suite": 84
+  },
+  "read_only_followup": {
+    "turn_id": "6e256cddb949",
+    "seven_run_overlay_verified": true,
+    "study_report_tool_verified": true,
+    "native_jobs_unchanged": true,
+    "ranking_prose_inconsistent": true,
+    "note": "Autonomous study correctly selected Run 7. The separate read-only follow-up contradicted itself by labelling Run 4 best while acknowledging Run 7 is better and feasible. No original notebook was rewritten."
+  }
+}

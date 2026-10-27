@@ -1,0 +1,11 @@
+Native solver processes:
+  48187    8  799       00:13 /home/akshat/Agentic_Material_Design/.tools/OpenCourant/exec/engine_linux64_gf -i compression_0001.rad
+
+Thread configuration in native output:
+/home/akshat/Agentic_Material_Design/runs/web/ca01348dc50d/run/starter.log: .. STARTER RUNNING ON    8 THREADS
+
+Engine tail:
+ NC=    8000 T= 3.2742E-05 DT= 4.0927E-09 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=         10.99 s  REMAINING TIME=       3346.07 s
+ NC=    9000 T= 3.6835E-05 DT= 4.0927E-09 ERR=  0.0% DM/M= 0.0000E+00
+ ELAPSED TIME=         12.35 s  REMAINING TIME=       3339.40 s

@@ -1,0 +1,156 @@
+{
+  "purpose": "Seven autonomous small-mesh simulations for live UI/UX inspection",
+  "node_limit": 300,
+  "triangle_limit": 500,
+  "stages": [],
+  "import": {
+    "id": "aeef17a8668e",
+    "filename": "baseline.json",
+    "created_at": "2026-10-18T20:13:44.776858+00:00",
+    "format": "JSON configurations",
+    "content": "{\r\n  \"configurations\": [\r\n    {\r\n      \"schema_version\": 2,\r\n      \"name\": \"seven_run_ui_demo_baseline\",\r\n      \"test_type\": \"impact\",\r\n      \"specimen\": {\r\n        \"topology\": \"gyroid\",\r\n        \"dimensions_mm\": [\r\n          20,\r\n          20,\r\n          20\r\n        ],\r\n        \"cells_per_axis\": [\r\n          1,\r\n          1,\r\n          1\r\n        ],\r\n        \"samples_per_cell\": 6,\r\n        \"shell_wall_thickness_mm\": 0.5\r\n      },\r\n      \"material\": {\r\n        \"id\": \"pla_assumed\"\r\n      },\r\n      \"impact\": {\r\n        \"impactor_mass_kg\": 0.1,\r\n        \"drop_height_mm\": 10,\r\n        \"initial_gap_mm\": 0.1,\r\n        \"duration_s\": 0.002\r\n      },\r\n      \"time_step_scale\": 0.3,\r\n      \"history_intervals\": 500,\r\n      \"animation_intervals\": 12,\r\n      \"contact\": {\r\n        \"platen_friction\": 0.2,\r\n        \"self_friction\": 0.2,\r\n        \"self_contact\": false\r\n      }\r\n    }\r\n  ]\r\n}",
+    "sha256": "8af6a230cb2c7e144243f06cf51bf827cb369f2154892be884ea5b18d3824d40",
+    "cases": [
+      {
+        "schema_version": 2,
+        "name": "seven_run_ui_demo_baseline",
+        "test_type": "impact",
+        "specimen": {
+          "topology": "gyroid",
+          "dimensions_mm": [
+            20,
+            20,
+            20
+          ],
+          "cells_per_axis": [
+            1,
+            1,
+            1
+          ],
+          "samples_per_cell": 6,
+          "shell_wall_thickness_mm": 0.5
+        },
+        "material": {
+          "id": "pla_assumed"
+        },
+        "impact": {
+          "impactor_mass_kg": 0.1,
+          "drop_height_mm": 10,
+          "initial_gap_mm": 0.1,
+          "duration_s": 0.002
+        },
+        "time_step_scale": 0.3,
+        "history_intervals": 500,
+        "animation_intervals": 12,
+        "contact": {
+          "platen_friction": 0.2,
+          "self_friction": 0.2,
+          "self_contact": false
+        }
+      }
+    ],
+    "validations": [
+      {
+        "index": 0,
+        "valid": true,
+        "name": "seven_run_ui_demo_baseline",
+        "resolved": {
+          "schema_version": 2,
+          "name": "seven_run_ui_demo_baseline",
+          "test_type": "impact",
+          "loading_axis": "z",
+          "specimen": {
+            "topology": "gyroid",
+            "dimensions_mm": [
+              20.0,
+              20.0,
+              20.0
+            ],
+            "cells_per_axis": [
+              1,
+              1,
+              1
+            ],
+            "samples_per_cell": 6,
+            "phase_radians": [
+              0.2,
+              0.4,
+              1.0
+            ],
+            "sampling_grid_points": 343,
+            "shell_wall_thickness_mm": 0.5
+          },
+          "material": {
+            "name": "PLA_ASSUMED_UNCALIBRATED",
+            "model": "elastoplastic",
+            "density_kg_m3": 1240.0,
+            "youngs_modulus_mpa": 3000.0,
+            "poissons_ratio": 0.36,
+            "plastic_curve": [
+              [
+                0.0,
+                52.0
+              ],
+              [
+                0.02,
+                55.0
+              ],
+              [
+                1.0,
+                55.0
+              ]
+            ],
+            "id": "pla_assumed",
+            "calibration_status": "ASSUMED_UNCALIBRATED_NOT_EXPERIMENTALLY_VALIDATED",
+            "experimental_validation": false,
+            "source": "Project reference inputs; not an alloy certificate or measured printed-material curve"
+          },
+          "impact": {
+            "impactor_mass_kg": 0.1,
+            "drop_height_mm": 10.0,
+            "initial_gap_mm": 0.1,
+            "duration_s": 0.002,
+            "initial_velocity_mm_s": 442.944691807002,
+            "velocity_source": "equivalent_drop_height_gravity_off_during_solve"
+          },
+          "compression": {
+            "displacement_mm": 1.0,
+            "terminal_strain": 0.05,
+            "loading_duration_s": 0.04,
+            "hold_duration_s": 0.01,
+            "duration_s": 0.05,
+            "platen_mass_kg": 1.0
+          },
+          "contact": {
+            "platen_friction": 0.2,
+            "self_friction": 0.2,
+            "self_contact": false
+          },
+          "numerics": {
+            "shell_damping": 0.0001,
+            "contact_damping": 0.05
+          },
+          "time_step_scale": 0.3,
+          "history_intervals": 500,
+          "animation_intervals": 12,
+          "friction_coefficient": 0.2
+        }
+      }
+    ],
+    "notes": [],
+    "source_status": "User supplied; material/experimental claims are not independently verified"
+  },
+  "prompt": "Start an autonomous seven-simulation UI demonstration using the attached baseline.json configuration as the unchanged baseline first. My goal is to minimise peak_contact_force_n. Vary only specimen.shell_wall_thickness_mm over [0.44,0.46,0.48,0.50,0.52,0.54,0.56]. Use maximum_compression_mm <= 0.30 as an assumed demo constraint, not a validated safety limit. Run all seven distinct designs, including the baseline, unless the actual time budget or a genuine execution error stops the study. Do not set an early objective target. Use allow_incomplete as an explicitly exploratory numerical-quality policy; failed numerical checks must never qualify as best. Enforce my hard limits of 300 specimen nodes, 500 triangles and 16 requested animation frames per simulation. Never increase them or change the mesh to evade a limit. Keep all other attached inputs fixed, including the 20 mm one-cell specimen, 6 samples per cell, 2 ms duration, disabled self-contact, material and loading. After each completed solver run, review its actual measurements, choose the next untested allowed wall thickness, and explain the parameter change and reason in the chat experiment journal before starting it. Preserve all seven named saved runs, metrics, plots, logs, reviews and the best eligible tested design. Continue automatically within my selected execution limits without asking for further input. This is a workflow demonstration; do not browse or claim simulation accuracy, experimental validation or fracture safety.",
+  "execution_limits": {
+    "max_cases": 7,
+    "per_case_seconds": 120,
+    "total_seconds": 900,
+    "max_nodes": 300,
+    "max_triangles": 500,
+    "max_animation_frames": 16
+  },
+  "turn_id": "f26eac1990fd",
+  "session_id": "9f7bb58ed848",
+  "chat_url": "http://localhost:8876/agent?chat=9f7bb58ed848",
+  "campaign_id": "78d342df2de2"
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "nodes": 236,
+    "triangles": 368,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "nodes": 450,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "nodes": 448,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "nodes": 854,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "nodes": 454,
+    "triangles": 736,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "nodes": 864,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "nodes": 862,
+    "triangles": 1472,
+    "status": "passed"
+  },
+  {
+    "topology": "gyroid",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "nodes": 1640,
+    "triangles": 2944,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      1,
+      1,
+      1
+    ],
+    "nodes": 166,
+    "triangles": 264,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      1,
+      1,
+      2
+    ],
+    "nodes": 318,
+    "triangles": 528,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      1,
+      2,
+      1
+    ],
+    "nodes": 320,
+    "triangles": 528,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      1,
+      2,
+      2
+    ],
+    "nodes": 612,
+    "triangles": 1056,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      2,
+      1,
+      1
+    ],
+    "status": "failed",
+    "error": "Mesh projection residual is too large: 0.126019"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      2,
+      1,
+      2
+    ],
+    "nodes": 612,
+    "triangles": 1056,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      2,
+      2,
+      1
+    ],
+    "nodes": 616,
+    "triangles": 1056,
+    "status": "passed"
+  },
+  {
+    "topology": "primitive",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "nodes": 1176,
+    "triangles": 2112,
+    "status": "passed"
+  }
+]

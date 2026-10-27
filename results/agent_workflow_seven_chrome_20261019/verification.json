@@ -1,0 +1,482 @@
+{
+  "chat_url": "http://localhost:8876/agent?chat=a67c44903c38",
+  "campaign_id": "936891b2212c",
+  "status": "completed_with_failures",
+  "reason": "Agent stopped: Budget exhausted (7/7 simulations attempted). The Primitive topology appears incompatible with the current meshing constraints for the tested parameters, preventing further data collection on that specific geometry. The workflow demonstration is complete.",
+  "elapsed_active_seconds": 94.53850541089196,
+  "wall_seconds_until_terminal_status": 104.29,
+  "human_interventions": 0,
+  "attempts": 7,
+  "completed_solver_runs": 2,
+  "failed_before_solver": 5,
+  "all_attempts_in_archive": true,
+  "all_exact_requests_verified": true,
+  "all_mesh_caps_respected": true,
+  "all_scientific_settings_fixed": true,
+  "all_model_authored": true,
+  "notebook_saved": true,
+  "tools_used": [
+    "finish_study",
+    "preview_configuration",
+    "propose_experiment",
+    "read_reference",
+    "read_run"
+  ],
+  "ui": {
+    "rendered_attempts": 7,
+    "inline_force_history_svgs": 2,
+    "model_plot_artifacts": 0,
+    "agent_action_sections": 7,
+    "terminal_has_logs": true,
+    "terminal_hides": true,
+    "reload_preserves_attempts": true,
+    "horizontal_overflow": false,
+    "browser_errors": []
+  },
+  "rows": [
+    {
+      "attempt": 1,
+      "run_id": "7abffbfffa2e",
+      "status": "completed",
+      "topology": "gyroid",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 236,
+      "triangles": 368,
+      "peak_force_n": 1826.527,
+      "compression_mm": 0.9930730000000001,
+      "mass_kg": 0.01552442,
+      "worker_seconds": 21.44056499900762,
+      "engine_seconds": 20.701700299046934,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 2,
+      "run_id": "2f256816a948",
+      "status": "completed",
+      "topology": "diamond",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 294,
+      "triangles": 464,
+      "peak_force_n": 3204.983,
+      "compression_mm": 0.5988420000000001,
+      "mass_kg": 0.01991035,
+      "worker_seconds": 27.71580865699798,
+      "engine_seconds": 27.146903560962528,
+      "threads": 16,
+      "error": null,
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 3,
+      "run_id": "35c94ffb79b4",
+      "status": "failed",
+      "topology": "primitive",
+      "wall_mm": 1.5535520045,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 172,
+      "triangles": 272,
+      "peak_force_n": null,
+      "compression_mm": null,
+      "mass_kg": null,
+      "worker_seconds": 0.24242006207350641,
+      "engine_seconds": null,
+      "threads": null,
+      "error": "Mesh projection residual is too large: 0.132853",
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 4,
+      "run_id": "af52874985fd",
+      "status": "failed",
+      "topology": "primitive",
+      "wall_mm": 0.8,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 172,
+      "triangles": 272,
+      "peak_force_n": null,
+      "compression_mm": null,
+      "mass_kg": null,
+      "worker_seconds": 0.2420047939522192,
+      "engine_seconds": null,
+      "threads": null,
+      "error": "Mesh projection residual is too large: 0.132853",
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 5,
+      "run_id": "6e0ddb07b93b",
+      "status": "failed",
+      "topology": "primitive",
+      "wall_mm": 1.8,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 172,
+      "triangles": 272,
+      "peak_force_n": null,
+      "compression_mm": null,
+      "mass_kg": null,
+      "worker_seconds": 0.24886958696879447,
+      "engine_seconds": null,
+      "threads": null,
+      "error": "Mesh projection residual is too large: 0.132853",
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 6,
+      "run_id": "b78936acaea2",
+      "status": "failed",
+      "topology": "primitive",
+      "wall_mm": 0.8,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 172,
+      "triangles": 272,
+      "peak_force_n": null,
+      "compression_mm": null,
+      "mass_kg": null,
+      "worker_seconds": 0.256103347055614,
+      "engine_seconds": null,
+      "threads": null,
+      "error": "Mesh projection residual is too large: 0.132853",
+      "decision_source": "llm",
+      "setting_departures": []
+    },
+    {
+      "attempt": 7,
+      "run_id": "85aaba472c24",
+      "status": "failed",
+      "topology": "primitive",
+      "wall_mm": 1.2,
+      "dimensions_mm": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "phase_radians": [
+        0.2,
+        0.4,
+        1.0
+      ],
+      "nodes": 172,
+      "triangles": 272,
+      "peak_force_n": null,
+      "compression_mm": null,
+      "mass_kg": null,
+      "worker_seconds": 0.26364335394464433,
+      "engine_seconds": null,
+      "threads": null,
+      "error": "Mesh projection residual is too large: 0.132853",
+      "decision_source": "llm",
+      "setting_departures": []
+    }
+  ],
+  "missing_artifacts": [
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "case.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "mesh.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "metadata.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "summary.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "execution.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "history.csv",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "engine.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "35c94ffb79b4",
+      "artifact": "starter.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "case.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "mesh.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "metadata.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "summary.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "execution.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "history.csv",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "engine.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "af52874985fd",
+      "artifact": "starter.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "case.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "mesh.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "metadata.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "summary.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "execution.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "history.csv",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "engine.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "6e0ddb07b93b",
+      "artifact": "starter.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "case.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "mesh.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "metadata.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "summary.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "execution.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "history.csv",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "engine.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "b78936acaea2",
+      "artifact": "starter.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "case.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "mesh.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "metadata.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "summary.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "execution.json",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "history.csv",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "engine.log",
+      "http_status": 404
+    },
+    {
+      "run_id": "85aaba472c24",
+      "artifact": "starter.log",
+      "http_status": 404
+    }
+  ],
+  "findings": [
+    "Two solves completed, five Primitive requests failed during mesh projection; seven attempts were counted and execution stopped.",
+    "The model repeatedly changed thickness to address a midsurface projection failure; no effective recovery was demonstrated.",
+    "Attempt 6 rationale says 0.6 mm but the actual submitted request repeats 0.8 mm. Actual input is authoritative.",
+    "The model called count-only preview evidence a valid mesh, although quality audit was still pending.",
+    "No model plotting tools were called despite the instruction; built-in per-run history plots remain visible.",
+    "Final notebook omits requested detailed timing and numerical-check comparison; those values remain in saved machine records."
+  ],
+  "best_run_id": "7abffbfffa2e",
+  "objective_improvement_percent": 0.0,
+  "outcome": "partial_workflow_success_with_agent_quality_failures"
+}

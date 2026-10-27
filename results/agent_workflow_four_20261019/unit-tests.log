@@ -1,0 +1,107 @@
+C:\Users\AKSHAT\OneDrive\Desktop\DDP_Work\Agentic_Material_Design\.venv\Lib\site-packages\skimage\measure\_marching_cubes_lewiner.py:237: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  ar.shape = shape
+C:\Users\AKSHAT\OneDrive\Desktop\DDP_Work\Agentic_Material_Design\.venv\Lib\site-packages\skimage\measure\_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  faces.shape = -1, 3
+127.0.0.1 - - [19/Oct/2026 11:41:03] "POST /api/agent/imports HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:03] "POST /api/agent/imports HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:41:03] "POST /api/agent/campaigns HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:03] "POST /api/agent/campaigns/f7430f3aef74/approve HTTP/1.1" 400 -
+C:\Users\AKSHAT\OneDrive\Desktop\DDP_Work\Agentic_Material_Design\.venv\Lib\site-packages\skimage\measure\_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  faces.shape = -1, 3
+127.0.0.1 - - [19/Oct/2026 11:41:25] "GET /api/agent/turns/26cd773028a9/stream HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:25] "GET /api/agent/turns/26cd773028a9/stream HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:25] "GET /api/agent/turns/26cd773028a9/stream HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:25] "GET /api/agent/turns/26cd773028a9/stream HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/c81639109724/cancel HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/38c1a44ac6ec/cancel HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/38c1a44ac6ec/cancel HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/38c1a44ac6ec/cancel HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/38c1a44ac6ec/cancel HTTP/1.1" 409 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/38c1a44ac6ec/cancel HTTP/1.1" 409 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/readonly/cancel HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/000000000000/cancel HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/64a61fe861f6/cancel HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/64a61fe861f6/cancel HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/6d40c52799d8/solve HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:41:38] "POST /api/runs/6d40c52799d8/cancel HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:41:39] "GET /api/runs/6d40c52799d8/progress HTTP/1.1" 200 -
+C:\Users\AKSHAT\OneDrive\Desktop\DDP_Work\Agentic_Material_Design\.venv\Lib\site-packages\skimage\measure\_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  faces.shape = -1, 3
+127.0.0.1 - - [19/Oct/2026 11:41:42] "GET /api/validation/artifacts/history.csv HTTP/1.1" 409 -
+127.0.0.1 - - [19/Oct/2026 11:41:42] "GET /guide/validation HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:42] "GET /api/validation HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:42] "GET /api/validation/artifacts/history.csv HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:42] "GET /api/validation/artifacts/%2e%2e/validation.json HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:44] "POST /api/preflight HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:41:44] "POST /api/preflight HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:41:44] "POST /api/preflight HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:41:44] "POST /api/preflight HTTP/1.1" 409 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /agent HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent-evidence.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent-extensions.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent-models.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent-chat-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent-icons.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/agent-chat.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/bootstrap HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/baseline-gyroid HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/runs/baseline-gyroid/solve HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/sessions HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/sessions/387a377fcb56/rename HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/sessions/387a377fcb56/delete HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/sessions/387a377fcb56/delete HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/agent/sessions/387a377fcb56 HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/sessions/387a377fcb56/restore HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/agent/sessions/387a377fcb56 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/chat HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/agent/chat HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/jobs HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/jobs HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/jobs HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /assets/%2e%2e/case.json HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/baseline-gyroid/artifacts/../../case.json HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/baseline-gyroid/artifacts/secret.txt HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/../mesh HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/validate HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/validate HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/validate HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/validate HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/validate HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/validate HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "POST /api/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/c19777fb6389 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/c19777fb6389 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/c19777fb6389/progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/c19777fb6389/mesh HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/c19777fb6389/history HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:42:00] "GET /api/runs/c19777fb6389/animation HTTP/1.1" 404 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/jobs HTTP/1.1" 403 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/9898be0820d0 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/9898be0820d0 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/runs/9898be0820d0/solve HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/9898be0820d0 HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/9898be0820d0/progress HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/9898be0820d0/artifacts/events.jsonl HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/validate HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/validate HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/validate HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/jobs HTTP/1.1" 409 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/ebedcd2b3d2c HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "GET /api/runs/ebedcd2b3d2c HTTP/1.1" 200 -
+127.0.0.1 - - [19/Oct/2026 11:42:01] "POST /api/runs/ebedcd2b3d2c/solve HTTP/1.1" 409 -
+----------------------------------------------------------------------
+Ran 293 tests in 60.357s
+
+OK

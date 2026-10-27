@@ -1,0 +1,18 @@
+Conduct one autonomous agent-led study named "Four-run tiny PLA cushion - agent and chat UX test".
+
+Problem: design a small PLA gyroid impact cushion that reduces peak_contact_force_n while keeping maximum_compression_mm <= 0.35 mm and specimen_mass_kg <= 0.001 kg (1 gram). These are demonstration requirements, not validated safety limits. The aim of this session is to verify your independent experimental workflow and the live chat interface, not establish simulation accuracy or guarantee improvement.
+
+Run FOUR simulations including the supplied baseline, with a hard maximum of four native launches. Do not stop early on an objective target; use the remaining trials to investigate your own hypotheses unless a real resource/material/model error prevents continuation. Choose experiments yourself from previous measured results. There is no finite design grid and no algorithmic replacement designer.
+
+Use run_agent_study with the COMPLETE baseline below unchanged as the first simulation. In instructions retain this whole scientific brief, including the following fixed settings and permitted changes.
+
+For fast execution, KEEP topology=gyroid, cells_per_axis=[1,1,1], samples_per_cell=6, and phase offsets at their baseline values. Keep PLA and its exact constitutive properties fixed. Keep impactor mass, drop height, initial gap, 0.0025-second physical duration, contact, damping, time_step_scale, history intervals and animation intervals fixed.
+
+You may vary wall thickness continuously within 0.35-0.80 mm, X and Y specimen dimensions within 18-22 mm, and Z dimension within 18-24 mm. These are physical geometry choices; choose values yourself rather than ask me for a grid. Use more than one physical control across the follow-up trials if useful, explaining their tradeoffs. Keep fixed-thickness wall definition for this test. Do not invent or optimise unmodelled slicer/material properties. The node count is expected to remain very small with one cell and six samples; MEASURE counts with preview_configuration before requesting each changed design. The actual hard limits are 600 nodes and 1000 triangles. Do not guess counts or knowingly propose an over-limit launch.
+
+After every simulation, explain its actual force, compression, mass and numerical-check status; relate the result to your hypothesis. At least once use a recorded-history/diagnosis tool to inspect evidence beyond scalar metrics, and consult a relevant mechanical reference. Put at least one recorded force-time or force-displacement plot directly into the chat using a plot tool. Write/update a compact research notebook. Before launching each next simulation, state the actual changes, your reason and expected outcome as a hypothesis. Preserve unfavourable outcomes and scientific uncertainties. Do not claim missing convergence, fracture or experimental validation has passed.
+
+After the fourth result, use finish_study: compare the measured trials, identify your preferred feasible tested run with its actual ID or explain if none qualifies, state whether the hypotheses worked, record the actual stop reason and save your notebook. Proceed without asking between trials. Do not browse the web. Do not rerun previous studies.
+
+Baseline JSON:
+{"schema_version": 2, "name": "gyroid_quick_impact", "test_type": "impact", "specimen": {"topology": "gyroid", "dimensions_mm": [20, 20, 20], "cells_per_axis": [1, 1, 1], "samples_per_cell": 6, "shell_wall_thickness_mm": 0.5}, "material": {"id": "pla_assumed"}, "impact": {"impactor_mass_kg": 0.1, "drop_height_mm": 10, "initial_gap_mm": 0.1, "duration_s": 0.0025}, "time_step_scale": 0.3, "history_intervals": 600, "animation_intervals": 8, "contact": {"platen_friction": 0.2, "self_friction": 0.2, "self_contact": false}}

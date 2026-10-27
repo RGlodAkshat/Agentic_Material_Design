@@ -10,8 +10,10 @@ from .agent_storage import identifier, digest
 from .campaigns import budgets, summary
 from .optimisation import METRICS
 
-CHAT_BUDGETS = {"max_cases": 3, "per_case_seconds": 120, "total_seconds": 300,
-                "max_nodes": 5000, "max_triangles": 10000, "max_animation_frames": 121}
+# Zero disables optional legacy budgets. New chat studies expose only count and mesh caps.
+CHAT_BUDGETS = {"max_cases": 20, "per_case_seconds": 0, "total_seconds": 0,
+                "max_nodes": 100000, "max_triangles": 200000, "max_animation_frames": 0,
+                "max_disk_mb": 0, "min_free_disk_mb": 0}
 
 
 def execution_settings(value=None):
@@ -37,7 +39,9 @@ class ChatExecution:
         with s.campaigns.lock:
             latest = s.store.read("campaigns", record["id"])
             if not latest.get("session_id"):
-                latest.update(session_id=turn["session_id"], turn_id=turn["id"])
+                messages = s.store.read("sessions", turn["session_id"])["messages"]
+                task = next((m["text"] for m in messages if m.get("turn_id") == turn["id"] and m["role"] == "user"), None)
+                latest.update(session_id=turn["session_id"], turn_id=turn["id"], llm=deepcopy(turn.get("llm")), user_task=task)
                 s.store.save("campaigns", latest)
         with s.lock:
             current = s.store.read("turns", turn["id"])
@@ -65,7 +69,8 @@ class ChatExecution:
             if record.get("session_id") not in (None, turn["session_id"]):
                 raise PermissionError("This study belongs to another conversation; review it explicitly from its card")
             for name, maximum in settings["budgets"].items():
-                if record["budgets"][name] > maximum:
+                value = record["budgets"].get(name, maximum)
+                if maximum and (value < maximum if name == "min_free_disk_mb" else value == 0 or value > maximum):
                     raise PermissionError(f"{name} exceeds this message's approved execution limit ({maximum}). Create a smaller draft; limits cannot be raised by the model.")
             current["execution_campaign_id"] = key
             s.store.save("turns", current)
@@ -103,6 +108,26 @@ class ChatExecution:
 
     def perform(self, name, args, turn):
         s = self.service
+        if name in ("run_agent_study", "plan_agent_study"):
+            fingerprint = digest({"tool": "agent_study", "args": args})
+            current = s.store.read("turns", turn["id"])
+            cached = current.get("execution_drafts", {}).get(fingerprint)
+            if cached:
+                return self.start(turn, cached) if name == "run_agent_study" else summary(s.store.read("campaigns", cached))
+            limits = deepcopy(self.limits(turn))
+            if args["max_simulations"] > limits["max_cases"]:
+                raise ValueError("max_simulations exceeds the message's resource budget")
+            limits["max_cases"] = args["max_simulations"]
+            record = s.campaigns.create_agent_study(json.loads(args["request_json"]), title=args["title"],
+                         objective=args["objective"], instructions=args.get("instructions", ""),
+                         rationale=args["rationale"], limits=limits, source_ids=turn.get("import_ids", []))
+            self.attach(turn, record)
+            with s.lock:
+                latest = s.store.read("turns", turn["id"])
+                latest.setdefault("execution_drafts", {})[fingerprint] = record["id"]
+                s.store.save("turns", latest)
+            return self.start(turn, record["id"]) if name == "run_agent_study" else summary(record) | {
+                "message": "Agent-led study drafted; approve the exact baseline and resource limits in its chat card."}
         if name == "run_optimisation":
             planned = self.perform("plan_optimisation", args, turn)
             return self.start(turn, planned["id"])
@@ -142,13 +167,24 @@ class ChatExecution:
             metric = args["objective_metric"]
             if metric not in METRICS:
                 raise ValueError("objective_metric must be one of: " + ", ".join(METRICS))
+            if "variables_json" in args:
+                if "design_field" in args or "values_json" in args:
+                    raise ValueError("Use variables_json OR the legacy design_field + values_json pair, not both")
+                variables = json.loads(args["variables_json"])
+            else:
+                if "design_field" not in args or "values_json" not in args:
+                    raise ValueError("Provide variables_json with 1-9 independent {path,values} controls, or design_field together with values_json")
+                variables = [{"path": args["design_field"], "values": json.loads(args["values_json"])}]
+            constraints = json.loads(args["constraints_json"]) if "constraints_json" in args else []
+            if not isinstance(constraints, list):
+                raise ValueError("constraints_json must encode a list of {metric,op,value} constraints")
             spec = {"baseline": baseline,
-                "variables": [{"path": args["design_field"], "values": json.loads(args["values_json"])}],
+                "variables": variables,
                 "objectives": [{"metric": metric, "goal": args["goal"], "weight": 1, "scale": 1}],
-                "constraints": [], "quality_policy": args.get("quality_policy", "require_passed"),
+                "constraints": constraints, "quality_policy": args.get("quality_policy", "require_passed"),
                 "patience": limits["max_cases"]}
             if "max_compression_mm" in args:
-                spec["constraints"] = [{"metric": "maximum_compression_mm", "op": "<=", "value": args["max_compression_mm"]}]
+                spec["constraints"].append({"metric": "maximum_compression_mm", "op": "<=", "value": args["max_compression_mm"]})
             if "target_value" in args:
                 spec["target_score"] = args["target_value"] * (1 if args["goal"] == "min" else -1)
             record = s.campaigns.create_optimisation(spec, title=args["title"], limits=limits, source_ids=source_ids)

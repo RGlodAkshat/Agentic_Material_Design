@@ -1,0 +1,53 @@
+{
+  "run_id": "ca01348dc50d",
+  "results_url": "http://localhost:8876/results?run=ca01348dc50d",
+  "browser_request": {
+    "schema_version": 2,
+    "name": "llnl_sample_07_48s_8t_20261018",
+    "test_type": "compression",
+    "loading_axis": "z",
+    "specimen": {
+      "topology": "gyroid",
+      "dimensions_mm": [
+        40,
+        40,
+        40
+      ],
+      "cells_per_axis": [
+        1,
+        1,
+        1
+      ],
+      "shell_wall_thickness_mm": 0.793,
+      "samples_per_cell": 48
+    },
+    "material": {
+      "id": "custom",
+      "name": "Ti64_literature_linear_elastic_scope",
+      "model": "linear_elastic",
+      "youngs_modulus_mpa": 112000,
+      "density_kg_m3": 4430,
+      "poissons_ratio": 0.34
+    },
+    "compression": {
+      "duration_s": 0.008,
+      "hold_duration_s": 0.002,
+      "platen_mass_kg": 1,
+      "terminal_strain": 0.003
+    },
+    "contact": {
+      "platen_friction": 0.2,
+      "self_friction": 0.2,
+      "self_contact": false
+    },
+    "numerics": {
+      "shell_damping": 0.0001,
+      "contact_damping": 0.05
+    },
+    "time_step_scale": 0.5,
+    "history_intervals": 2000,
+    "animation_intervals": 30
+  },
+  "http_status": 202,
+  "browser_errors": []
+}

@@ -1,0 +1,66 @@
+{
+  "chat_url": "http://localhost:8876/agent?chat=92b565fa7a6e",
+  "campaign_id": "19e99497df77",
+  "status": "passed",
+  "reason": "Agent stopped: The study budget (3 simulations) is exhausted. No further experiments can be launched. The observed trend (Force: 103 -> 154 -> 213 N) contradicts the initial hypothesis that finer lattices reduce peak force in this specific configuration. Further exploration would require a different topology, phase shift strategy, or material model calibration, which is outside the current scope of 'small sensible geometric changes' within the mesh caps (3x3x3 was rejected).",
+  "explicit_resource_stop_and_resume": true,
+  "total_native_launches": 3,
+  "errors": [],
+  "mobile_overflow": false,
+  "run_ids": [
+    "8c2720623d43",
+    "2d70db5e9196",
+    "a4c3ec651b0f"
+  ],
+  "agent_steps": 26,
+  "additional_agent_charts": 0,
+  "notebook_written": true,
+  "measurements": [
+    {
+      "trial": 1,
+      "run_id": "8c2720623d43",
+      "decision_source": "llm",
+      "cells": "[1, 1, 1]",
+      "wall_mm": 0.5,
+      "nodes": 236,
+      "triangles": 368,
+      "peak_force_n": 103.4119,
+      "maximum_compression_mm": 0.1836808,
+      "worker_seconds": 18.38281314901542
+    },
+    {
+      "trial": 2,
+      "run_id": "2d70db5e9196",
+      "decision_source": "llm",
+      "cells": "[1, 1, 1]",
+      "wall_mm": 0.8,
+      "nodes": 236,
+      "triangles": 368,
+      "peak_force_n": 154.3843,
+      "maximum_compression_mm": 0.1245456,
+      "worker_seconds": 21.487596485065296
+    },
+    {
+      "trial": 3,
+      "run_id": "a4c3ec651b0f",
+      "decision_source": "llm",
+      "cells": "[2, 2, 2]",
+      "wall_mm": 0.5,
+      "nodes": 1640,
+      "triangles": 2944,
+      "peak_force_n": 212.9436,
+      "maximum_compression_mm": 0.0911575,
+      "worker_seconds": 90.3540311830584
+    }
+  ],
+  "resource_blocked_proposals": 2,
+  "configuration_hashes_match": true,
+  "three_inline_history_plots": true,
+  "test_harness_explicit_resume_count": 2,
+  "all_execution_threads": 16,
+  "full_unit_suite": {
+    "passed": 290,
+    "exit_code": 0
+  },
+  "scope": "Operational verification only. Two oversized proposals were blocked. The same study was explicitly resumed twice; all three executed configurations were model-authored. Peak force did not improve."
+}

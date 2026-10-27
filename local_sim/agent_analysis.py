@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import csv
+import json
 import math
 
 from .monitoring import progress_snapshot
@@ -41,7 +42,14 @@ def run_evidence(app, run_id):
         if height > 0:
             derived["maximum_engineering_compression_strain"] = displacement/height
             display["maximum_engineering_compression_strain"] = f"{displacement/height:.9g} = {100*displacement/height:.9g}%"
-    return clean({"run_id": run_id, "name": detail["name"], "state": detail["state"],
+    execution = {}
+    if "execution" in detail["artifacts"]:
+        execution_path = app.directory(run_id) / "execution.json"
+        execution = json.loads(execution_path.read_text(encoding="utf8")) if execution_path.is_file() else {}
+    timing = {"threads": execution.get("threads"),
+              "engine_seconds": sum(r.get("elapsed_s", 0) for r in execution.get("runs", []) if r.get("tool") == "engine") if execution else None,
+              "execution_record_present": bool(execution)}
+    return clean({"execution": timing, "run_id": run_id, "name": detail["name"], "state": detail["state"],
                   "request": detail.get("request"), "resolved": resolved,
                   "metric_display": display, "derived_quantities": derived,
                   "metrics": metrics, "checks": summary.get("checks", []),
@@ -160,8 +168,8 @@ def run_logs(app, run_id):
 
 
 def compare_runs(app, run_ids):
-    if not isinstance(run_ids, list) or not 2 <= len(run_ids) <= 8 or len(set(run_ids)) != len(run_ids):
-        raise ValueError("Compare two to eight different runs")
+    if not isinstance(run_ids, list) or not 2 <= len(run_ids) <= 20 or len(set(run_ids)) != len(run_ids):
+        raise ValueError("Compare two to twenty different runs")
     runs = [run_evidence(app, item) for item in run_ids]
     warnings = []
     first = runs[0].get("resolved") or runs[0].get("request") or {}
@@ -214,10 +222,10 @@ def field_unit(field):
 
 def plot_bundle(app, run_ids, x_field="time_s", y_fields=None):
     y_fields = ["contact_force_n"] if y_fields is None else y_fields
-    if not isinstance(run_ids, list) or not 1 <= len(run_ids) <= 4 or len(set(run_ids)) != len(run_ids):
-        raise ValueError("Choose 1–4 different completed runs")
-    if not isinstance(y_fields, list) or not 1 <= len(y_fields) <= 4 or len(set(y_fields)) != len(y_fields) or len(y_fields) * len(run_ids) > 8:
-        raise ValueError("Choose up to four different y fields and eight curves total")
+    if not isinstance(run_ids, list) or not 1 <= len(run_ids) <= 20 or len(set(run_ids)) != len(run_ids):
+        raise ValueError("Choose 1–20 different completed runs")
+    if not isinstance(y_fields, list) or not 1 <= len(y_fields) <= 4 or len(set(y_fields)) != len(y_fields) or len(y_fields) * len(run_ids) > 20:
+        raise ValueError("Choose up to four different y fields and twenty curves total")
     if len({field_unit(field) for field in y_fields}) > 1:
         raise ValueError("Use separate charts for different y units; force and energy cannot share an axis")
     series = []

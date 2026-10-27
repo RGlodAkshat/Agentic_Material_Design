@@ -1,0 +1,719 @@
+ impact_0000.out
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                        OpenCourant Starter                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+** CommitID: cb760c206e346eff12161a2268b134ef9d48a4ef                 **
+************************************************************************
+** OpenCourant Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+  
+ COMPUTATION HARDWARE DESCRIPTION
+  
+ HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY
+ alankar   AMD EPYC 9335 32-Core Processor (x86_64), 2202 MHz, 257436 MB RAM,  61035 MB swap
+  
+ STACKSIZE  . . . . . . . . . . . . . . . . . . . . 8 MB
+ THREAD STACKSIZE . . . . . . . . . . . . . . . . . 0 MB
+ 
+************************************************************************
+* INPUT DECK
+************************************************************************
+
+  MAIN DECK  : 
+
+      /home/akshat/Agentic_Material_Design/runs/web/0df81813af83/run/impact_0000.rad
+
+
+
+************************************************************************
+* INPUT READING PROCESS
+************************************************************************
+
+ -NO SYNTAX ERROR DETECTED DURING INPUT READING PROCESS
+
+
+
+
+
+
+    UNIT SYSTEMS DEFINITION     
+    -----------------------     
+
+                                                          MASS                LENGTH              TIME
+    WORK UNIT SYSTEM . . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00
+    INPUT UNIT SYSTEM  . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00
+diamond impact; PLA_ASSUMED_UNCALIBRATED; nodal rigid-plane fixture
+
+
+    CONTROL  PARAMETERS                                                                  
+    -------------------                                                                  
+
+    IPRI  : PRINTOUT FLAG . . . . . . . . . . . . . . . .         0
+    INVERS: MANUAL VERSION OF THIS INPUT DECK . . . . . .      2026
+    NSUBS:   NUMBER OF SUBSETS. . . . . . . . . . . . . .         1
+    NPART:   NUMBER OF PARTS. . . . . . . . . . . . . . .         1
+    NUMMAT: NUMBER OF MATERIALS . . . . . . . . . . . . .         1
+    NUMGEO: NUMBER OF PROPERTY SETS . . . . . . . . . . .         1
+    NUMNOD: NUMBER OF NODAL POINTS. . . . . . . . . . . .      2029
+    NUMSKW: NUMBER OF SKEW REFERENCE FRAMES . . . . . . .         0
+    NUMBCS: NUMBER OF BOUNDARY CONDITIONS . . . . . . . .         1
+    NUMFRAM: NUMBER OF REFERENCE FRAMES . . . . . . . . .         0
+    NUMELQ: NUMBER OF 2D QUAD ELEMENTS. . . . . . . . . .         0
+    NUMELT3 : NUMBER OF 2D TRIA ELEMENTS. . . . . . . . .         0
+    NUMELS: NUMBER OF 3D SOLID ELEMENTS . . . . . . . . .         0
+    NUMELC: NUMBER OF 3D SHELL ELEMENTS (4-NODES) . . . .         0
+    NUMELT: NUMBER OF 3D TRUSS ELEMENTS . . . . . . . . .         0
+    NUMELP: NUMBER OF 3D BEAM  ELEMENTS . . . . . . . . .         0
+    NUMELR: NUMBER OF 3D SPRING ELEMENTS. . . . . . . . .         0
+    NUMELTG: NUMBER OF 3D SHELL ELEMENTS (3-NODES). . . .      3712
+    NUMELX: NUMBER OF MULTIPURPOSE ELEMENTS . . . . . . .         0
+    NUMELIG3D: NUMBER OF ISO-GEOMETRIC ELEMENTS . . . . .         0
+    NUMSPH : NUMBER OF SMOOTH PARTICLES (SPH CELLS) . . .         0
+    NSPHBCS: NUMBER OF SPH SYMMETRY CONDITIONS. . . . . .         0
+    NSPHIO : NUMBER OF SPH INLET/OUTLET CONDITIONS. . . .         0
+
+    NFUNCT: NUMBER OF USER'S FUNCTIONS . . . . . . . . .          1
+    NGRAV:  NUMBER OF GRAVITY LOADS . . . . . . . . . . .         0
+    NFUNC2D:  NUMBER OF USER 2D FUNCTIONS . . . . . . . .         0
+    NINIGRV:NUMBER OF INITIAL GRAVITY LOADS . . . . . . .         0
+    NCONLD: NUMBER OF CONCENTRATED LOADS. . . . . . . . .         0
+    NINVEL: NUMBER OF INITIAL VELOCITIES. . . . . . . . .         0
+    NPRELD: NUMBER OF PRESSURE LOADS. . . . . . . . . . .         0
+    NINIMAP1D: NUMBER OF INITIAL 1D MAPPING.. . . . . . .         0
+    NINIMAP2D: NUMBER OF INITIAL 2D MAPPING.. . . . . . .         0
+    NUMBER OF ACCELEROMETERS. . . . . . . . . . . . . . .         0
+    NUMBER OF SENSORS . . . . . . . . . . . . . . . . . .         0
+    NUMBER OF GAUGES. . . . . . . . . . . . . . . . . . .         0
+    NINTER: NUMBER OF INTERFACES. . . . . . . . . . . . .         0
+    NRWALL: NUMBER OF RIGID WALLS . . . . . . . . . . . .         2
+    NRBODY: NUMBER OF RIGID BODIES. . . . . . . . . . . .         0
+    NFXBODY: NUMBER OF FLEXIBLE BODIES. . . . . . . . . .         0
+    NCONX : NUMBER OF RIGID LINKS TO MADYMO BODIES. . . .         0
+    NODMAS: NUMBER OF ADDED NODAL MASSES. . . . . . . . .         0
+    NIMPDISP: NUMBER OF IMPOSED DISPLACEMENTS . . . . . .         0
+    NIMPVEL: NUMBER OF IMPOSED VELOCITIES . . . . . . . .         0
+    NIMPACC: NUMBER OF IMPOSED ACCELERATIONS . . . . . .          0
+    NRIVET: NUMBER OF RIVETS OR SPOT WELDS. . . . . . . .         0
+    NSECT : NUMBER OF SECTIONS SAVED (TIME HISTORY PLOTS)         0
+    NJOINT: NUMBER OF JOINTS. . . . . . . . . . . . . . .         0
+    NACTIV: NUMBER OF ELEMENT DEACTIVATION GROUPS . . . .         0
+    NDAMP:  NUMBER OF RAYLEIGH DAMPING GROUPS . . . . . .         0
+    NGJOINT: NUMBER OF GEAR TYPE JOINTS . . . . . . . . .         0
+    NUMMPC: NUMBER OF MULTI-POINT CONSTRAINTS . . . . . .         0
+    NR2RLNK: NUMBER OF EXTERNAL COUPLING LINKS . . . . .          0
+    NSUBDOM: NUMBER OF SUBDOMAINS . . . . . .. . . . . .          0
+    NVOLU:  NUMBER OF MONITORED VOLUMES . . . . . . . . .         0
+    NEIG:   NUMBER OF EIGEN AND STATIC MODES PROBLEMS . .         0
+    NBEM:   NUMBER OF BEM SOLVED PROBLEMS . . . . . . . .         0
+    NRBE2:  NUMBER OF RBE2 RIGID ELEMENTS . . . . . . . .         0
+    NRBE3:  NUMBER OF RBE3 CONSTRAINT ELEMENTS  . . . . .         0
+    INITIAL STRESS FILE =
+                                          FLAG ISIGI. . .         0
+
+
+    N2D3D : ANALYSIS TYPE: 0=3D,1=AXISYM,2=PLANE STRAIN .         0
+
+
+    ANALYSIS OPTIONS
+    ----------------
+
+    INTEG8 : 8 GAUSS POINT CONDENSED INTEGRATION . . . . .         0
+    IPARITH: PARALLEL ARITHMETIC FLAG (2 OFF, 1 0N). . . .         1
+    IUSERW : GENERAL USER WINDOW FLAG. . . . . . . . . . .         0
+    ISOLID : DEFAULT BRICK FORMULATION FLAG. . . . . . . .         1
+    ITET4  : DEFAULT TETRA4 FORMULATION FLAG . . . . . . .         0
+    ITET10 : DEFAULT TETRA10 FORMULATION FLAG. . . . . . .      1000
+    ISMSTR : DEFAULT BRICK SMALL STRAIN FLAG . . . . . . .         0
+    ICPRE  : DEFAULT SOLID CONSTANT PRESSURE FLAG. . . . .         0
+    ISHELL : DEFAULT SHELL FORMULATION FLAG. . . . . . . .         1
+    ISST   : DEFAULT SHELL SMALL STRAIN FLAG . . . . . . .         0
+    ITHK   : DEFAULT SHELL THICKNESS VARIATION FLAG. . . .         0
+    IPLA   : DEFAULT PLANE STRESS PLASTICITY FLAG. . . . .         0
+    ISTR   : DEFAULT SHELL STRAIN COMPUTATION FLAG . . . .         1
+    ISHEA  : DEFAULT SHELL SHEAR COMPUTATION FLAG. . . . .         0
+    INSH   : SHELL INERTIA FLAG. . . . . . . . . . . . . .         0
+    ISH3N  : DEFAULT 3 NODE SHELL FORMULATION FLAG . . . .         2
+    NPTS   : SHELL PROPERTIES DEFAULT NUMBER OF           
+             INTEGRATION POINTS OR LAYERS. . . . . . . . .        -1
+    IFRAME : DEFAULT SOLID FRAME FORMULATION FLAG . . . .          1
+    IOFFSET: DEFAULT SHELL OFFSET FLAG. . . . . . . . . .          0
+    ICONTROL:DEFAULT SOLID DISTORTION CONTROL FLAG. . . .          0
+    ISHFRAM: LOCAL SHELL FRAME DEFINITION. . . . . . . . .         0
+
+
+    LAGRANGE MULTIPLIER OPTIONS
+    ---------------------------
+    LAGM_TOL:CONVERGENCE CRITERION. . . . . . . . . . . . 1.0000000000000E-11
+
+
+    NODAL MASS DISTRIBUTION FLAG . . . . . . . . .         0
+
+
+    SPEED PARAMETERS  
+    ----------------  
+
+    STARTER RUNNING ON. . . . . . . . . . . . . . . . . .         8 THREADS             
+    NUMBER OF SPMD DOMAINS. . . . . . . . . . . . . . . .         1
+    NUMBER OF THREADS PER DOMAIN. . . . . . . . . . . . .         8
+    ARCHITECTURE OPTIMIZATION . . . . . . . . . . . . . .        18, linux64             
+    SIZE OF ELEMENT BUFFER. . . . . . . . . . . . . . . .       128
+ 
+     INFO : OMP_NUM_THREADS SET, DEFAULT SETTING IGNORED
+  
+
+
+    LOAD CURVES
+    -----------
+    NUMBER OF LOAD CURVES. . . . . . . . =         1
+
+
+    LOAD CURVE ID . . . . . . . . . . . =         1
+
+    X                     Y               
+     0.000000000000        52.00000000000    
+    2.0000000000000E-02    55.00000000000    
+     1.000000000000        55.00000000000    
+
+
+    TABLES
+    ------
+    NUMBER OF TABLES . . . . . . . . . . =         0
+
+
+
+    MATERIAL LAWS
+    -------------
+    NUMBER OF MATERIALS. . . . . . . . . =         1
+
+
+
+     PLA_ASSUMED_UNCALIBRATED
+     MATERIAL NUMBER . . . . . . . . . . . . . .=         1
+     MATERIAL LAW. . . . . . . . . . . . . . . .=        36
+
+         TABULATED ELASTIC PLASTIC LAW 36    
+         --------------------------------    
+
+
+     INITIAL DENSITY . . . . . . . . . . . . . .= 1.2400000000000E-09
+
+     YOUNG MODULUS . . . . . . . . . . . . . . .=  3000.000000000    
+     POISSON RATIO . . . . . . . . . . . . . . .= 0.3600000000000    
+     MAXIMUM PLASTIC STRAIN  . . . . . . . . . .= 1.0000000200409E+20
+     TENSION FAILURE STRAIN 1  . . . . . . . . .= 1.0000000200409E+20
+     TENSION FAILURE STRAIN 2  . . . . . . . . .= 2.0000000400818E+20
+     MAXIMUM TENSION FAILURE STRAIN  . . . . . .= 3.0000000601226E+20
+     ISO-KINEMATIC HARDENING FACTOR. . . . . . .=  0.000000000000    
+     SMOOTH STRAIN RATE OPTION . . . . . . . . .=         0
+          0 -> NO SMOOTHING                      
+          1 -> SMOOTH + LINEAR INTERPOLATION     
+          2 -> SMOOTH + LOG_N  INTERPOLATION     
+     STRAIN RATE CUTTING FREQUENCY . . . . . . .=  0.000000000000    
+     PLASTIC STRAIN RATE DEPENDENCY FLAG . . . .=         0
+        FLAG_PL = 0 -> TOTAL SR DEPENDENCY       
+        FLAG_PL = 1 -> PLASTIC SR DEPENDENCY     
+     STRAIN RATE INTERPOLATION FLAG. . . . . . .=
+     YIELD STRESS FUNCTION NUMBER. . . . . . . .=         1
+     YIELD SCALE FACTOR. . . . . . . . . . . . .=  1.000000000000    
+     STRAIN RATE . . . . . . . . . . . . . . . .=  0.000000000000    
+     PRESSURE DEPENDENT YIELD FUNCTION . . . . .=         0
+     PRESSURE SCALE FACTOR . . . . . . . . . . .=  0.000000000000    
+     YOUNG MODULUS SCALE FACTOR FUNCTION . . . .=         0
+     YOUNG MODULUS EINF. . . . . . . . . . . . .=  0.000000000000    
+     PARAMETER CE. . . . . . . . . . . . . . . .=  0.000000000000    
+  
+
+
+         PROPERTY SETS
+         -------------
+
+
+DKT18 triangle; five through-thickness i
+     ISOTROPIC SHELL PROPERTY SET
+     PROPERTY SET NUMBER . . . . . . . . . .=         1
+     NUMBER OF INTEGRATION POINTS. . . . . .=         5
+     POST PROCESSING STRAIN FLAG . . . . . .=         1
+     SHELL THICKNESS . . . . . . . . . . . .= 0.4000000000000    
+     SMALL STRAIN FLAG . . . . . . . . . . .=         4
+     SHELL FORMULATION FLAG. . . . . . . . .=        12
+     3NODE SHELL FORMULATION FLAG. . . . . .=        30
+     DRILLING D.O.F. FLAG  . . . . . . . . .=         0
+     PINCHING D.O.F. FLAG  . . . . . . . . .=         0
+     SHELL MEMBRANE DAMPING. . . . . . . . .=  0.000000000000    
+     SHELL NUMERICAL DAMPING . . . . . . . .= 1.0000000000000E-04
+     SHEAR AREA REDUCTION FACTOR . . . . . .= 0.8333333333330    
+     ELEMENT DELETION PARAMETER. . . . . . .= 0.9999990000000    
+      > 0.0 : FRACTION OF FAILED THICKNESS   
+      < 0.0 : FRACTION OF FAILED INTG. POINTS
+     SHEAR FORMULATION FLAG. . . . . . . . .=         0
+     THICKNESS VARIATION FLAG. . . . . . . .=         1
+     PLASTICITY FORMULATION FLAG . . . . . .=         1
+     SHELL OFFSET POSITION FLAG . . . . . . =         0
+
+
+
+
+       PARTS
+       -----
+
+
+
+PART:         1,Specimen
+----
+     PROPERTY    :         1 (TYPE 01),DKT18 triangle; five through-thickness integration points
+     MATERIAL    :         1 (LAW  36),PLA_ASSUMED_UNCALIBRATED
+     SUBSET      :         0
+     FRAMEWORK   :         LAGRANGE
+     VIRT. THICKN:         0.000000000000    
+
+
+       HIERARCHICAL SUBSET ORGANIZATION
+       --------------------------------
+
+
+  
+  
+ SUBSET:         0,GLOBAL MODEL                                                                                                     
+ ~~~~~~
+  |
+  |________Part(s):         1,Specimen                                
+
+     BOUNDARY CONDITIONS                                                                 
+     -------------------                                                                 
+       NODE  TRANS. ROTAT.         SKEW
+
+  
+ SPMD IS CHECKING FOR ELEMENT DELETION IN : 
+ impact_0001.rad                                                                                              
+ 
+ DOMAIN DECOMPOSITION USING MULTILEVEL KWAY
+ ------------------------------------------
+ DOMAIN DECOMPOSITION OPTIMIZED FOR PARALLEL ARITHMETIC ON
+ DOMAIN DECOMPOSITION : OPTIMIZED FOR SKYLAKE PROCESSOR
+      RIGID WALL DEFINITIONS 
+      ---------------------- 
+
+
+     RIGID WALL NUMBER. . . . .         1
+          RIGID WALL TYPE . . . . .         1
+          TYPE SLIDE/TIED/FRICTION.         2
+          NUMBER OF NODES . . . . .      2028
+
+     INFINITE WALL CHARACTERISTICS
+          POINT M . . . . . . . . .  9.000000000000      9.000000000000      0.000000000000    
+          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000      1.000000000000    
+
+     COULOMB FRICTION CHARACTERISTICS
+          FRICTION COEFFICIENT . . .    0.2000    
+          FILTRATION FLAG. . . . . .         0
+          FILTRATION FACTOR. . . . .     1.000    
+
+     RIGID WALL NUMBER. . . . .         2
+          RIGID WALL TYPE . . . . .         1
+          TYPE SLIDE/TIED/FRICTION.         2
+          NUMBER OF NODES . . . . .      2028
+          WALL NODE NUMBER. . . . .      2029
+          WALL MASS . . . . . . . .    1.0000E-04
+          WALL X-VELOCITY . . . . .     0.000    
+          WALL Y-VELOCITY . . . . .     0.000    
+          WALL Z-VELOCITY . . . . .    -442.9    
+
+     INFINITE WALL CHARACTERISTICS
+          POINT M . . . . . . . . .  9.000000000000      9.000000000000      18.10000000000    
+          NORMAL VECTOR . . . . . .  0.000000000000      0.000000000000     -1.000000000000    
+
+     COULOMB FRICTION CHARACTERISTICS
+          FRICTION COEFFICIENT . . .    0.2000    
+          FILTRATION FLAG. . . . . .         0
+          FILTRATION FACTOR. . . . .     1.000    
+
+
+
+ TRIANGULAR SHELL GROUP         1 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         2 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         3 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         4 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         5 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         6 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         7 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         8 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP         9 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        10 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        11 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        12 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        13 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        14 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        15 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        16 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        17 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        18 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        19 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        20 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        21 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        22 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        23 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        24 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        25 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        26 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        27 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        28 VECTORIZATION CODE =   14
+ TRIANGULAR SHELL GROUP        29 VECTORIZATION CODE =   14
+
+
+PART MASS & INERTIA
+-------------------
+
+
+PART :          1, Specimen
+            Mass             Ixx             Iyy             Izz             Ixy             Iyz             Izx
+  1.32497863E-06  7.23387909E-05  7.23991149E-05  7.23082363E-05  4.06869805E-07 -3.20301039E-07 -3.16490807E-07
+               X               Y               Z     Kin. Energy              Vx              Vy              Vz
+  8.95635134E+00  8.87747427E+00  9.13971635E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00
+
+
+PART ELEMENT/MATERIAL PARAMETER REVIEW:
+-----------------------
+
+Part id,name:         1 Specimen               Mat type:  36 Elm type: SHELL-3nodes           
+----
+   Ish3n  Ismstr   Idril     NPT    ITHK   IPLAS    IPOS
+      30       4       2       5       1       1       0
+--      hm        hf        hr        dm        dn
+    0.0000    0.0000    0.0000    0.0000    0.0001
+
+
+
+     TOTAL MASS AND MASS CENTER
+     --------------------------
+                     MASS                    X                    Y                    Z
+
+      1.0132497863421E-04   8.999429227218       8.998397789184       17.98283062521    
+
+
+     TOTAL INERTIA
+     -------------
+                      IXX                  IYY                  IZZ                  IXY                  IYZ                  IZX
+      1.7734550542581E-04  1.7738868962328E-04  7.2330358835637E-05  3.9987636944044E-07 -1.7559273779999E-06 -8.2791940972382E-07
+
+
+
+      ADDED NODAL NON-STRUCTURAL MASSES 
+     -----------------------------------
+
+      TOTAL ADDED MASS =   0.000000000000    
+
+
+
+
+     TOTAL ADDED NON-STRUCTURAL INERTIA
+     ------------------
+
+      TOTAL ADDED INERTIA =   0.000000000000    
+
+
+
+         TRIANGULAR SHELL ELEMENTS TIME STEP
+         ------------------------
+
+      TIME STEP       ELEMENT NUMBER
+  9.4925198364714E-08           3135
+  9.5149787402633E-08            351
+  9.5149797253007E-08           2207
+  9.5149814049652E-08           1279
+  1.0153641642231E-07           3463
+  1.0200581329620E-07           2535
+  1.0200581734931E-07            679
+  1.0200582869117E-07           1607
+  1.3494412661638E-07            823
+  1.3494547004737E-07            751
+  1.3494669881375E-07           2679
+  1.3494670657117E-07           1751
+  1.3494804125562E-07           2607
+  1.3494804904166E-07           1679
+  1.3496951604670E-07            895
+  1.3497208864048E-07           2751
+  1.3497209644751E-07           1823
+  1.4014773605439E-07           3607
+  1.4014913769840E-07           3535
+  1.4017017658146E-07           3679
+  1.4549912935795E-07           2232
+  1.4549917809441E-07           1304
+  1.4550515474557E-07           2392
+  1.4550516804583E-07           2312
+  1.4550520354585E-07           1464
+  1.4550521681883E-07           1384
+  1.4728035520437E-07           3160
+  1.4728671810024E-07           3320
+  1.4728672946231E-07           3240
+  1.4792920448239E-07            376
+  1.4793317793970E-07            536
+  1.4793319351869E-07            456
+  1.4930522597717E-07           2472
+  1.4930526391216E-07           1544
+  1.5062733476693E-07            616
+  1.5250059143954E-07           3400
+  1.9085809480932E-07            480
+  1.9085856323599E-07            560
+  1.9086008893411E-07            400
+  1.9090696754792E-07           2336
+  1.9090698335877E-07           1408
+  1.9090743681975E-07           2416
+  1.9090745261709E-07           1488
+  1.9090888056396E-07           2256
+  1.9090889638989E-07           1328
+  1.9564216461840E-07           2367
+  1.9564218247701E-07            511
+  1.9564218306502E-07           1439
+  1.9564287038911E-07           2447
+  1.9564288823903E-07            591
+  1.9564288882907E-07           1519
+  1.9564432711177E-07           2287
+  1.9564434560403E-07           1359
+  1.9564434756811E-07            431
+  2.0036357267488E-07           3264
+  2.0036391333226E-07           3344
+  2.0036489600391E-07           3184
+  2.0479547774863E-07           3295
+  2.0479601162572E-07           3375
+  2.0479773915146E-07           3215
+  2.1739425355671E-07           3127
+  2.1739439524696E-07           3119
+  2.1739465428599E-07           3111
+  2.1888910148184E-07           1271
+  2.1888911707595E-07           2199
+  2.1888929236452E-07           1263
+  2.1888930793128E-07           2191
+  2.1888956438450E-07           1255
+  2.1888957997911E-07           2183
+  2.1889451745481E-07            343
+  2.1889470957396E-07            335
+  2.1889498159137E-07            327
+  2.3712500723040E-07            274
+  2.3712503401808E-07            284
+
+
+         NODAL TIME STEP (estimation)
+         ---------------
+
+      TIME STEP       NODE NUMBER
+   8418.160183371               1731
+   8438.392326899                288
+   8438.393025773               1250
+   8438.393411186                769
+   23336.43989278               1732
+   23547.47395162                770
+   23547.47406992               1249
+   23547.47964300                287
+   32788.37052240                375
+   32788.53253393                856
+   32788.53421670               1337
+   32788.59057388                332
+   32788.75223994                813
+   32788.75391806               1294
+   32801.22580087                418
+   32801.38806624                899
+   32801.38972556               1380
+   33741.47575408               1818
+   33741.71037726               1775
+   33752.50131388               1861
+   42791.55354464               2027
+   42934.92478062               2025
+   42934.92524793               2019
+   42934.92883523               2021
+   43936.39894402               1261
+   43936.40089266                780
+   43937.17477061               1304
+   43937.17673030                823
+   43937.18383627               1347
+   43937.18579740                866
+   44334.16794901                299
+   44334.75525121                342
+   44334.76417745                385
+   44877.53262648                835
+   44877.53482598               1316
+   44877.59589704                792
+   44877.59809997               1273
+   44877.82442553                878
+   44877.82662624               1359
+   44900.96389831                354
+   44901.08312389                311
+   44901.25541673                397
+   45224.17950490               1742
+   45225.35417089               1785
+   45225.36275996               1828
+   46398.48083436               1754
+   46398.73612043               1797
+   46398.99335338               1840
+   50412.99832977                761
+   50413.00348353               1242
+   50413.97331105                753
+   50413.97847521               1234
+   50413.98185932                745
+   50413.98702591               1226
+   50422.33589919                280
+   50423.31428556                272
+   50423.32282800                264
+   50765.95368774               1723
+   50766.95611105               1715
+   50766.96400158               1707
+   51931.65245546               1402
+   51931.65333718                921
+   51961.43625481                440
+   54099.73800598               1883
+   56998.46371070                909
+   56998.46507609               1390
+   57132.84058149                252
+   57132.84082828                247
+   57216.57885595                244
+   57260.87719207                255
+   57312.67772422                428
+   58044.21732654                740
+   58044.22039145               1220
+   58055.12494682                258
+   58310.94608702               1702
+   58803.21001195               1871
+   62447.13145640                217
+   62464.96509314                225
+   62464.96859214                231
+   63179.37148039                156
+   63179.37890301                 93
+   63182.42115794                 32
+   63197.77422632                162
+   63197.77769161                170
+   63197.78164865                101
+   63197.78511464                107
+   63200.82456060                 38
+   63200.82803732                 46
+   70478.79126165               1913
+   70499.84344595                 87
+   70499.84356867                150
+   70584.40307850                 26
+   70599.11876037                211
+   71008.77507433               1948
+   71008.78022951               1981
+   73842.12317003               2016
+   74726.92976409                239
+   75368.89515726                176
+   75368.90262504                115
+   75370.69749101                 52
+
+
+         NODAL TIME STEP DISTRIBUTION 
+         ----------------------------
+
+
+            % OF NODES
+                   ^
+                   |                                                            
+          13.159 --|                                                 #          
+                   |                                                 #          
+                   |                                              #  #          
+                   |                                              #  #          
+                   |                                              #  #          
+                   |                                              #  #      #   
+                   |                                              #  #      #   
+                   |                                              #  #      #   
+                   |                                              #  #      #   
+                   |                                              #  #   #  #   
+                   |                                    #         #  #   #  #   
+                   |                                    #         #  #   #  #   
+                   |                                    #         #  #   #  #   
+                   |                                    #         #  #   #  #   
+                   |                              #     #         #  #   #  #   
+                   |                          #   #     #         #  #   #  #   
+                   |                          #   #     #         #  #   #  #   
+                   |                          #   #     #  #      #  #   #  #   
+                   |                       #  #   #     #  #   #  #  #   #  #   
+                   |                       #  #   #  #  #  #   #  #  #   #  #   
+                   |                       #  #   #  #  #  #   #  #  #   #  #   
+                   |          #  #      #  #  #   #  #  #  #   #  #  #   #  #   
+           0.000 --|#  #   #  #  #   #  #  #  #   #  #  #  #   #  #  #   #  # # 
+                    -------------------------------------------------------------> NODAL TIME STEP
+                    |                                                          |
+                8.418E+03                                                  1.888E+05
+  
+  
+
+WARNING ID :    312
+** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL
+DESCRIPTION :  
+    2028 INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL
+                                             
+                                             
+ SUMMARY OF POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS :
+ -----------------------------------------------------
+                                  
+ - POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS BETWEEN
+     SEVERAL RIGID WALLS
+                                             
+                                             
+
+ 
+    STARTER STORAGE 
+    --------------- 
+ 
+    STARTER MEMORY USAGE        164 MB
+
+
+     LOCAL ENGINE STORAGE EVALUATION FOR SPMD PROCESSOR     1
+     --------------------------------------------------------
+        RESTART FILE SIZE        11 MB
+
+
+     RESTART FILES impact_0000 WRITTEN
+     -------------
+
+  
+------------------------------------------------------------------------
+  
+                   ** COMPUTE TIME INFORMATION **
+  
+ EXECUTION STARTED      :      2026/10/19  02:31:44
+ EXECUTION COMPLETED    :      2026/10/19  02:31:44
+  
+ ELAPSED TIME...........=          0.19 s
+                               00:00:00
+  
+------------------------------------------------------------------------
+
+
+
+     TERMINATION WITH WARNING           
+     ------------------                                                                  
+
+
+------------------------------------------------------------------------------------------------------------------------
+|            ERROR(S) SUMMARY                               |             WARNING(S) SUMMARY                           |
+------------------------------------------------------------------------------------------------------------------------
+|                                                           |                                                          |
+|                                                           |  --- KINEMATIC CONDITIONS                   1 WARNING(S) |
+|                                                           |       |                                                  |
+|                                                           |       |                                                  |
+|                                                           |       |---     1 WARNING ID :          312               |
+|                                                           |       | ** INCOMPATIBLE KINEMATIC CONDITIONS IN MODEL    |
+|                                                           |       |                                                  |
+|                                                           |                                                          |
+|                                                           |                                                          |
+------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+              0 ERROR(S)            
+              1 WARNING(S)          
+
+

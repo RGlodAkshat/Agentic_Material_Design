@@ -1,0 +1,63 @@
+{
+  "campaign_id": "070e9e56de15",
+  "session_id": "d62bb271456c",
+  "completed": 20,
+  "stop_reason": "Approved evaluation count reached",
+  "active_seconds": 5197.823378485977,
+  "requested_samples_per_cell": 16,
+  "actual_samples_per_cell": 8,
+  "requested_duration_ms": 6,
+  "actual_duration_ms": 3,
+  "baseline_trial": 1,
+  "best_trial": 10,
+  "baseline": {
+    "trial": 1,
+    "run_id": "6ff312464ffc",
+    "thickness_mm": 1.5535520045,
+    "cells_xyz": "[3, 3, 3]",
+    "samples_per_cell": 8,
+    "duration_ms": 3.0,
+    "nodes": 8688,
+    "triangles": 16416,
+    "peak_force_n": 5375.077,
+    "compression_mm": 0.37306209999999995,
+    "mass_g": 45.66374999999999,
+    "provisionally_eligible": true,
+    "numerical_status": "checks_incomplete",
+    "next_decision_source": "controller",
+    "review_error": "Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed",
+    "worker_seconds": 349.90193811489735
+  },
+  "best": {
+    "trial": 10,
+    "run_id": "8f1bb8565aa4",
+    "thickness_mm": 0.8,
+    "cells_xyz": "[2, 2, 4]",
+    "samples_per_cell": 8,
+    "duration_ms": 3.0,
+    "nodes": 5244,
+    "triangles": 9728,
+    "peak_force_n": 1488.86,
+    "compression_mm": 1.3064,
+    "mass_g": 21.77158,
+    "provisionally_eligible": true,
+    "numerical_status": "checks_incomplete",
+    "next_decision_source": "controller",
+    "review_error": "Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed",
+    "worker_seconds": 146.02060091705061
+  },
+  "review_counts": {
+    "controller": 12,
+    "llm": 8
+  },
+  "review_error_counts": {
+    "Local response reached its output limit. Use Auto effort or ask a narrower question; no truncated tool call was executed": 11,
+    "Reviewer returned invalid observations": 1
+  },
+  "force_reduction_percent": 72.30067587868974,
+  "mass_reduction_percent": 52.321962169116645,
+  "best_end_contact_force_n": 481.5123,
+  "best_end_contact_fraction_of_peak": 0.32341005870263156,
+  "best_restitution": null,
+  "no_new_simulations_started": true
+}

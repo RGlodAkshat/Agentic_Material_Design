@@ -1,0 +1,6 @@
+{
+  "execution_route": "Website normal Run simulation, not an agent campaign or historical validation-study runner.",
+  "time_budget": "No 300-second case budget was applied. The copied source protocol describes the historical study; only its predeclared measurement window and quality/comparison screens are reused here.",
+  "configuration": "Eight solver threads; no CPU affinity binding was applied; no runtime physics or loading settings were changed after submission.",
+  "timing_scope": "Native server preparation to final completion, with phase/event timings; browser preflight and transfer time kept outside the job timing."
+}

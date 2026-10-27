@@ -1,0 +1,9 @@
+{
+  "chat_url": "http://localhost:8876/agent?chat=715dbefaed86",
+  "campaign_id": "c0259d08455c",
+  "status": "completed",
+  "reason": "Agent stopped: Budget limit reached (4/4 simulations). The optimal design identified in Run 4 meets all constraints and significantly reduces peak force compared to baseline. No further runs are permitted or necessary given the clear trend and constraint satisfaction.",
+  "explicit_final_assessment_resume": true,
+  "total_native_launches": 4,
+  "errors": []
+}

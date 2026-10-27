@@ -1,0 +1,19 @@
+{
+  "local_sim/agent_experiments.py": "8e653e333d834dfc1a6375b44201f071c23f0c08c3dd4115f828c97ab62914c8",
+  "local_sim/agent.py": "a01e97d52121ddbdebf9b81b5b479f310f4961e51e3fe8f4080a94bb86992d3b",
+  "local_sim/agent_study.py": "6952e694dce977bd86379dc70dfff6785d895fdfc4315a476e6f63d0cd48ccae",
+  "local_sim/agent_analysis.py": "2f21c20f408052639efa226bd532eeef3ae13eda268f13a093429aeaf178c126",
+  "local_sim/study_journal.py": "9c5ad0eec5c996d50b614aae06902b8d1df22e8a199df50d812f296df3021755",
+  "local_sim/pipeline.py": "d97ab7b28e51ad666d7f6ac73de2a1a3a875fee2ff264ad5ae97a71ee98c70b5",
+  "local_sim/web.py": "812b3ff6f34ab98e808b4fe694e0d87f80ae72625d584fe1c2346918efba6f43",
+  "web/agent.js": "ce6af2fa11325350fcd9dbd83b31cb0fecc10cda88a9bd50131a97cd29f6bcd7",
+  "web/agent.html": "10be38e513cb6749f3cee7318d410a97868b0476b29532c74312bcc2c67e700f",
+  "web/agent-studies.js": "fc550b946633398f9ee2ae1549f613b9d56abbf8e38f6c0e675d95295478c090",
+  "web/agent-study-journal.js": "c3fd5dbfcbc4fe7bcd01cc632e0d2cf45628238bc7daf6acbadaa162b22ec45f",
+  "docs/agent_geometry.md": "24fe638e4f6c4aa1a0f450b6e2f2803762e81d17cd98b85cf18f9d8cb6bed613",
+  "docs/agent_investigation.md": "3dfa1a2ea34568e6c08f5a141ca678806667db15fc72848e579bc237310ccdd8",
+  "docs/agent_failures.md": "b7c7855afb720708a8078ae2810b53beff00893381826b369b0c0a125c6fda82",
+  "tests/test_agent_study.py": "2740da3a17b762e1c50ead25ce603d5fc78a06d93c2a2328e0509482aee0fabb",
+  "tests/test_agent_experiment_tools.py": "2c8beed4d517abc03cda88f372f7a03659b4c766b749196123dcde21d02aab31",
+  "README.md": "f625e174eeddc706a214c87632bc51b8565c55b135a1a0cefa28a53e6f74cbce"
+}

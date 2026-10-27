@@ -1,0 +1,10 @@
+{
+  "chat_url": "http://localhost:8876/agent?chat=507c0e1cdaab",
+  "journal_trials": 4,
+  "inline_graphs": 4,
+  "model_reviews": 4,
+  "axis_labels_visible": true,
+  "survives_reload": true,
+  "mobile_horizontal_overflow": false,
+  "browser_errors": []
+}

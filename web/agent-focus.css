@@ -1,0 +1,59 @@
+/* Keep space for the conversation; secondary controls live in small popovers. */
+#agent-site-header{display:grid;grid-template-rows:1fr;transition:grid-template-rows .18s ease}
+.agent-site-header-inner{min-height:0;overflow:hidden}
+.chat-header-folded #agent-site-header{grid-template-rows:0fr}
+.agent-chat-first .academic-masthead{padding:8px 24px}
+.agent-chat-first .iitb-wordmark{width:240px}
+.agent-chat-first .academic-institution>p,.agent-chat-first .academic-edition p{font-size:10px}
+.chat-sidebar-collapsed .agent-shell{grid-template-columns:0 minmax(0,1fr)}
+.chat-sidebar-collapsed #sidebar-slot{visibility:hidden;overflow:hidden;border:0}
+.agent-chat-first .agent-chat-heading{padding:9px 20px;align-items:center;min-height:52px}
+.agent-chat-first .agent-chat-heading h2{font-size:18px;line-height:1.4}
+.chat-heading-main{gap:7px}
+.chat-heading-actions{display:flex;align-items:center;gap:4px}
+#open-chats,#quick-new-chat,#toggle-site-header,#open-tools{display:inline-flex;flex-shrink:0}
+#toggle-site-header .agent-icon{transform:rotate(180deg)}
+.chat-header-folded #toggle-site-header .agent-icon{transform:none}
+.agent-chat-first .agent-composer{width:min(980px,calc(100% - 40px));align-self:center;margin:5px 20px 10px;padding:7px 10px;border-radius:15px;box-shadow:0 2px 12px #173e6508}
+.agent-chat-first .agent-composer textarea{height:42px;min-height:42px;max-height:144px;padding:8px 5px 5px;font-size:14px;line-height:1.6;overflow-y:auto}
+.agent-chat-first .agent-composer-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-direction:row}
+.compact-composer-tools{display:flex;align-items:center;gap:3px;min-width:0}
+.compact-setting-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:31px;padding:5px 7px;border:1px solid transparent;background:transparent;border-radius:7px;color:#476580;cursor:pointer;font:11px/1.35 var(--sans);min-width:0}
+.compact-setting-button:hover,.compact-setting-button[aria-expanded=true]{background:#edf3f8;border-color:#d8e3ed}
+.compact-setting-button .agent-icon{width:14px;height:14px}
+.compact-setting-button [data-icon=arrow] .agent-icon{width:11px;height:11px}
+#composer-mode-label{max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#composer-model-label{max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#composer-study-toggle[data-policy=run]{color:#8b5d23;background:#fcf5e9;border-color:#ead9bb}
+.agent-chat-first #send-message{min-width:32px;min-height:32px;height:32px;width:32px;padding:6px;border-radius:9px;flex:none}
+.agent-chat-first #send-message .agent-icon{width:17px;height:17px}
+.agent-chat-first #stop-response{min-height:32px;padding:6px 9px;font-size:11px;white-space:nowrap;flex:none}
+.agent-chat-first .composer-chips{margin:1px 0 3px;max-height:80px;overflow:auto}
+.agent-chat-first .composer-chip{font-size:10px;padding-block:2px}
+.agent-chat-first .agent-turn-progress{padding:2px 20px}
+.agent-chat-first #turn-stage{display:inline-block;max-width:min(760px,calc(100vw - 80px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.composer-popover{position:fixed;inset:auto;margin:0;width:min(340px,calc(100vw - 24px));max-height:min(560px,75dvh);overflow:auto;padding:18px;border:1px solid #cfdeea;border-radius:12px;background:#fff;color:var(--navy);box-shadow:0 9px 35px #173e6526}
+.composer-popover::backdrop{background:transparent}
+.composer-popover h3{font:600 14px/1.4 var(--sans);margin:0 0 15px}
+.composer-popover label{display:block;font-size:11px;color:#5e758b;margin:0 0 6px}
+.composer-popover select{width:100%;min-width:0;padding:9px 10px;margin:0 0 13px;border:1px solid #cddce8;border-radius:6px;font-size:12px;color:var(--navy);background:#fbfcfe}
+.composer-popover .composer-models{display:block;max-width:none}
+.composer-popover .setting-explanation{font-size:11px;line-height:1.7;color:#708397;margin:8px 0 0}
+.composer-context-actions{display:flex;gap:8px}
+.composer-popover .composer-tool{font-size:12px;padding:8px 10px;min-height:36px}
+.composer-popover .agent-icon{width:16px;height:16px}
+@media(max-width:860px){.chat-sidebar-collapsed .agent-shell{grid-template-columns:minmax(0,1fr)}.agent-chat-first .agent-chat-heading{padding:7px 12px;min-height:48px}.agent-chat-first .agent-composer{width:calc(100% - 20px);margin:4px 10px 8px}.agent-chat-first .academic-masthead{padding:7px 15px}.agent-chat-first .iitb-wordmark{width:220px}}
+@media(max-width:500px){.agent-chat-first .agent-chat-heading h2{font-size:16px}.chat-heading-main{gap:2px}.chat-heading-actions{gap:0}.agent-chat-first .agent-composer{padding:6px 7px}.compact-setting-button{font-size:10px;padding:5px;gap:3px;min-height:34px}#composer-model-label{max-width:100px}#composer-mode-label{max-width:52px}#composer-study-toggle>[data-icon=flask]{display:none}.compact-composer-tools{gap:1px}.agent-chat-first .agent-composer textarea{font-size:13px}.agent-chat-first #stop-response{font-size:10px;padding:6px}.composer-popover{padding:16px}.agent-chat-first .agent-turn-progress{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){#agent-site-header{transition:none}}
+.prompt-queue{border-bottom:1px solid #dae5ee;margin:0 0 5px;font-size:11px}
+.prompt-queue>summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;padding:5px;color:#173e65;list-style:none}
+.prompt-queue>summary>span:last-child{color:#647f96;font-size:10px}
+.prompt-queue-actions{display:flex;gap:6px;padding:4px}
+.prompt-queue-actions .agent-button{font-size:10px;padding:4px 8px;min-height:28px}
+#prompt-queue-list{list-style:none;padding:0;margin:0;max-height:150px;overflow:auto;overscroll-behavior:contain}
+#prompt-queue-list li{display:flex;align-items:center;gap:8px;padding:6px;border-top:1px solid #edf1f6}
+#prompt-queue-list li>div{min-width:0;flex:1}
+#prompt-queue-list p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#prompt-queue-list small{display:block;color:#6c8092;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+#prompt-queue-note{margin:5px;font-size:10px;color:#647f96}
+.agent-chat-first #send-message[data-queued=true]{background:#23767b}

@@ -1,0 +1,7 @@
+{
+  "stage": "real_tool_roundtrip",
+  "status": "passed",
+  "elapsed_s": 59.00040827994235,
+  "stdout": "{\"configured\": true, \"model\": \"qwen3.5:35b\", \"effort\": \"auto\", \"authentication\": \"Local Ollama\", \"web_search_available\": false, \"message\": \"Downloaded local model; inference is checked when sending a message\", \"digest\": \"72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567\", \"model_bytes\": 22069592181}\nThe returned status is LOCAL_TOOL_OK_742.\n{\"generated_tokens\": 13, \"generation_ns\": 60118000, \"prompt_tokens\": 81, \"context_tokens\": 32768}\n",
+  "stderr": ""
+}

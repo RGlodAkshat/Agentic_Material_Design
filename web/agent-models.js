@@ -56,14 +56,14 @@ export function initModelSettings(provider){
     const note=current.effort_notes?.[selection.effort]||effortNotes[selection.effort];
     $('agent-model-note').textContent=(current.available===false?current.availability_message+' ':current.description+' ')+note+' Applies to the next message; running responses keep their settings.';
     modelSelect.title=current.description;effortSelect.title=note;
-    $('agent-provider').textContent=llmLabel(selection)+(current.provider==='ollama'?' · On this computer':' · Vertex ADC');
+    $('agent-provider').textContent=llmLabel(selection)+(current.provider==='ollama'?' · Self-hosted Ollama':' · Vertex ADC');
     $('agent-provider-dot').classList.toggle('available',current.available!==false);
     const local=current.provider==='ollama';
     const research=$('chat-mode').querySelector('option[value="research"]');
     if(research)research.disabled=local;
     if(local&&$('chat-mode').value==='research')$('chat-mode').value='chat';
     const privacy=$('agent-privacy-note');
-    if(privacy)privacy.textContent=local?'Runs on this computer. Web research unavailable; attach files or saved runs.':'Selected context is sent to Gemini through Vertex ADC.';
+    if(privacy)privacy.textContent=local?'Runs on the website host. Attach files or saved runs; web research unavailable.':'Selected context is sent to Gemini through Vertex ADC.';
     document.dispatchEvent(new Event('agent-model-updated'));
   }
   function save(){

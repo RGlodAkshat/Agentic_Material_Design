@@ -3,6 +3,7 @@ const chapters = [
   {id: 'mathematics', label: 'Mathematics', kicker: 'CHAPTER 02 · UNDERSTAND THE FORMULATION'},
   {id: 'implementation', label: 'Code & implementation', kicker: 'CHAPTER 03 · FOLLOW THE SOURCE CODE'},
   {id: 'validation', label: 'Validation & evidence', kicker: 'CHAPTER 04 · CHECK THE EVIDENCE'},
+  {id: 'experiments', label: 'Experiments and Results', kicker: 'CHAPTER 05 · CONNECT THEORY WITH MEASURED RESULTS'},
 ];
 const $ = id => document.getElementById(id);
 const clean = text => String(text).normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -41,6 +42,13 @@ function searchChapter() {
     record.element.hidden = !match;
     record.link.hidden = !match;
     if (match) matches++;
+    for(const detail of record.element.querySelectorAll('.math-technical')){
+      if(query&&match){
+        if(detail.dataset.beforeSearch===undefined)detail.dataset.beforeSearch=String(detail.open);
+        const main=record.element.cloneNode(true);main.querySelectorAll('.math-technical').forEach(node=>node.remove());
+        if(!words.every(word=>clean(main.textContent).includes(word)))detail.open=true;
+      }else if(detail.dataset.beforeSearch!==undefined){detail.open=detail.dataset.beforeSearch==='true';delete detail.dataset.beforeSearch}
+    }
   }
   $('clear-search').hidden = !query;
   $('no-matches').hidden = matches > 0;
@@ -139,6 +147,10 @@ async function init() {
     $('chapter').setAttribute('aria-busy', 'false');
     const words = records.reduce((count, record) => count + record.searchText.split(' ').length, 0);
     $('chapter-meta').textContent = `${records.length} sections · About ${Math.ceil(words/220)} minutes to read · Stored with the local application`;
+    if(guide.readingMode==='walkthrough'){
+      const mainWords=records.reduce((count,record)=>{const copy=record.element.cloneNode(true);copy.querySelectorAll('.math-technical').forEach(node=>node.remove());return count+clean(copy.textContent).split(' ').length},0);
+      $('chapter-meta').textContent=`${records.length} steps · About ${Math.ceil(mainWords/220)} minutes for the walkthrough · Optional technical details · Stored with the local application`;
+    }
     for (const chapter of chapters.filter(item => item.id !== current.id)) {
       const link = document.createElement('a'), label = document.createElement('small');
       link.href = `/guide/${chapter.id}`;

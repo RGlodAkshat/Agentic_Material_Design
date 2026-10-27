@@ -346,7 +346,12 @@ class SimulationApp:
                 try:
                     check_cancelled()
                     if action != "solve":
-                        prepare_case(job["request"], directory)
+                        loader = getattr(self, "validated_mesh_loader", None)
+                        cached = loader(job["request"]) if loader else None
+                        if cached:
+                            prepare_case(job["request"], directory, validated_mesh=cached)
+                        else:
+                            prepare_case(job["request"], directory)
                     check_cancelled()
                     if action != "prepare":
                         run_prepared(directory, self.solver)
@@ -404,13 +409,19 @@ class Handler(BaseHTTPRequestHandler):
         return self.server.app
 
     def _trusted(self):
-        host = urlsplit("http://" + self.headers.get("Host", "")).hostname
-        if host not in ("127.0.0.1", "localhost", "::1"):
+        target = urlsplit("http://" + self.headers.get("Host", ""))
+        if target.hostname not in ("127.0.0.1", "localhost", "::1") or target.username is not None or target.password is not None:
             raise PermissionError("This application accepts localhost requests only")
         origin = self.headers.get("Origin")
         if origin:
             source = urlsplit(origin)
-            if source.scheme != "http" or source.hostname not in ("127.0.0.1", "localhost", "::1") or source.port != self.server.server_port:
+            # SSH forwarding can expose this server on a different laptop port.
+            # Compare the browser origin with its requested localhost authority,
+            # not the port on the remote listening socket. Host remains loopback
+            # only, and a different browser host or port is still rejected.
+            if (source.scheme != "http" or source.hostname != target.hostname or
+                    (source.port if source.port is not None else 80) !=
+                    (target.port if target.port is not None else 80)):
                 raise PermissionError("Cross-origin requests are not allowed")
 
     def _body(self):
@@ -498,7 +509,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._file(self.app.web / "index.html")
             if path == "/agent":
                 return self._file(self.app.web / "agent.html")
-            if path in ("/guide", "/guide/inputs", "/guide/mathematics", "/guide/implementation", "/guide/validation"):
+            if path in ("/guide", "/guide/inputs", "/guide/mathematics", "/guide/implementation", "/guide/validation", "/guide/experiments"):
                 return self._file(self.app.web / "guide.html")
             if path.startswith("/assets/"):
                 target = (self.app.web / path[8:]).resolve()

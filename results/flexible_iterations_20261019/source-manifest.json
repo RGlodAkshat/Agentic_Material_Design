@@ -1,0 +1,10 @@
+{
+  "local_sim/campaigns.py": "70b409ecc2c378c2d2a79691efb460b06db18011c20166579742ecc40c59279a",
+  "local_sim/agent.py": "85be0ccce69142fe7149f9b3d540765bf5ea6dcb2cd670d621c0d70345a151ac",
+  "local_sim/agent_imports.py": "fe15f8723d0bc31fd488207e8ec6771b72141d86d15e1659d0352dd2debc661b",
+  "web/agent.html": "6d44f2e668c6a89b062ad8026e71ee3e16c67c1a1806252060c12868fb7b9022",
+  "web/agent.js": "9e9d9c05fea594d63508048c6e968b757e997aead6660449c067466587131916",
+  "tests/test_agent_iteration_limits.py": "2e007fbd1deab0f6f41b5d8340072b5e6ea1be8ecb880e69911844edc45c2d25",
+  "tests/test_agent.py": "d7f3a0e59c932e2ba433f4500ec33138a607bdfef848fba07bed2b84b95cb200",
+  "README.md": "445bf9a2a377699a5a01d8e3aa0d2ce646a259f5ecdc6b0663fd219e63f3e55a"
+}
