@@ -16,7 +16,7 @@ try {
    }
   }
  }
- $issues | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $PSScriptRoot 'qa/text-overflow.json')
+ ConvertTo-Json -InputObject @($issues) -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $PSScriptRoot 'qa/text-overflow.json')
  $issues | Format-Table -AutoSize
  Write-Output ('Overflow warnings: ' + $issues.Count)
 } finally {if ($deck) {$deck.Close()}; $app.Quit()}

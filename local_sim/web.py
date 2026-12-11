@@ -107,6 +107,8 @@ class SimulationApp:
         self.submissions = {}
         self._agent = None
         self._agent_init_lock = threading.Lock()
+        self._printing = None
+        self._printing_init_lock = threading.Lock()
         self._solver_status_cache = (0, None)
         self.curated = {}
         for identifier, name, relative in (
@@ -139,6 +141,16 @@ class SimulationApp:
         if self._agent is not None:
             self._agent.close()
         self.executor.shutdown(wait=True)
+        if self._printing is not None:
+            self._printing.close()
+
+    @property
+    def printing(self):
+        with self._printing_init_lock:
+            if self._printing is None:
+                from .printing import PrintExportService
+                self._printing = PrintExportService(self)
+            return self._printing
 
     @property
     def agent(self):
@@ -518,6 +530,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self._file(target)
             if path == "/api/bootstrap":
                 return self._send(self.app.bootstrap())
+            printing = re.fullmatch(r"/api/printing/exports/([a-f0-9]{24})(?:/([^/]+))?", path)
+            if printing:
+                key, name = printing.groups()
+                if name is None:
+                    return self._send(self.app.printing.status(key))
+                target = self.app.printing.file(key, name)
+                if name == "printing-package.zip":
+                    run_id = self.app.printing.status(key)["run_id"]
+                    filename = "tpms-" + re.sub(r"[^a-zA-Z0-9_-]", "_", run_id) + "-" + key[:8] + ".zip"
+                    return self._send(target.read_bytes(), "application/zip", attachment=filename)
+                return self._file(target, attachment=name not in ("preview.svg", "section.svg"))
             if path == "/api/runs":
                 return self._send({"runs": self.app.list_runs(), "solver": self.app.solver_status()})
             if path == "/api/references":
@@ -544,6 +567,8 @@ class Handler(BaseHTTPRequestHandler):
             if item == "progress":
                 detail = self.app.run_detail(identifier)
                 return self._send(progress_snapshot(directory, detail["state"], identifier=identifier, request=detail.get("request")))
+            if item == "printing-exports":
+                return self._send(self.app.printing.list_for_run(identifier))
             if item == "mesh":
                 return self._file(directory / "mesh.json")
             if item == "animation":
@@ -607,6 +632,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(self.app.preflight.evaluate(body["request"], solver=self.app.solver_status()))
             if path == "/api/jobs":
                 return self._send(self.app.submit(body["request"], body.get("action", "prepare")), status=HTTPStatus.ACCEPTED)
+            match = re.fullmatch(r"/api/runs/([^/]+)/printing-export", path)
+            if match:
+                return self._send(self.app.printing.submit(match[1], body), status=HTTPStatus.ACCEPTED)
             match = re.fullmatch(r"/api/runs/([^/]+)/solve", path)
             if match:
                 return self._send(self.app.solve_prepared(match[1]), status=HTTPStatus.ACCEPTED)

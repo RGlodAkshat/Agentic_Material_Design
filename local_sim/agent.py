@@ -160,6 +160,9 @@ for _name in ("plan_agent_study", "run_agent_study"):
         _study_properties, ["title", "objective", "request_json", "rationale", "max_simulations"]))
 TOOLS.append(declaration("read_reference", "Read the mechanical reference index or one topic: core, geometry, impact, investigation.", {"topic": STRING}, ["topic"]))
 TOOLS.extend([
+    declaration("generate_print_package", "Generate a downloadable solid STL/3MF printing geometry ZIP for a prepared/completed saved run. Uses a separate worker; never runs or changes a simulation. Returns an export_id immediately and attaches a live download card in chat. Slicer and trial-print checks remain required. Call only when printing/export is requested.",
+        {"run_id": STRING, "nozzle_diameter_mm": {"type": "number", "enum": [.2, .4, .6, .8]}, "nozzle_confirmed": {"type": "boolean"}}, ["run_id"]),
+    declaration("read_print_export", "Read progress, failure diagnostics or download links for an existing printing export. Do not busy-poll; the chat card tracks progress automatically.", {"export_id": STRING}, ["export_id"]),
     declaration("validate_mesh", "Fully prepare/project/audit a mesh and solver decks without executing a solver. Unlike a counts preview this can fail mesh quality. Result is reusable for the exact configuration.", {"request_json": STRING}, ["request_json"]),
     declaration("list_experiments", "Search a study's recorded experiment ledger, including actual inputs, errors, checks and timing.", {"campaign_id": STRING, "query": STRING, "status": STRING}, ["campaign_id"]),
     declaration("read_experiment", "Retrieve the full saved experiment and diagnostics from a study.", {"campaign_id": STRING, "run_id": STRING}, ["campaign_id", "run_id"]),
@@ -479,6 +482,16 @@ class AgentService:
             return self.execution.perform(name, args, turn)
         if name == "read_reference":
             return reference(self.app.root, args.get("topic", "index"))
+        if name in ("generate_print_package", "read_print_export"):
+            if name == "generate_print_package" and len(self.store.read("turns", turn["id"])["artifacts"]) >= 8:
+                raise ValueError("This response already has eight attachments; request the printing package in a new message")
+            result = self.app.printing.submit(args["run_id"], {k: args[k] for k in ("nozzle_diameter_mm", "nozzle_confirmed") if k in args}) if name == "generate_print_package" else self.app.printing.status(args["export_id"])
+            if name == "generate_print_package":
+                self._add_artifact(turn["id"], {"kind": "printing_export", "id": result["id"],
+                                               "export_id": result["id"], "run_id": result["run_id"]})
+            manufacturing = {k: result["report"][k] for k in ("geometry_status", "slicing_status", "trial_print_status", "outer_dimensions_mm", "solid_estimated_mass_kg", "warnings")} if result.get("report") else None
+            return {k: v for k, v in result.items() if k not in ("events", "report")} | {"export_id": result["id"], "manufacturing": manufacturing,
+                "scope": "Saved-mesh solid geometry package; no simulation launched. The live chat card tracks completion. Slicer review and a trial print are required."}
         if name == "validate_mesh":
             request = json.loads(args["request_json"])
             preview = self.app.preflight.evaluate(request, solver=self.app.solver_status())

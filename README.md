@@ -573,3 +573,8 @@ does not guarantee that the model will complete every iteration: it may reach
 the goal, stop with a reason, or pause on an error. Saved results and the study
 journal remain available. Configuration batches may also exceed 20 entries,
 subject to their approved case count and the existing import/request byte limits.
+
+
+### On-demand 3D printing geometry packages
+
+Open a prepared or completed run in **Results**, then use **3D printing package → Generate printing ZIP**. The isolated exporter produces solid STL/3MF geometry, previews, a manufacturing report and source parameters. The agent can generate the same live download card when asked. See [printing export instructions](docs/printing_export.md) for geometry assumptions, H2S nozzle options and the Bambu Studio review workflow.

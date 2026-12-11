@@ -106,7 +106,8 @@ ACTION_NAMES = ["get_capabilities", "read_reference", "read_run", "read_history"
                 "diagnose_run", "compare_runs", "plot_history", "plot_histories",
                 "list_runs", "list_imports", "read_import", "read_memory", "get_example",
                 "preview_configuration", "validate_mesh", "list_experiments", "read_experiment",
-                "compare_configurations", "study_report", "write_notebook", "propose_experiment", "finish_study"]
+                "compare_configurations", "study_report", "write_notebook", "propose_experiment", "finish_study",
+                "generate_print_package", "read_print_export"]
 ACTION_SCHEMA = {"type": "object", "properties": {
     "tool": {"type": "string", "enum": ACTION_NAMES},
     "arguments_json": {"type": "string", "maxLength": 18000},
@@ -176,6 +177,10 @@ Tool arguments:
 get_capabilities: {}.
 read_reference: {topic: index|core|geometry|impact|investigation|failures}.
 read_run, read_logs, diagnose_run: {run_id}.
+generate_print_package: {run_id, nozzle_diameter_mm?: 0.2|0.4|0.6|0.8, nozzle_confirmed?: boolean}.
+Only use when the user requests a printing export. It starts a separate geometry
+worker, not a simulation; a live chat card tracks it. read_print_export: {export_id}.
+Do not busy-poll exports or count them as simulations. No slicer/G-code is generated.
 list_runs, list_imports, read_memory: {}. read_import: {import_id}.
 get_example: {example_id}; use this only as editable reference, preserve the brief.
 read_history: {run_id, fields?: [column names]}.

@@ -1,49 +1,63 @@
 # DDP Project Presentation
 
-30 slides, widescreen 16:9, with editable PowerPoint text, tables and diagrams, numerical charts, specimen renders and detailed presenter notes.
+34 widescreen slides with editable text, tables and diagrams, original result charts, specimen renders and detailed presenter notes.
 
-- Account-specific Canva editor/view links are stored locally in `canva_design.json`, excluded from Git.
-- `DDP_Project_Presentation_Akshat_Kumar.pptx`: original editable presentation.
-- `DDP_Project_Presentation_Akshat_Kumar.pdf`: rendered by Microsoft PowerPoint.
-- `assets/`: reproducible chart SVGs/PNGs and undeformed specimen renders.
-- `slide_manifest.json`: titles, palette and evidence provenance.
-- `canva_design.json`: final Canva design ID, links and verification receipt.
-- `qa/`: rendered slides, contact sheets and layout checks.
+The approved content source is `../DDP_Project_Presentation_EDITABLE.md`. The older `30_Slides.md` file is retained as a previous outline.
 
-The final Canva design is **DAHZJmXoUPw**, titled **FINAL · DDP Project Presentation · Akshat Kumar · 30 Slides**. An earlier import without the FINAL prefix was used during checks.
+- `DDP_Project_Presentation_Akshat_Kumar.pptx`: editable final deck.
+- `DDP_Project_Presentation_Akshat_Kumar.pdf`: static PDF rendered by Microsoft PowerPoint.
+- `assets/`: recorded-data charts in PNG/SVG, specimen renders and the illustrative compression animation.
+- `slide_manifest.json`: slide titles, palette and evidence provenance.
+- `canva_design.json`: local account-specific final design links and verification receipt; excluded from Git.
+- `qa/`: rendered slides, contact sheets and layout checks; excluded from Git.
+
+## Presentation flow
+
+| Slides | Content |
+|---|---|
+| 1-2 | IIT Bombay cover and autonomous mechanical-investigation aim |
+| 3-4 | End-to-end system overview and detailed decision/execution flow |
+| 5-14 | Mechanical tests, inputs, TPMS geometry, mesh, material law, FEM and outputs |
+| 15-21 | Qwen specifications, server, knowledge resources, context and tools |
+| 22-23 | Iterative feedback, user choices and resource supervision |
+| 24-25 | Protective-insert use case and recorded impact-study definition |
+| 26-30 | All ten runs, a recorded decision, best candidate, plots and runtime |
+| 31-33 | Damage/fracture and LLM limitations; models, knowledge and laboratory tests |
+| 34 | Conclusions and discussion |
+
+Resource descriptions on slide 18 use plain-language information types, without file or function names. The tool table appears separately. Detailed content from every approved Markdown section is retained in its corresponding presenter notes.
+
+## Canva and downloadable files
+
+Canva MCP generated a complete 35-page design pass, `DAHZMfi9FvU`. The final PowerPoint applies the reviewed layout while restoring the official logo, original scientific figures and the exact seven-column results table. The current deck removes former slide 8 and contains 34 slides. This verified PowerPoint is imported as a new final Canva copy; local `canva_design.json` records its returned design ID and links.
+
+The user chose to continue with the current connector account and downloadable files. That connector's account may differ from the account signed into the user's browser. The local PPTX and PDF are the primary deliverables and can be imported into the user's own Canva account.
+
+Slide 24 embeds a 61-frame illustrative compression GIF. Deformation is exaggerated and is labelled as a concept illustration. Use PowerPoint Slide Show for the GIF and subtle fades; the PDF contains a static frame. Canva animation playback has not been independently verified.
 
 ## Rebuild
 
-From the repository root, using the project environment with `python-pptx`, Matplotlib, NumPy, Pillow and the geometry dependencies installed:
+From the repository root, using the project environment with python-pptx, Matplotlib, NumPy, Pillow and the geometry dependencies:
 
 ```powershell
 .venv\Scripts\python.exe -X utf8 reports/ddp_report/build_presentation.py
+powershell -NoProfile -ExecutionPolicy Bypass -File reports/ddp_report/presentation/animate_opening.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File reports/ddp_report/presentation/render_presentation.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File reports/ddp_report/presentation/check_text_layout.ps1
 ```
 
-The rendering/checking scripts require Microsoft PowerPoint on Windows. The builder reads frozen results and reconstructs undeformed geometry; it does not launch FEM simulations or model inference. Rebuilding the local presentation does not update Canva automatically.
+Rendering and text-fit checks require Microsoft PowerPoint on Windows. The builder reads frozen results and reconstructs undeformed geometry; it does not launch simulations or model inference. Rebuilding locally does not update Canva automatically.
 
-## Evidence and design checks
+## Evidence and checks
 
-- Source: `web/guides/experiment-1/snapshot.json` and preserved baseline/Run 9 histories.
-- The completed study contains **10 successful simulations out of 13 allowed**, followed by a pause. Preparation-validation failures remain distinct.
-- Body copy was shortened for presentation; the original 30-slide outline remains in the speaker notes.
-- Curves use recorded histories. The generated chart assets are raster/vector figures; text, tables and diagrams remain editable PowerPoint objects.
-- PowerPoint rendered 30 landscape pages. Its text bounds reported zero overflow warnings after revision.
-- Canva import retained 30 pages, the slide text and the original notes in the initial import; the final import uses the same complete note content.
+- Frozen data: `web/guides/experiment-1/snapshot.json` and preserved baseline/Run 9 histories.
+- The study contains 10 completed simulations out of 13 allowed, followed by a pause. Mesh-validation failures are recorded separately.
+- The results table retains all ten rows and all seven columns, including peak force, compression and mass, at the approved display precision.
+- Run 9: 850.02 N, 1.8610 mm and 8.810 g. Peak-force reduction versus baseline: 83.99%.
+- Model specifications distinguish 35B total from approximately 3B active parameters and the configured 32,768-token context.
+- Recorded study: 23 actions. Current interface: 25, including the two printing-export actions.
+- Numerical graphs use measured values and physical units. Geometry renders reproduce saved requests, with node counts checked against the snapshot.
+- PowerPoint text, tables and flowcharts remain editable. Scientific chart images are accompanied by PNG/SVG source assets.
+- Verification confirmed 34 landscape PDF pages, zero page rotation, complete approved presenter notes, an embedded animated GIF and zero PowerPoint text-overflow warnings.
 
-## Visualisation inventory and local specialist passes
-
-| Visual family | Job and encoding | Evidence / QA |
-|---|---|---|
-| Software architecture and deployment | Editable component diagrams and directed workflows | Code/deployment notes; inspect direction, labels and boundaries |
-| Context and retrieval pipeline | Labelled source groups and directed information flow | `AgentResearcher.context()` and the study tool definitions |
-| TPMS specimens | Geometry reconstruction, stable camera and topology colours | Saved requests; node counts asserted against the snapshot |
-| Search chart | Zero-based force bars by run, topology colour, best-so-far step | All ten recorded metrics; no smoothed or predicted values |
-| Force/travel scatter | Run-number labels and the chosen 2.5 mm constraint | Recorded maxima; staggered labels for nearby observations |
-| Force history | Baseline and Run 9 curves in physical milliseconds | All 6,000 rows per run; peak equality asserted |
-| Result tables and metrics | Editable text and tables, explicit units | Exact saved values with stated display rounding |
-| Limits and future work | Separate physical-model and LLM reliability groups | Consistent with the report and recorded pause |
-
-Local specialist passes followed the data-visualization router, reports/slides automation, architecture-diagram, statistical-honesty and export-testing guidance. Navy/ivory structure, teal focus, gold Diamond and purple Primitive are used consistently. Run numbers provide labels independent of colour. The PowerPoint/PDF and the full Markdown notes provide static/offline access.
+Navy/ivory, teal emphasis, gold Diamond and purple Primitive are used consistently. Run numbers identify designs independently of colour. The final flowchart was inspected for arrow routes and readable labels. The report's source-grounded data and the reviewed outline govern numerical claims.

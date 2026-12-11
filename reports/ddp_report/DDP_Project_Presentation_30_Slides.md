@@ -2,36 +2,55 @@
 
 **DDP Project — 1 | Indian Institute of Technology Bombay**
 
-**Akshat Kumar · 22B4513**  
-Department of Mechanical Engineering  
+**Akshat Kumar · 22B4513**
+Department of Mechanical Engineering
 Supervisor: **Prof. Alankar Alankar**
 
-**From a research goal to experiments, measured results and the next decision.**
+**Project aim:** An AI agent that independently investigates mechanical-engineering problems.
 
-- An LLM agent connected to simulation, analysis, plotting and memory tools.
-- First application: computational design of lightweight TPMS lattices.
-- Demonstration: a ten-run PLA impact-design investigation.
-
-**Visual direction:** A large TPMS specimen beside a circular “Goal → Experiment → Result → Decision” graphic. Use a clean ivory/navy theme with teal highlights throughout the deck.
+**Visual direction:** A clean cover with one short project-aim subtitle. Place the official, unmodified IIT Bombay logo/wordmark on a white panel, with the project title, author and supervisor. Retain the undeformed TPMS specimen as a project image. No motivation, workflow, experiment results or body paragraphs on the cover.
 
 ---
 
-# 02 · Motivation: Let the Agent Conduct the Investigation
+# 02 · An Agent That Pursues an Engineering Problem
 
-- Engineering research repeatedly asks: **What should we test next, and why?**
-- Each experiment requires geometry, material inputs, loading conditions, meshing, execution, interpretation and documentation.
-- A researcher normally coordinates these steps manually and transfers information between different tools.
-- Our aim is to give an AI agent an engineering workspace in which it can carry out this process toward a user-defined goal.
-- The user supplies the objective and limits; the agent proposes experiments and responds to their measured outcomes.
-- A practical application is a lightweight protective insert that reduces impact force while staying within a compression limit.
+**Give it an engineering problem. Let it investigate independently.**
 
-**Key message:** The project is a reusable agent-led experimentation framework. Lattice optimisation is its first detailed case study.
+The aim is to build an AI agent that can pursue a user-defined mechanical-engineering problem. It should plan and conduct computational experiments, study the evidence and choose what to investigate next towards the goal.
 
-**Visual direction:** Show the manual workflow as disconnected tasks, then connect them through one central agent.
+The user provides the objective and constraints. The agent uses the available engineering tools to investigate the problem and adapt its experiment choices as evidence becomes available.
+
+**Personal motivation, briefly:** I am interested in AI agents and wanted to combine that interest with mechanical engineering.
+
+**Visual direction:** Make autonomous engineering investigation the main message. Retain the AI-agents and mechanical-engineering panels. Keep personal motivation to one short footer line. Leave detailed tool workflows and study outcomes to later slides.
 
 ---
 
-# 03 · Research and Industrial Context
+# 03 · User Story: Protect a Delicate Instrument During Transport
+
+**A practical need**
+
+Imagine transporting a delicate laboratory instrument inside a protective case. We need a lightweight insert that cushions an impact, fits inside the available space and does not compress too far.
+
+> “I need a light, compact insert that cushions a drop without compressing too far.”
+
+**Why lower the force peak?**
+
+A stiff insert can stop motion abruptly and produce a large force spike. A more compliant lattice can spread the impact over greater time and deformation. The design challenge is to reduce the peak while keeping compression and mass within the chosen limits.
+
+**The design task**
+
+Design a PLA lattice cushion inside a 50 × 50 × 50 mm envelope. Minimise peak contact force in the prescribed impact test, with maximum compression no greater than 2.5 mm and specimen mass no greater than 50 g.
+
+These are the selected study requirements. The transport-case story illustrates a possible application; it is not a completed product test or certification.
+
+**Visual direction:** Show a sectioned transport case, a generic measurement instrument and a cellular insert. Animate a small, exaggerated compression of the insert to explain its role. Label the visual as a concept illustration. Keep the agent workflow, unattended execution and measured study outcome for the later slides.
+
+**Static fallback:** The PDF shows the undeformed instrument-and-insert illustration. The PowerPoint includes the illustrative compression GIF and subtle fades.
+
+---
+
+# 04 · Research and Industrial Context
 
 **Three research directions inform the project:**
 
@@ -49,7 +68,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 04 · Project Objectives and Scope
+# 05 · Project Objectives and Scope
 
 1. Translate a user’s engineering goal into a sequence of computational experiments.
 2. Let the agent select multiple supported geometric parameters together.
@@ -65,7 +84,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 05 · What We Built: An Integrated Research Workspace
+# 06 · What We Built: An Integrated Research Workspace
 
 | Layer | Main responsibility |
 |---|---|
@@ -84,7 +103,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 06 · System Architecture: How Everything Connects
+# 07 · System Architecture: How Everything Connects
 
 **Main path:**
 
@@ -103,7 +122,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 07 · Server Infrastructure and Compute Allocation
+# 08 · Server Infrastructure and Compute Allocation
 
 **Recorded Linux workstation:**
 
@@ -127,7 +146,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 08 · How the Website Runs Remotely
+# 09 · How the Website Runs Remotely
 
 1. The server hosts the Python website on loopback port **8765**.
 2. Ollama serves the local model privately on port **11434**.
@@ -144,7 +163,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 09 · The LLM: Qwen3.5-35B-A3B
+# 10 · The LLM: Qwen3.5-35B-A3B
 
 | Property | Recorded setup |
 |---|---|
@@ -168,7 +187,7 @@ Supervisor: **Prof. Alankar Alankar**
 
 ---
 
-# 10 · What the Agent Receives Before Each Decision
+# 11 · What the Agent Receives Before Each Decision
 
 The application constructs a structured context containing:
 
@@ -188,7 +207,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 11 · Knowledge, Memory and Notebook: Different Roles
+# 12 · Knowledge, Memory and Notebook: Different Roles
 
 | Source | Information it provides |
 |---|---|
@@ -207,7 +226,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 12 · The Data Retrieval and Context Pipeline
+# 13 · The Data Retrieval and Context Pipeline
 
 **Question → Select source → Read through a tool → Summarise/validate → Return structured data → Update context**
 
@@ -225,7 +244,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 13 · Agent Tools: Inspect, Diagnose and Explain
+# 14 · Agent Tools: Inspect, Diagnose and Explain
 
 | Tools | Typical purpose |
 |---|---|
@@ -244,7 +263,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 14 · Agent Tools: Design and Execute the Next Experiment
+# 15 · Agent Tools: Design and Execute the Next Experiment
 
 | Tool | Input | Returned or saved output |
 |---|---|---|
@@ -264,7 +283,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 15 · How the Agent Decides What to Do Next
+# 16 · How the Agent Decides What to Do Next
 
 1. Read the goal, current result, trial table and notebook.
 2. Request additional information when a metric or failure needs explanation.
@@ -283,7 +302,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 16 · The Research Journal: What the User Can Inspect
+# 17 · The Research Journal: What the User Can Inspect
 
 - The chat shows the task, model responses, public decision notes and tool activity.
 - Study cards display the active simulation, progress, engine ETA and stage.
@@ -300,7 +319,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 17 · The Design Space: What Is a TPMS Lattice?
+# 18 · The Design Space: What Is a TPMS Lattice?
 
 - A lattice is a repeating architecture that combines solid walls with empty space.
 - Our structures use connected curved sheets defined through periodic surface equations.
@@ -319,7 +338,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 18 · Turning the Geometry into a Finite-Element Mesh
+# 19 · Turning the Geometry into a Finite-Element Mesh
 
 **Implicit surface → Sampling grid → Marching cubes → Projection/smoothing → Quality audit → Solver mesh**
 
@@ -342,7 +361,7 @@ The application constructs a structured context containing:
 
 ---
 
-# 19 · Material Model and Geometry–Mass Relationships
+# 20 · Material Model and Geometry–Mass Relationships
 
 **Assumed PLA inputs for the recorded study:**
 
@@ -372,7 +391,7 @@ D=\frac{Et^3}{12(1-\nu^2)}
 
 ---
 
-# 20 · Solving the Impact: Explicit Finite-Element Dynamics
+# 21 · Solving the Impact: Explicit Finite-Element Dynamics
 
 **Initial conditions:** A guided upper impactor moves toward the lattice, supported by a fixed lower plane.
 
@@ -398,7 +417,7 @@ OpenCourant advances acceleration, velocity and displacement using explicit inte
 
 ---
 
-# 21 · What the Solver Returns to the Agent
+# 22 · What the Solver Returns to the Agent
 
 | Output | Meaning | Use in the investigation |
 |---|---|---|
@@ -418,7 +437,7 @@ Raw outputs are converted into saved CSV histories, summary JSON and animation d
 
 ---
 
-# 22 · Experiment 1: The Agent-Led Optimisation Problem
+# 23 · Experiment 1: The Agent-Led Optimisation Problem
 
 **Goal:** Minimise peak impact contact force while satisfying:
 
@@ -438,7 +457,7 @@ Raw outputs are converted into saved CSV histories, summary JSON and animation d
 
 ---
 
-# 23 · All Ten Completed Simulations
+# 24 · All Ten Completed Simulations
 
 | Run | Topology | Cells per axis | Wall (mm) | Peak force (N) | Compression (mm) | Mass (g) |
 |---:|---|---|---:|---:|---:|---:|
@@ -459,7 +478,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 24 · A Real Decision: What Happened Between Runs 4 and 5?
+# 25 · A Real Decision: What Happened Between Runs 4 and 5?
 
 **Observation:** Run 4 returned **1,802.78 N** peak force and **1.0501 mm** compression for a two-cell Primitive with **1.2 mm walls**.
 
@@ -480,7 +499,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 25 · Best Tested Design: Run 9
+# 26 · Best Tested Design: Run 9
 
 **Primitive · 2 × 2 × 2 cells · 0.6 mm walls · phase [1, 1, 1] rad**
 
@@ -502,7 +521,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 26 · What the Graphs Reveal About the Search
+# 27 · What the Graphs Reveal About the Search
 
 **Search trajectory:**
 
@@ -524,7 +543,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 27 · Numerical Checks, Runtime and Study Outcome
+# 28 · Numerical Checks, Runtime and Study Outcome
 
 **All ten simulations completed and passed the available internal checks.**
 
@@ -548,7 +567,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 28 · Limitations: Physical Model and Agent Reliability
+# 29 · Limitations: Physical Model and Agent Reliability
 
 **Physical model:**
 
@@ -569,7 +588,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 29 · Future Work: Close the Loop with Knowledge and Real Specimens
+# 30 · Future Work: Close the Loop with Knowledge and Real Specimens
 
 **Stronger scientific decisions**
 
@@ -590,7 +609,7 @@ Runs 1–7 use phase [0.2, 0.4, 1.0]; Runs 8, 9 and 10 use [0, 0, 0], [1, 1, 1] 
 
 ---
 
-# 30 · Conclusions and Discussion
+# 31 · Conclusions and Discussion
 
 **We built a working agent-led computational experimentation system.**
 

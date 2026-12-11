@@ -2,180 +2,204 @@
   "slides": [
     {
       "slide": 1,
-      "title": "An Agentic AI Framework for",
+      "title": "An Agentic AI Framework for Autonomous Computational Experimentation",
       "dark": true,
       "source": ""
     },
     {
       "slide": 2,
-      "title": "Let the agent conduct the investigation",
+      "title": "An agent that pursues an engineering problem",
       "dark": false,
       "source": ""
     },
     {
       "slide": 3,
-      "title": "Three fields meet in one research loop",
-      "dark": false,
+      "title": "From a user question to a real experiment",
+      "dark": true,
       "source": ""
     },
     {
       "slide": 4,
-      "title": "A goal-driven research system",
+      "title": "How one decision becomes the next experiment",
       "dark": false,
       "source": ""
     },
     {
       "slide": 5,
-      "title": "What went into the project",
+      "title": "Two mechanical tests, one research workspace",
       "dark": false,
       "source": ""
     },
     {
       "slide": 6,
-      "title": "The architecture: decisions meet measurements",
-      "dark": true,
+      "title": "What defines one complete simulation?",
+      "dark": false,
       "source": ""
     },
     {
       "slide": 7,
-      "title": "A workstation for AI and mechanics",
+      "title": "TPMS: connected sheets that repeat in 3D",
       "dark": false,
       "source": ""
     },
     {
       "slide": 8,
-      "title": "Run remotely. Inspect from the laptop.",
+      "title": "Wall thickness, density and boundary phase",
       "dark": false,
       "source": ""
     },
     {
       "slide": 9,
-      "title": "The model behind the research agent",
-      "dark": true,
+      "title": "Material, loading and contact define the test",
+      "dark": false,
       "source": ""
     },
     {
       "slide": 10,
-      "title": "What the agent sees at each decision",
+      "title": "From a surface equation to a validated mesh",
       "dark": false,
       "source": ""
     },
     {
       "slide": 11,
-      "title": "Four sources of research context",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 12,
-      "title": "Retrieval is connected to exact saved evidence",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 13,
-      "title": "Tools to inspect, explain and compare",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 14,
-      "title": "Tools to design the next experiment",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 15,
-      "title": "A decision loop with real consequences",
-      "dark": true,
-      "source": ""
-    },
-    {
-      "slide": 16,
-      "title": "Every study leaves a research journal",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 17,
-      "title": "The design space is a repeating architecture",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 18,
-      "title": "From a continuous surface to shell elements",
-      "dark": false,
-      "source": ""
-    },
-    {
-      "slide": 19,
       "title": "Material behaviour and the role of thickness",
       "dark": false,
       "source": ""
     },
     {
-      "slide": 20,
-      "title": "Explicit dynamics follows the impact event",
+      "slide": 12,
+      "title": "FEM balances forces on the moving structure",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 13,
+      "title": "Explicit dynamics: many small time steps",
       "dark": false,
       "source": ""
     },
     {
-      "slide": 21,
+      "slide": 14,
       "title": "Measurements turn a simulation into evidence",
       "dark": false,
       "source": ""
     },
     {
+      "slide": 15,
+      "title": "The model behind the research agent",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 16,
+      "title": "The website and computation run on the server",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 17,
+      "title": "Four sources of research context",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 18,
+      "title": "Knowledge the agent can consult",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 19,
+      "title": "What the agent sees before each decision",
+      "dark": true,
+      "source": ""
+    },
+    {
+      "slide": 20,
+      "title": "Build a focused context from a persistent record",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 21,
+      "title": "Tools turn a decision into an experiment",
+      "dark": false,
+      "source": ""
+    },
+    {
       "slide": 22,
-      "title": "Experiment 1 \u00b7 Reduce impact force",
+      "title": "Observe, explain, change and test again",
       "dark": true,
       "source": ""
     },
     {
       "slide": 23,
-      "title": "All ten completed simulations",
+      "title": "The user sets scope and resource boundaries",
       "dark": false,
       "source": ""
     },
     {
       "slide": 24,
-      "title": "One hypothesis, one changed wall thickness",
+      "title": "Protect a delicate instrument during transport",
       "dark": false,
       "source": ""
     },
     {
       "slide": 25,
-      "title": "Run 9 \u00b7 The best tested feasible candidate",
+      "title": "Experiment 1 \u00b7 Reduce impact force",
       "dark": true,
       "source": ""
     },
     {
       "slide": 26,
-      "title": "The search improves, explores and revisits",
+      "title": "All ten completed simulations",
       "dark": false,
       "source": ""
     },
     {
       "slide": 27,
-      "title": "Measured histories and computational cost",
+      "title": "One hypothesis, one changed wall thickness",
       "dark": false,
       "source": ""
     },
     {
       "slide": 28,
-      "title": "Two limits: physical prediction and AI judgement",
-      "dark": false,
+      "title": "Run 9 \u00b7 The best tested feasible candidate",
+      "dark": true,
       "source": ""
     },
     {
       "slide": 29,
-      "title": "Close the loop with knowledge and real specimens",
+      "title": "The search improves, explores and revisits",
       "dark": false,
       "source": ""
     },
     {
       "slide": 30,
+      "title": "Measured histories and computational cost",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 31,
+      "title": "Limits: physical failure and AI judgement",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 32,
+      "title": "Stronger reasoning and damage-aware physics",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 33,
+      "title": "Print the selected designs and test them in the lab",
+      "dark": false,
+      "source": ""
+    },
+    {
+      "slide": 34,
       "title": "An agent, a toolset, a record of evidence",
       "dark": true,
       "source": ""
@@ -183,7 +207,10 @@
   ],
   "data_source": "web/guides/experiment-1/snapshot.json",
   "completed_runs": 10,
-  "slide_count": 30,
+  "slide_count": 34,
+  "outline_source": "DDP_Project_Presentation_EDITABLE.md",
+  "canva_design_pass": "DAHZMfi9FvU",
+  "opening_motion": "Illustrative compression GIF on slide 24 plus subtle PowerPoint fades; static PDF fallback",
   "palette": {
     "navy": "102A3A",
     "teal": "007F83",
