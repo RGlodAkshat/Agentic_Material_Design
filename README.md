@@ -1,580 +1,312 @@
+<div align="center">
+
 # Agentic Material Design
 
-Local finite-element impact and compression simulations for TPMS structures.
+### An Agentic AI Framework for Autonomous Computational Experimentation
 
-The [DDP Project report](reports/ddp_report/DDP_Project_Report_Akshat_Kumar.pdf)
-documents the agent architecture, FEM formulation, ten-run impact study,
-mechanics checks, literature comparisons and limitations in a two-column
-academic format. [LaTeX source and rebuild instructions](reports/ddp_report/README.md)
-are included with the figures, references and evidence audit.
+An AI agent that plans engineering experiments, runs real simulations,<br>
+reads the measured results, and decides what to investigate next.
 
-The local pipeline uses Python and the open-source OpenCourant explicit solver for
-Gyroid, Diamond, and Primitive specimens with selectable material inputs. It generates a mesh,
-runs the physics solver, extracts real deformation frames and force/energy
-histories, and presents an offline interactive report. Abaqus is not required
-for this workflow. The localhost research website exposes parameter controls,
-actual deformation/stress playback, force and energy curves, and numerical
-checks. Setup is a separate guided page: case and loading, geometry, material,
-test conditions, contact/integration, then Review & run. Back and Next retain
-your edits. Results have separate tabs; **View selected inputs** opens the saved
-definition and **Show terminal** opens logs on demand. **Cancel & reset** stops an
-active job before resetting the setup, while preserving its archived evidence.
-The **Agent** page adds Gemini chat, editable Markdown memory, recorded-run
-analysis, on-demand sourced research and bounded adaptive optimisation campaigns.
+**Akshat Kumar · Dual Degree Project · IIT Bombay**<br>
+Supervised by **Prof. Alankar Alankar**, Department of Mechanical Engineering
 
-The model dropdown also supports **Qwen3.5 4B · Local (Q4_K_M)**, with memory,
-file imports, plots, real simulations and bounded optimisation through Ollama.
-Install it once with `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_local_llm.ps1`.
-Then use the same Windows startup command below; it starts the local runtime
-when needed. Local requests have no cloud fallback; web research is unavailable
-for this model. See the [local model setup and demo prompts](docs/local_llm.md).
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Solver](https://img.shields.io/badge/FEM-OpenCourant-007F83)
+![Research](https://img.shields.io/badge/Status-research_prototype-B8860B)
 
-Chat now uses **agent-led investigations**. The model supplies the exact baseline,
-uses evidence/reference/plot/preview tools, and chooses each subsequent complete
-configuration itself. There is no finite design grid or automatic search fallback.
-The supervisor enforces material identity/properties and simulation count, node,
-triangle, time, output and disk budgets. Numerical/loading departures are visible
-warnings; the agent is instructed to preserve them. Geometry changes can include
-any supported topology, dimensions, cell counts, phase and thickness **or** density,
-subject to the task. Model failure pauses the study without a replacement design.
-Older bounded-grid studies remain readable as historical records.
+**[Read the report](reports/ddp_report/DDP_Project_Report_Akshat_Kumar.pdf)** ·
+**[View the presentation](reports/ddp_report/presentation/DDP_Project_Presentation_Akshat_Kumar.pdf)** ·
+**[Run it locally](#run-it-locally)** ·
+**[Explore the results](#a-real-investigation-ten-impact-simulations)**
 
-In **Agent**, choose a model, select **Run within limits**, set **Limits** (start
-with three simulations), and describe the objective plus any fixed inputs. The
-study runs independently of the initial reply. Its chat journal retains tool
-exchanges, measured results, inline graphs, proposed changes, failure messages and
-a Markdown research notebook. See [agent-led workflow](docs/local_website.md#agent-led-investigations)
-and the [investigation reference](docs/agent_investigation.md).
+</div>
 
-You can send more prompts while an Agent reply is running. They appear in a
-**queued** list above the input and run in order after earlier replies. Expand
-the list to remove a prompt or clear waiting prompts. Each prompt keeps its
-selected model, effort, files, saved run and simulation permissions. There is
-no fixed prompt-count limit. Stopping a reply, a provider error or restarting
-the server pauses waiting prompts; click **Resume queue** to continue. A
-simulation study already started continues independently of the reply queue.
+![Three simulated lattice designs: Gyroid baseline, Diamond candidate and Primitive Run 9, with their recorded mesh counts](reports/ddp_report/figures/designs.png)
 
-Agent replies stream into the chat as they are generated, with live Markdown,
-a writing indicator and reduced-motion support. Refreshing or reopening a chat
-reconnects to the same response. **Stop response** retains any partial text and
-marks it incomplete; tool calls execute only after the complete model response
-has been received and validated. See [streaming behaviour](docs/local_llm.md#streaming-in-chat).
-For the supplied small professor-demo cases, append `-Threads 1` to the startup
-command; this was faster than four solver threads on this machine.
-The [mechanical interpretation reference](docs/agent_mechanics.md) is loaded
-automatically for every agent response and can be maintained as a Markdown file.
+*Actual specimen meshes from the recorded investigation. These repeating, curved-sheet lattices are called triply periodic minimal surface (TPMS) structures.*
 
-Before starting, **Review & run** automatically checks exact sampled nodes and
-shell triangles, requested outputs, workload warnings and available CPU/RAM/disk
-resources. Expand the mesh guidance for starting settings. For the default
-50 mm, three-cell-per-axis Gyroid, 8 samples per cell gives 8,688 nodes and
-16,416 triangles; 10 gives 13,800 nodes and 26,352 triangles. Finer meshes can
-also require smaller stable time steps, so triangle ratios are not runtime
-ratios. Matching saved runs can supply measured engine timing or a clearly
-labelled projection of earlier partial progress. Results explain the recorded
-stable step, integration-step count and compute pace. See the
-[workload guide](docs/local_website.md#preflight-on-review) for estimate limits.
+## What is this project?
 
-> **Research status:** PLA is uncalibrated. Read each report's numerical quality
-> gates before interpreting its curves. Independent elastic benchmarks check
-> solver units, force, energy and shell bending; they do not establish experimental accuracy.
-> The older Abaqus study used a coarse mesh and is retained as historical data.
+Designing a protective insert means making trade-offs: transmit less impact force, limit how far it compresses, and keep its mass low. Testing a design usually means choosing a geometry, preparing a mesh, running a solver and interpreting the outputs—then repeating the process.
 
-## Server website (Linux workstation)
+This project connects those steps to a language-model agent. You give it an objective, fixed conditions and a simulation allowance. The agent uses tools to inspect evidence, propose complete experiments, run finite-element analysis (FEM), compare measurements and choose the next experiment. Its requests, public decision notes, inputs, logs and results remain available for review.
 
-On the server, start the complete website and server LLM with one command:
+**The first working application is computational materials design:** compression and equivalent drop-impact tests on Gyroid, Diamond and Primitive lattices. The broader aim is an agent framework for computational investigations; other scientific domains would require additional tools and validation.
 
-```bash
-bash ~/Agentic_Material_Design/scripts/start_server.sh
-```
+> **Research scope:** this is a simulation research prototype. The PLA material is uncalibrated, and the model does not include validated damage or fracture. Successful execution and favourable curves do not establish physical safety or experimental accuracy.
 
-This uses **16 CPU solver threads** and the server's **Qwen3.5 35B-A3B**
-through Ollama on the GPU. It checks readiness, reuses healthy services, and
-keeps both running in tmux after SSH logout. It does not start a simulation or
-restart an active service. For a fresh installation, add `--setup` while the
-website is stopped; installation requires internet access. Access from the
-laptop still uses the SSH tunnel documented below.
+## How an investigation works
 
-The simulation website is also installed on `akshat@10.110.1.54`, with native
-Linux CPU execution and saved server results. On this laptop open
-**http://localhost:8876** while the SSH tunnel is running. Agent chat uses
-**Qwen3.5 35B-A3B (Q4_K_M)** on the server GPU through Ollama; manual
-simulations do not require an LLM. Open **http://localhost:8876/agent** to chat.
-See [server access, startup and the first verified simulation](docs/server_setup.md)
-for reconnect commands, tmux usage, logs and the recorded test result.
+![Agent architecture: user brief, Qwen decisions, tool dispatch, admission and mesh audit, native CPU FEM, and persistent evidence feeding the next decision](reports/ddp_report/figures/architecture.png)
 
-The [detailed eight-thread comparison PDF](results/server_comparison_20261018/Gyroid_Server_Comparison_8_Threads.pdf)
-records the titanium-gyroid stiffness comparison and its 53.04-minute Engine
-runtime. [Benchmark data and raw evidence](results/server_comparison_20261018/README.md)
-are preserved for later thread-scaling tests. The measured modulus is 32.80%
-below the digitised literature reference; this is a conditional comparison,
-not an experimental validation claim.
+1. **Define the question.** Set the objective, constraints, fixed material/loading and allowed compute.
+2. **Plan with tools.** The agent reads references and previous experiments, previews a configuration and validates its mesh.
+3. **Run real physics.** A supervisor checks the request before submitting it to the native OpenCourant CPU solver.
+4. **Read the evidence.** The pipeline extracts force, displacement, energy and actual deformation frames.
+5. **Choose the next step.** The agent compares outcomes, updates its notebook and proposes another experiment or finishes. Errors are recorded; no replacement design is silently chosen when the model fails.
 
-## Windows quick start
+### What you can do
 
-### Start this already-configured Windows machine with one command
+| Capability | What the workspace provides |
+| --- | --- |
+| **Manual simulations** | Guided geometry, material, loading, contact and integration setup; mesh preparation and native solver execution. |
+| **Agent-led studies** | Local Qwen or optional Gemini chooses experiments through tools within the permissions and limits you approve. |
+| **Evidence inspection** | Interactive 3D deformation/stress playback, force/displacement and energy plots, numerical checks and downloadable histories. |
+| **Persistent research** | Saved chats, imported files, editable Markdown memory, study notebooks and experiment journals. |
+| **Execution controls** | Mesh preflight, material/count/resource checks, progress, terminal logs and separate response/study cancellation. |
+| **Printing geometry** | On-demand STL/3MF ZIP packages with previews, provenance and manufacturing checks. Slicing and trial printing remain separate. |
+| **Independent review** | Offline HTML run reports, frozen study data, source hashes and the project report/presentation. |
 
-Paste this single command into PowerShell from any folder:
+<details>
+<summary><strong>See the current results interface</strong></summary>
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\AKSHAT\OneDrive\Desktop\DDP_Work\Agentic_Material_Design\scripts\start_windows.ps1"
-```
+![Completed quick Gyroid impact simulation with real deformation playback and measured response metrics](docs/images/results-preview.png)
 
-Then open **http://localhost:8765**. This starts the website in your terminal,
-uses the existing `.venv` automatically and connects the installed native solver
-with four CPU threads. No separate frontend command or environment activation
-is needed. Simulations start when you select Run in the website. Keep this
-terminal open while working; Ctrl+C stops the server (an active worker is allowed
-to finish). The normal run archive is in `runs/web/`.
+This screenshot is the small **quick impact setup check**, not the 50 mm optimisation study below. Its recorded 103.51 N peak belongs to that smaller test. The website also has separate setup, agent, archive, response, energy and numerical-check views.
 
-The command reuses an already-running website. An idle older server without the
-Agent API is restarted automatically. After other backend updates, append
-`-Restart` to the same command; restart is refused while a simulation, Agent
-response, research request or campaign is active.
+</details>
 
-From another checkout's repository root, use the portable equivalent:
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1`.
+## A real investigation: ten impact simulations
 
-### First-time installation
+**Question:** can the agent reduce peak transmitted contact force while keeping maximum compression at or below **2.5 mm** and specimen mass at or below **50 g**?
 
-Install **Git for Windows** and **64-bit Python 3.13**. Use ordinary PowerShell;
-the setup creates a project-local Python environment and downloads the pinned,
-checksum-verified native Windows solver.
+The recorded study used **Qwen3.5 35B-A3B through Ollama** and the native CPU solver with 16 configured threads. The 50 × 50 × 50 mm envelope, assumed PLA material, 1 kg impactor, 100 mm equivalent drop height and 6 ms observation window stayed fixed. The agent varied topology, cell counts, wall thickness and phase offsets.
+
+| Recorded outcome | Value |
+| --- | --- |
+| **Peak-force reduction from baseline to Run 9** | **83.99%** |
+| Completed simulations | **10 of 13 allowed** |
+| Best tested feasible candidate | **Run 9 · Primitive · 2 × 2 × 2 cells · 0.6 mm walls** |
+| Full recorded study elapsed time | **84.64 minutes** |
+
+### Baseline versus best tested candidate
+
+| Measurement | Run 1 · Gyroid baseline | Run 9 · Primitive |
+| --- | ---: | ---: |
+| Peak contact force | 5,310.00 N | **850.02 N** |
+| Maximum compression | 0.3771 mm | 1.8610 mm |
+| Estimated specimen mass | 45.221 g | **8.810 g** |
+| Specimen nodes / shell triangles | 16,554 / 31,644 | 3,936 / 7,264 |
+
+![Measured force versus time and force versus compression for the Gyroid baseline and the best tested Primitive candidate](reports/ddp_report/figures/force_response.png)
+
+*These curves come from saved solver histories. The overall improvement includes changes in topology, thickness, cell count and mass; it is not an equal-mass comparison or proof of a global optimum.*
+
+<details>
+<summary><strong>All ten completed runs</strong></summary>
+
+| Run | Topology | Cells per axis | Wall (mm) | Peak force (N) | Compression (mm) | Mass (g) |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Gyroid | 3 × 3 × 3 | 1.554 | 5,310.00 | 0.3771 | 45.221 |
+| 2 | Diamond | 2 × 2 × 2 | 1.000 | 4,228.13 | 0.4683 | 24.301 |
+| 3 | Primitive | 2 × 2 × 2 | 1.000 | 1,534.63 | 1.2113 | 14.683 |
+| 4 | Primitive | 2 × 2 × 2 | 1.200 | 1,802.78 | 1.0501 | 17.619 |
+| 5 | Primitive | 2 × 2 × 2 | 0.600 | 862.34 | 1.8296 | 8.810 |
+| 6 | Primitive | 3 × 3 × 3 | 0.600 | 1,591.49 | 1.1709 | 13.214 |
+| 7 | Diamond | 3 × 3 × 3 | 0.600 | 4,115.49 | 0.4866 | 21.868 |
+| 8 | Primitive | 2 × 2 × 2 | 0.600 | 1,107.11 | 1.6276 | 8.807 |
+| **9** | **Primitive** | **2 × 2 × 2** | **0.600** | **850.02** | **1.8610** | **8.810** |
+| 10 | Primitive | 2 × 2 × 2 | 0.600 | 1,078.91 | 1.6740 | 8.812 |
+
+Runs 1–7 used phase [0.2, 0.4, 1.0] rad. Runs 8, 9 and 10 used [0, 0, 0], [1, 1, 1] and [0.5, 0.5, 0.5] rad respectively. Displayed thickness is rounded; exact inputs remain in the evidence.
+
+</details>
+
+All ten completed runs passed the available internal consistency checks, but **convergence evidence was unavailable**, so their numerical status remains `checks_incomplete`. Three later mesh proposals failed preparation, and the study paused after exhausting a decision-action budget. It did not complete all thirteen allowed simulations.
+
+Read the [13-page report](reports/ddp_report/DDP_Project_Report_Akshat_Kumar.pdf), [34-slide presentation](reports/ddp_report/presentation/DDP_Project_Presentation_Akshat_Kumar.pdf), [frozen study snapshot](web/guides/experiment-1/snapshot.json) and [evidence audit](reports/ddp_report/evidence_audit.md) for the full context. Once the app is running, `/guide/experiments` presents the study with plots and evidence downloads.
+
+## Run it locally
+
+**You do not need access to the IITB server.** Run your own copy on Windows or Linux. Manual simulations do not require an LLM, API key, GPU, Node.js or Abaqus.
+
+| Requirement | Purpose |
+| --- | --- |
+| Git and 64-bit Python **3.13** | Clone the project and create its Python environment. |
+| Windows x86-64 or Linux x86-64 | Native solver workflow; both platforms are covered by the CI workflow. |
+| Internet for initial setup | Download Python packages and the pinned, checksum-verified solver. Local simulation then works offline. |
+| A browser with WebGL | Display specimen meshes and recorded deformation. |
+| Optional model runtime | Enable agent chat; local Qwen uses Ollama, while Gemini requires your own Vertex configuration. |
+
+### Windows · PowerShell
 
 ```powershell
-git clone --branch main https://github.com/RGlodAkshat/Agentic_Material_Design.git
+git clone https://github.com/RGlodAkshat/Agentic_Material_Design.git
 cd Agentic_Material_Design
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1 -Threads 1
 ```
 
-Open **http://localhost:8765**. The saved Gyroid impact and four verification
-references are included, so results appear immediately. Set your parameters,
-prepare a mesh, then run a simulation. The Victus uses the native CPU solver;
-start with four threads. The RTX GPU draws the browser's 3D viewer.
+Setup creates `.venv`, installs the pinned numerical packages and downloads OpenCourant into `.tools/OpenCourant`. One solver thread is a starting point for the tiny demo cases; benchmark larger meshes separately. The launcher defaults to four threads when `-Threads` is omitted.
 
-For later sessions, run only `scripts/start_windows.ps1`. The
-[Windows setup guide](docs/windows_setup.md) includes manual commands, updating
-an existing clone, custom solver locations and common setup issues. Website
-development needs only the three packages in `requirements-local.txt`.
+### Linux · Bash
 
-For reporting, notebook support and optional browser checks, install the full
-development environment with `scripts/setup_windows.ps1 -IncludeDevTools`.
-The [codebase guide](docs/codebase_guide.md) maps the current application and
-the historical Abaqus scripts. Run `scripts/test_windows.ps1` for dependency
-and automated checks; add `-WithSolver` for new reference and small TPMS solves.
-The `gyroid_quick_impact` and `gyroid_quick_compression` website examples use a
-small one-cell specimen for setup testing, without claiming convergence.
+Install Git, Python 3.13 and its venv support through your operating system first, then:
 
-## Local research website
+```bash
+git clone https://github.com/RGlodAkshat/Agentic_Material_Design.git
+cd Agentic_Material_Design
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-local.txt
+.venv/bin/python -m local_sim setup
+.venv/bin/python -m local_sim.web --threads 1
+```
 
-Open **[Research handbook → Validation & evidence](http://localhost:8765/guide/validation)**
-for four newly executed literature stiffness comparisons, four independent
-elastic verification cases, sensitivity checks, comparison graphs and downloadable
-native logs, inputs and histories. The tables report the measured values and
-percentage differences as obtained. See [the study record](docs/validation_study.md)
-for sources, scope and reproduction commands.
+**Open http://localhost:8765** for the workspace, or **http://localhost:8765/agent** for chat. Keep the terminal open while using the app. Ctrl+C shuts down the website after allowing an active simulation worker to finish.
 
-From the repository root, using the environment installed below:
+To start again, run only the Windows startup command or the final Linux command. New runs are saved in `runs/web/`. Use one website process per saved-job directory.
+
+<details>
+<summary><strong>Browse results without installing the solver, or use macOS</strong></summary>
+
+On Windows, add `-SkipSolver` to the setup helper. On Linux, omit `python -m local_sim setup`. The website still supports included saved results, input validation and mesh preparation; new physics solves require the native solver.
+
+macOS can serve the website, but solver execution requires a configured Linux ARM64 VM with the project and solver mounted. It is not a native macOS solver installation. See the [Mac workflow](docs/local_website.md#start-on-mac).
+
+</details>
+
+### Try your first simulation
+
+1. Open **New simulation** and select **Gyroid quick impact** as the starting example.
+2. Follow the six setup steps to **Review & run**. Inspect the preflight counts: **236 specimen nodes and 368 shell triangles**.
+3. Select **Run simulation**. Watch progress or open **Show terminal** for solver logs.
+4. Inspect deformation playback, mechanical-response curves, energy and numerical checks. Download the histories or reopen the run from the archive.
+5. Try **Gyroid quick compression** to exercise the other loading procedure.
+
+These are small workflow checks, not converged research models. To inspect the main ten-run investigation without launching another study, open **Research handbook → Experiments and results**.
+
+### Enable the agent · optional
+
+The evaluated study used **Qwen3.5 35B-A3B** on a GPU workstation. The Windows local setup uses **Qwen3.5 4B (Q4_K_M)** as a smaller alternative; running that model does not reproduce the larger model's decisions automatically.
+
+**Windows: install local Qwen once**
 
 ```powershell
-.\.venv\Scripts\python.exe -m local_sim.web
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_local_llm.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start_windows.ps1 -Restart -Threads 1
 ```
 
-On Mac, use `.venv/bin/python -m local_sim.web`. Open
-**http://localhost:8765**. The interface includes all case parameters, actual 3D
-deformation/stress playback, force and energy curves, numerical checks, saved
-runs, and four analytical reference cases. Your IIT Bombay project details are
-included. It runs entirely locally with no frontend build or hosted services.
+The helper installs/verifies Ollama, pulls the model and checks a real tool-call round trip. No cloud API key is required. See [local model setup](docs/local_llm.md) for download sizes and troubleshooting.
 
-Mesh preparation and saved results work without a running solver. Windows uses
-the native solver; the Mac reuses the existing solver VM when it is running.
-See [website setup and controls](docs/local_website.md) for both platforms.
+**Linux: use an installed Ollama runtime**
 
-## Research Agent: analysis, research and bounded optimisation
+In one terminal, run `ollama serve` if it is not already running. In another terminal:
 
-Open **http://localhost:8765/agent** after starting the same website command.
-The Windows startup command automatically replaces an idle pre-Agent server.
-For later backend updates, append `-Restart` to load the updated Python code.
-No second frontend or agent process is required.
-
-Use **LLM model** and **Thinking effort** in the chat composer before
-sending a message or starting research. Choose Gemini 3.6 Flash (the configured
-default), Gemini 3.8 Flash, Gemini 3.1 Pro (preview), or Gemini 3.5 Flash-Lite.
-Effort options are **Auto**, **Low**, **Medium**, and **High**. Your browser
-remembers your selection, and each response records the settings actually used.
-Higher effort can take longer and consume more tokens. These controls apply to
-LLM reasoning; they do not change solver speed or campaign limits.
-
-- **One chat workspace:** select **Chat**, **Research** or **Run analysis** in
-  the composer. Research and follow-ups remain in the same conversation;
-  **View research sources** opens the retained evidence over your chat.
-  **Add files** uploads or reuses local documents; **Saved run** attaches
-  existing inputs/results. Remove any context chip before sending if needed.
-- **Your chats:** search the sidebar and use a chat's three-dot menu to rename
-  or delete it. Deletion offers **Undo** and preserves saved runs, source files
-  and project memory. An active response must stop before its chat is deleted.
-  **New chat** creates a local draft; no empty saved conversation is created
-  until you send. Draft text and the last selected chat survive browser reloads.
-- **Chat:** choose optional run/file context, ask for recorded metrics, input
-  comparisons, numerical checks, log diagnosis or a force/energy-history chart.
-  Conversations persist across reloads. **Stop response** stops further agent
-  work after its current provider request or tool returns.
-- **Files & memory** in the sidebar: import JSON, JSONL, CSV, TXT or Markdown files (up to
-  256 KiB each). Configuration rows are validated against the existing input
-  schema. Edit project preferences in `runs/web/_agent/memory.md`; older versions
-  are retained, and new conversations use this same memory.
-- **Campaigns:** create a draft from an import, pasted JSON or a chat request.
-  Inspect each candidate's resolved inputs, click **Check all workloads**, review
-  exact sampled nodes/triangles and limits, tick the approval checkbox, then
-  approve once. Candidates run sequentially through the existing Windows solver.
-  **Pause queue** lets the current case finish; **Cancel campaign** stops its
-  active worker and skips the rest. Runs and logs remain available.
-- **Tools → Run evidence:** overlay recorded force, energy, displacement or compression
-  stress–strain curves; inspect metric tables, all resolved input differences
-  and evidence-based diagnosis. Reads start no simulation and require no LLM.
-- **Research:** ask a public literature question through Gemini with Google
-  Search grounding. Reports retain actual provider source links, claim-support
-  metadata and search queries. Select **Research** mode when web access is
-  needed, or **Chat** for local evidence. Research changes no material law or
-  approved search automatically.
-- **Optimise a design:** select the objective for this study, a starting request,
-  finite allowed design values, constraints, numerical policy and budgets. Review
-  and approve once. Adaptive coordinate search uses measured results to choose
-  further candidates, keeping loading and numerical settings fixed; dimensions
-  also stay fixed unless resizing is included in the approved design domain.
-  Inspect eligible/excluded outcomes, best-so-far scores and objective trade-offs.
-
-**Run studies directly in chat:** choose **Run within limits** beside the
-composer and review **Limits** before sending a simulation command. The default
-message envelope is 3 cases, 120 seconds per case, 300 total active seconds,
-5,000 nodes, 10,000 triangles and 121 animation frames per case. The model cannot
-increase these limits or start a second campaign from the same message. Permissions
-start in **Review before running** after a page reload. Research and Run analysis
-modes cannot launch work.
-
-Each attached study has a live card in the conversation: case counts, sampled
-meshes, native stage progress and engine ETA when available, **Show terminal**,
-recorded results, inputs and limits, and **Cancel study**. A study keeps running
-when the model finishes answering; reload the chat to reconnect. **Stop response**
-stops model calls; **Cancel study** stops the simulation worker and pending cases.
-**Actions & observations** shows public plans, tools and outcomes, not private
-model reasoning. Unknown progress stays indeterminate rather than inventing an ETA.
-
-Import the quick batch below, select **Run within limits**, then send:
-
-> Run both configurations in my attached file as actual simulations. Keep the
-> inputs unchanged, start now within the selected limits, and show progress here.
-
-For iterative screening using the first imported configuration as baseline:
-
-> Minimise peak_contact_force_n. Vary only specimen.shell_wall_thickness_mm over
-> [0.5, 0.45, 0.4]. Stop when peak force is at most 100 N or after 3 simulations.
-> Constrain maximum_compression_mm to at most 0.5 mm. Use allow_incomplete explicitly
-> for exploratory screening. Keep loading, material, mesh and solver settings fixed.
-> Start now within my selected limits and track every case here.
-
-Choose an objective for each new search. A strict search needs passed numerical
-checks before any candidate can meet a target. Exploratory results are provisional;
-failed checks, missing metrics and constraint violations never qualify. The search
-also stops when its design grid or patience is exhausted, its time budget runs
-out, or you cancel it. The controller adapts candidates from measured results;
-it does not use invented model scores or promise a globally optimal material.
-
-For a small operational test, import
-[`examples/agent_batches/quick_impact_batch.json`](examples/agent_batches/quick_impact_batch.json),
-select one CPU thread when starting the website, and approve its two cases.
-The batch uses a 20 mm, one-cell specimen with 236 nodes and 368 triangles;
-it tests the software workflow and is not a converged research study. Each case
-has real histories, deformation frames and an offline report. Read numerical
-check status separately from execution status.
-
-Gemini chat uses the optional packages and existing Vertex ADC configuration
-below. File import, manual campaign creation and execution also work without
-Gemini. In Chat mode the model can start one study when you select **Run within
-limits** before sending. **Review before running** keeps drafts pending your
-approval on their inline cards. The server enforces the captured limits. New designs often lack per-case convergence evidence: strict ranking
-may have no winner. The explicit exploratory policy allows incomplete checks
-for screening, while failed checks and violated constraints remain excluded.
-These rankings do not establish fracture resistance or experimental validity.
-See the [Agent workflow and architecture](docs/local_website.md#research-agent)
-for file formats, budgets, storage, recovery and a complete test sequence.
-
-Iterative studies now include an **Experiment journal inside the chat**. Each
-trial has a unique saved-run name, exact inputs and changes, measured metrics,
-an inline force-history plot, numerical checks and a public model-authored
-review. The selected model reviews each finished trial before the next design
-starts, choosing from a server-validated shortlist inside the approved grid.
-The server retains objective/constraint checks, the best eligible tested design
-and the actual stop reason. If a review fails, its labelled controller fallback
-and error are retained. **Download journal (Markdown)** and **Download full
-evidence (JSON)** export the study and its conversation. Reloading the chat
-preserves this history; completed runs also appear in **Saved run** automatically.
-See [running and presenting a 20-trial study](docs/local_website.md#experiment-journal-and-20-trial-studies).
-
-## Optional Gemini connection through Vertex ADC
-
-Local Gemini settings are read from `.env`, which is excluded from Git. The
-configuration selects `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and
-`GEMINI_MODEL`. Optional `GENAI_GOOGLE_CLOUD_PROJECT` takes precedence for
-inference, allowing the infrastructure and model projects to differ. The
-resolved inference project is explicitly passed to the Vertex client.
-`GOOGLE_CLOUD_QUOTA_PROJECT` sets request quota attribution and otherwise
-defaults to the resolved inference project, without modifying the ADC file.
-Authentication uses Application Default Credentials (ADC);
-tokens and private keys do not belong in `.env`. See `.env.example` for the
-configuration format. Hosted Google Cloud processes can use their attached
-service identity; local Windows use requires ADC for the intended user.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
-.\.venv\Scripts\python.exe scripts/check_llm_access.py
+```bash
+ollama pull qwen3.5:4b-q4_K_M
+export LLM_PROVIDER=ollama
+export OLLAMA_BASE_URL=http://127.0.0.1:11434
+export OLLAMA_MODEL=qwen3.5:4b-q4_K_M
+export OLLAMA_CONTEXT_LENGTH=16384
+export OLLAMA_TIMEOUT_SECONDS=180
+.venv/bin/python -m local_sim.web --threads 1
 ```
 
-To send an example question and print Gemini's complete answer in the terminal:
+Stop the earlier website instance before starting it with these settings. Keep Ollama on loopback. For a suitably provisioned GPU server, `qwen3.5:35b` with a 32,768-token context is the evaluated configuration; the [server setup guide](docs/server_setup.md) documents that installation and its tmux launcher. The 35B model needs substantially more memory than the 4B model.
 
-```powershell
-.\.venv\Scripts\python.exe scripts/test_gemini.py
+In **Agent**, select the available local model. First attach a saved run and ask:
+
+> Read the attached run. Plot contact force against time, report the measured peak force and maximum compression, and explain the numerical checks. Do not start another simulation.
+
+To run an investigation, choose **Run within limits**, set a small **Maximum simulations** value such as **3**, and describe the objective and fixed inputs. **Review before running** instead keeps proposed work pending approval. Local Qwen does not perform web research or silently fall back to a cloud model.
+
+<details>
+<summary><strong>Gemini through Vertex AI · optional cloud provider</strong></summary>
+
+This path requires your own Google Cloud project, enabled Vertex access, an available model and billing/quota permissions. Cloud usage may incur charges.
+
+1. Install `requirements-llm.txt` using your `.venv` Python.
+2. Copy `.env.example` to `.env` and configure your project, region and model. Set `LLM_PROVIDER=gemini` for the cloud default.
+3. With Google Cloud CLI installed, configure Application Default Credentials:
+
+   ```bash
+   gcloud auth application-default login
+   gcloud auth application-default set-quota-project YOUR_PROJECT_ID
+   ```
+
+4. Run `scripts/check_llm_access.py` using your `.venv` Python to test the configured model. On Windows, `scripts/login_vertex_adc.ps1` combines sign-in and the access check.
+5. Start/restart the website and choose the configured model in Agent. Search-grounded research is available only through a provider that supports it.
+
+Keep `.env` and credential files local; they are excluded from Git. Model availability is checked against your configuration, not guaranteed by a model name in the interface.
+
+</details>
+
+## Use the pipeline from the terminal
+
+From the repository root on Linux, after installing the solver:
+
+```bash
+.venv/bin/python -m local_sim validate params/local_simulation/gyroid_quick_impact.json
+.venv/bin/python -m local_sim run --config params/local_simulation/gyroid_quick_impact.json --output runs/my_first_impact --solver-root .tools/OpenCourant --threads 1
 ```
 
-The default question is "What is a neural network?" with a short explanation
-and example. To ask something else, use
-`scripts/test_gemini.py --prompt "Explain backpropagation simply."` with the
-same environment's Python. Both scripts reuse `.env`, the inference-project
-override and ADC. Each invocation makes one bounded model request.
-
-If ADC is missing, complete local Google sign-in:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\login_vertex_adc.ps1
-```
-
-The helper uses the repo-local Google Cloud CLI when available, or an installed
-`gcloud`, sets the ADC quota project and runs the access check. It requires
-interactive browser sign-in. The access check makes one short, bounded request
-to the exact configured model, with no fallback. It reports missing credentials,
-refresh errors and provider rejections separately. `--adc-only` skips inference;
-an ADC refresh alone does not establish model access. Live inference can incur
-Google Cloud usage charges. These optional scripts check the same connection used
-by Agent chat. They do not launch simulations or change cloud administration.
-
-If the provider returns `403` with `Lightning dunning decision is deny`, ask
-the project billing administrator or Google Cloud Support to investigate that
-exact denial. Project billing may still report enabled; local ADC refresh and
-successful IAM checks alone do not clear a provider eligibility restriction.
-Keep the configured model unchanged until a successful inference establishes
-access. After the restriction is resolved, rerun `scripts/check_llm_access.py`;
-another browser sign-in is unnecessary unless ADC itself has expired or failed.
-
-## Simulation pipeline and verification
-
-The [parameter workflow](docs/local_simulation_v1.md#parameterized-pipeline)
-describes dimensions, cell counts, wall thickness/density, mesh spacing,
-material models, X/Y/Z loading, impact velocity/mass and controlled compression.
-Six editable examples are in [`params/local_simulation`](params/local_simulation),
-including two small cases for setup testing.
-The [four reference solves](results/parameter_pipeline/reference_suite/suite.json)
-passed: two compression coupons, one impact and one shell-bending case.
-
-```powershell
-.\.venv\Scripts\python.exe -m local_sim capabilities
-.\.venv\Scripts\python.exe -m local_sim validate params/local_simulation/gyroid_pla_impact.json
-.\.venv\Scripts\python.exe -m local_sim run --config params/local_simulation/gyroid_pla_impact.json --output runs/my_impact --solver-root .tools/OpenCourant --threads 4
-```
-
-The first specimen is a 50 mm Gyroid cube with three cells per axis and nominal
-30% shell density. The impact uses a 1 kg guided platen at the velocity of a
-100 mm drop: 0.981 J initial kinetic energy. The same workflow can generate
-displacement-controlled compression cases; a slow, converged 50% crushing test
-still requires verification.
-
-On the Windows Victus, use Python 3.12 or 3.13 from the repository root:
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
-.\.venv\Scripts\python.exe -m local_sim setup
-.\.venv\Scripts\python.exe -m local_sim benchmark --kind compression --output runs/local_v1/cube_compression --solver-root .tools/OpenCourant --threads 4
-.\.venv\Scripts\python.exe -m local_sim benchmark --kind impact --output runs/local_v1/cube_impact --solver-root .tools/OpenCourant --threads 4
-.\.venv\Scripts\python.exe -m local_sim benchmark --kind shell --output runs/local_v1/shell_bending --solver-root .tools/OpenCourant --threads 4
-.\.venv\Scripts\python.exe -m local_sim run --test impact --resolution 6 --output runs/local_v1/impact_s6 --solver-root .tools/OpenCourant --threads 4
-Start-Process runs/local_v1/impact_s6/report.html
-```
-
-Use a new output directory for every run. The solver runs on the CPU; this
-workflow does not use the RTX GPU. The Mac runs the Linux ARM64 solver through
-an existing Lima VM. Native Windows execution should be checked with all three
-benchmarks on the Victus before relying on its results.
-
-See [the simulation guide](docs/local_simulation_v1.md) for setup, compression, mesh and
-time-step checks, energy interpretation, and the model's contact limitations.
-The curated [impact report](results/local_v1/impact/report.html) and
-[verification record](results/local_v1/verification.json) retain the delivered
-simulation evidence.
-
-The `verify` command compares completed runs at fixed wall thickness: one mesh
-refinement and a smaller time step on the coarse mesh. Its 10% mesh and 5% time
-step screens include the full force curve over a completed collision. Passing
-this finite sensitivity check does not establish asymptotic convergence.
-
-## Historical study
-
-The immediate study compares Gyroid, Schwarz Diamond, and Schwarz Primitive
-sheet-TPMS structures in a fixed 50 x 50 x 50 mm envelope at 15%, 30%, and 45%
-target relative density. The key response quantities are:
-
-- compressive stiffness and effective modulus;
-- engineering stress, strain, and peak stress;
-- absorbed energy, energy density, and specific energy absorption; and
-- estimated peak reaction under a 1 kg, 100 mm equivalent drop-impact condition.
-
-The eventual workflow will use validated simulation and lab data to propose the
-next topology, density, wall thickness, print settings, and impact condition.
-
-## Repository layout
+On Windows, replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`. Always choose a new output directory for a new run. A completed run preserves:
 
 ```text
-.
-├── params/                       # Single source of truth for the design matrix
-├── local_sim/                    # OpenCourant geometry, decks, execution and reports
-├── web/                          # Local academic website, 3D viewer and charts
-├── scripts/                      # Windows setup/start helpers and report checks
-├── tests/                        # Geometry and numerical-analysis checks
-├── notebooks/                    # Short professor/demo walkthrough
-├── results/                      # Curated CSV outputs and numerical audit
-├── docs/
-│   ├── windows_setup.md          # Windows installation and daily workflow
-│   ├── source_documents/         # All original workspace PDFs
-│   ├── plans/                    # Original TPMS experiment plan
-│   ├── reports/                  # Curated professor-facing simulation report
-│   └── research_brief.md         # Initial research scope and hardware context
-├── legacy/tpms_pipeline/         # Preserved earlier pipeline source/configuration
-├── examples/solid_block_baseline # Minimal Abaqus/Explicit impact example
-├── generate_tpms_surface.py      # TPMS implicit surface generation
-├── prepare_virtual_matrix.py     # Creates geometry and Abaqus case definitions
-├── run_tpms_drop_impact.py       # Abaqus/Explicit drop-impact model
-├── run_tpms_static_compression.py# Abaqus/Explicit quasi-static compression model
-├── audit_odb_energy.py           # Numerical energy and quasi-static checks
-└── build_professor_report.py     # Reproducible PDF report generator
+request.json      Original inputs       execution.json    Solver build, hashes and exit codes
+case.json         Resolved inputs       history.csv       Recorded response histories
+mesh.json         Specimen mesh         summary.json      Metrics and numerical checks
+starter.log       Input-stage output    animation.json.gz Actual deformation/stress frames
+engine.log        Solver output         report.html       Standalone interactive report
 ```
 
-Large Abaqus job products, generated meshes, ODBs, and recovery files are
-intentionally ignored by Git. They can be regenerated locally from the tracked
-code and `params/design_matrix.json`.
+Use `python -m local_sim --help` for preparation, solving, reference benchmarks, status and report commands. Printing exports are available from a prepared/completed run's **3D printing package** card; see the [printing guide](docs/printing_export.md) for geometry assumptions and Bambu Studio review.
 
-The upload includes all current source, website assets, notebooks, tests,
-editable configurations, project PDFs and curated simulation/verification
-evidence. Original PDFs are also retained by filename in
-[`docs/source_documents`](docs/source_documents). The earlier pipeline source
-snapshot is in [`legacy/tpms_pipeline`](legacy/tpms_pipeline).
-Local environments, downloaded solver binaries, credentials and scratch jobs
-stay outside version control. Saved reference data under `results/` is included.
+## Verification and limitations
 
-## Legacy Abaqus requirements
+The [CI workflow](.github/workflows/local-simulation.yml) defines Windows/Linux unit checks, pinned solver installation, analytical compression/impact benchmarks and a small Gyroid integration solve. Tests cover geometry, units, extraction, storage, cancellation, HTTP boundaries, agent permissions and printing exports.
 
-- Windows with Abaqus/CAE (Abaqus Learning Edition 2026 was used for the
-  preliminary runs)
-- Python 3.10+
-- `numpy`, `scikit-image`, `matplotlib`, `pandas`, and `reportlab`
+To run the unit suite on Linux:
 
-Install the normal-Python dependencies:
+```bash
+.venv/bin/python -m pip check
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+On Windows:
 
 ```powershell
-python -m pip install -r requirements.txt
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test_windows.ps1
 ```
 
-## Run the legacy Abaqus pipeline
+Append `-WithSolver` to the Windows command to execute four analytical reference cases plus fresh quick impact and compression runs. This starts real compute; the normal unit suite uses controlled fixtures/mocks instead of a live LLM or native FEM solve. To check local inference separately, run `scripts/test_local_llm.py` with your `.venv` Python.
 
-From the repository root:
+**What remains unproven:**
 
-```powershell
-# Generate TPMS geometry and case definitions, run Abaqus, collect results,
-# perform the ODB audit, and build the reports.
-powershell -ExecutionPolicy Bypass -File .\run_full_pipeline.ps1
-```
+- **Physical accuracy:** printed PLA calibration, experimental impact/compression comparisons, print anisotropy, damage and fracture remain future work.
+- **Convergence:** internal checks are distinct from mesh/time-step convergence. The ten-run study has no convergence evidence.
+- **Optimisation reliability:** one recorded study does not establish superiority over experts, random search or conventional optimisers. The model made inaccurate estimates and paused before using its full simulation allowance.
+- **Manufacturability:** STL/3MF export is geometry preparation; slicer review, trial printing and mechanical testing are still required.
+- **Hosting:** the app currently accepts localhost traffic and uses a shared workspace. Public hosting and access control require additional deployment work; a GitHub clone does not include access to the research server.
 
-To regenerate result tables and reports without re-running the Abaqus jobs:
+## Explore the repository
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run_full_pipeline.ps1 -SkipSolvers
-```
+| Path | Start here for |
+| --- | --- |
+| [`local_sim/`](local_sim) | Agent orchestration, geometry, FEM decks, solver execution, extraction and evidence storage. |
+| [`web/`](web) | Browser UI, WebGL viewer, plots, streaming chat and frozen experiment handbook. |
+| [`params/local_simulation/`](params/local_simulation) | Editable impact/compression examples. |
+| [`tests/`](tests) | Unit, HTTP and failure-path checks. |
+| [`scripts/`](scripts) | Setup, startup, model checks and publication helpers. |
+| [`reports/ddp_report/`](reports/ddp_report) | Detailed report, editable LaTeX, audited data, figures and presentation. |
+| [`results/`](results) | Curated reference runs, verification records and historical evidence. |
+| [`docs/`](docs) | Installation, mechanics, agent workflow and manufacturing guides. |
+| [`legacy/`](legacy) | Earlier Abaqus workflow, kept as historical context. |
 
-## Legacy simulation methods
+The active application is `local_sim`; root-level Abaqus scripts are a separate historical workflow and require a licensed Abaqus installation. `.venv/`, downloaded tools, new runs and credentials are not committed.
 
-### Dynamic drop impact
+### Documentation and project files
 
-Each TPMS specimen is placed between rigid plates. A 1 kg point mass is assigned
-the velocity corresponding to a 100 mm vertical drop, giving an initial impact
-energy of 0.981 J. Abaqus/Explicit advances the dynamic force balance using
-central-difference time integration and general contact.
+| Resource | Contents |
+| --- | --- |
+| [Project report](reports/ddp_report/DDP_Project_Report_Akshat_Kumar.pdf) | 13 pages covering motivation, architecture, FEM, the ten-run study and limitations. |
+| [Presentation PDF](reports/ddp_report/presentation/DDP_Project_Presentation_Akshat_Kumar.pdf) · [editable PowerPoint](reports/ddp_report/presentation/DDP_Project_Presentation_Akshat_Kumar.pptx) | 34 slides; results on slides 26–30, with presenter notes in the PPTX. |
+| [Report build guide](reports/ddp_report/README.md) · [presentation build guide](reports/ddp_report/presentation/README.md) | Rebuild the documents from their source and frozen evidence. |
+| [Codebase guide](docs/codebase_guide.md) | Follow a simulation through the Python and browser layers. |
+| [Windows setup](docs/windows_setup.md) · [website guide](docs/local_website.md) | Installation, controls and detailed workflows. |
+| [Agent investigation](docs/agent_investigation.md) · [mechanical reference](docs/agent_mechanics.md) | Tool semantics, study rules and interpretation guidance. |
+| [Verification study](docs/validation_study.md) · [server comparison](results/server_comparison_20261018/README.md) | Separate analytical/literature comparisons and their scope. |
 
-### Quasi-static compression
+---
 
-The lower platen is fixed and the upper platen is moved 25 mm, corresponding to
-50% engineering strain for the 50 mm specimen. The simulation is quality-gated
-using `max(ALLKE) / max(ALLIE)` so that results dominated by inertia are not
-treated as slow compression data.
-
-## Included outputs
-
-- [`results/virtual_impact_matrix.csv`](results/virtual_impact_matrix.csv)
-- [`results/virtual_compression_matrix.csv`](results/virtual_compression_matrix.csv)
-- [`results/numerical_audit.csv`](results/numerical_audit.csv)
-- [`docs/reports/TPMS_Virtual_Simulation_Report_Akshat_Kumar.pdf`](docs/reports/TPMS_Virtual_Simulation_Report_Akshat_Kumar.pdf)
-- [`docs/plans/TPMS_Experiment_Plan.pdf`](docs/plans/TPMS_Experiment_Plan.pdf)
-- [All original project PDFs](docs/source_documents)
-
-## Validation gates before optimisation
-
-Before using results to select a design or train an AI surrogate, complete:
-
-1. Mesh, time-step, and contact convergence with the local solver.
-2. PLA control printing and material calibration.
-3. Physical compression and instrumented drop-impact validation.
-4. Comparison of simulated and measured force-displacement/energy curves.
-5. Storage of validated print, simulation, and test data under one specimen ID.
-
-## Hardware context
-
-- **3D printer:** Bambu Lab H2S AMS Combo
-- **Robotic arm:** Elephant Robotics MyCobot 280 with Jetson Nano
-
-The hardware will be integrated only after the simulation and experimental
-workflow is validated manually.
-
-### Chat study limits
-
-New Agent chat studies expose three limits: maximum simulations (default 20), nodes per simulation (100,000) and triangles per simulation (200,000). There is no default simulation/campaign time, disk or animation-frame budget. Geometry and topology remain agent choices; the study material stays fixed. Stop and Cancel remain available. Existing studies retain their approved budgets; start a new message after refreshing the page to use the new defaults. Optional legacy budget fields use `0` to mean disabled. Model context, response size, per-request networking timeouts and tool-loop bounds still apply independently of simulation limits.
-
-### Agent preparation and evidence tools
-
-`preview_configuration` reports counts only. `validate_mesh` performs full projection, connectivity/quality checks and deck preparation without submitting a solver job. Matching successful preparations are retained under the agent store, verified by configuration/implementation/mesh hashes and reused during execution; exact solver inputs and deck hashes are regenerated for each named run. Failed preparations return stage-specific facts and are recorded separately from submitted-job limits.
-
-The researcher can use `list_experiments`, `read_experiment`, `compare_configurations` and `study_report`. Proposals include `declared_values` matching every actual changed input; contradictory declarations are returned to the model. Intentional duplicate experiments require `repeat_reason`. No replacement design is chosen by the controller. Seven- and twenty-run history overlays are supported. The journal/export includes an automatic measured-results table, checks and worker/engine timing. The guide topic `failures` explains parameter dependencies and topology-specific phase defaults. Old studies remain readable and keep their original evidence.
-
-### Experiments and Results ? handbook chapter 05
-
-Open `/guide/experiments` (server tunnel: http://localhost:8876/guide/experiments). Experiment 1 explains the PLA TPMS impact investigation, geometric inputs, material law, explicit FEM, contact, forces, energies and numerical checks, followed by all ten completed runs and the baseline/Run 9 comparison. It records the pause at 10 of 13 requested attempts without implying a completed campaign or experimental validation. The chapter includes original-history SVG figures, downloadable inputs/logs/CSV, checks and a SHA256 evidence manifest. Its frozen snapshot remains readable without the live study records. Rebuild explicitly with `.venv/bin/python scripts/publish_experiment_1.py --base-url http://127.0.0.1:8765` on the server (Matplotlib is needed only for publication generation).
-
-
-Agent study iteration limits
----------------------------
-
-The chat no longer has a fixed 20-simulation ceiling. Open the composer
-**Simulation limits**, enter a positive whole-number **Maximum simulations**
-(for example 50 or 100), then request the same count in your prompt. Choose
-**Run within limits** to authorise the study, or review its draft before starting.
-The default remains 20; the model cannot exceed the limit captured with your
-message. Existing studies retain their original approved limits.
-
-Candidates still run sequentially. Node, triangle, material and any explicitly
-approved legacy resource limits remain enforced. A larger iteration allowance
-does not guarantee that the model will complete every iteration: it may reach
-the goal, stop with a reason, or pause on an error. Saved results and the study
-journal remain available. Configuration batches may also exceed 20 entries,
-subject to their approved case count and the existing import/request byte limits.
-
-
-### On-demand 3D printing geometry packages
-
-Open a prepared or completed run in **Results**, then use **3D printing package → Generate printing ZIP**. The isolated exporter produces solid STL/3MF geometry, previews, a manufacturing report and source parameters. The agent can generate the same live download card when asked. See [printing export instructions](docs/printing_export.md) for geometry assumptions, H2S nozzle options and the Bambu Studio review workflow.
+**Built by [Akshat Kumar](https://github.com/RGlodAkshat)** as a Dual Degree Project at IIT Bombay, under the supervision of **Prof. Alankar Alankar**. The framework connects pretrained model services and scientific Python tools to the external OpenCourant solver; it does not train its own language model or implement a new FEM engine.
